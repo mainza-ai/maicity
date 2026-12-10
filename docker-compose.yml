@@ -1,0 +1,36 @@
+# MaiCity full-stack skeleton (docs/STACK.md §7, docs/FREE.md):
+# the whole town runs from one box with no paid service required.
+# Usage when Phase 1 lands: docker compose up  ->  http://localhost:3000 (app) served separately
+services:
+  api:
+    build: ./services/api
+    environment:
+      # Phase 1: point these at the Postgres service below and the vault.
+      MAICTY_DATABASE_URL: postgresql://maicity:${POSTGRES_PASSWORD:-maicity}@db:5432/maicity
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: maicity
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-maicity}
+      POSTGRES_DB: maicity
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maicity -d maicity"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

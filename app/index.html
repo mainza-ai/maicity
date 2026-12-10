@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon_io/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon_io/favicon-16x16.png">
 <link rel="apple-touch-icon" href="../assets/favicon_io/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>MaiCity — one council week, five doors in</title>
 <meta name="description" content="MaiCity: the memory and follow-through layer for city councils — prepare, decide, remember, follow through.">
 <style>
@@ -210,6 +211,18 @@
     border-radius:10px;background:#fff;color:var(--ink)}
   .cap-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-weight:700}
   .cap-row label{display:flex;gap:7px;align-items:center;cursor:pointer}
+  /* Global search */
+  #searchOverlay{position:fixed;inset:0;background:rgba(8,17,32,.68);z-index:80;display:grid;
+    place-items:start center;padding:10vh 16px 16px}
+  #searchOverlay[hidden]{display:none}
+  .search-box{background:var(--card);color:var(--ink);border-radius:18px;max-width:580px;width:100%;
+    padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .search-box input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink)}
+  #searchResults{list-style:none;margin:10px 0 0;padding:0;max-height:46vh;overflow:auto}
+  #searchResults button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);
+    padding:12px 8px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+  #searchResults button:hover{background:var(--paper)}
   /* Town Story player */
   .story-visual{height:190px;border-radius:14px;display:grid;place-items:center;font-size:4.4rem;
     transition:background .6s ease;border:1px solid var(--line)}
@@ -362,6 +375,7 @@
     <div class="logo"><img class="brand-mark" src="../assets/favicon_io/android-chrome-192x192.png" alt="" width="34" height="34">Mai<span>City</span></div>
     <div class="badge">MaiCity · one town, one deployment</div>
     <span class="engine-pill" id="enginePill" hidden></span>
+    <button class="theme-btn" id="searchBtn" type="button">🔍 Search</button>
     <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Meeting mode</button>
     <a class="theme-btn" href="#llmPanel" style="text-decoration:none">⚙️ AI engine</a>
   </header>
@@ -932,6 +946,14 @@
   </footer>
 </div>
 <a id="helpFab" href="#helpPanel" aria-label="Get help — jump to Help, close by">💛 Help</a>
+<div id="searchOverlay" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-labelledby="searchLabel">
+    <label id="searchLabel" for="searchInput" style="font-weight:800">Find in MaiCity</label>
+    <input type="search" id="searchInput" placeholder="Try “library”, “riverfront”, “help”, “AI engine”…" autocomplete="off">
+    <ul id="searchResults"></ul>
+    <p style="color:var(--muted);margin:8px 0 0;font-size:.85rem">Esc closes · everything here is open without an account.</p>
+  </div>
+</div>
 <nav id="mobileNav" aria-label="Main">
   <a href="#top">🏠<span>Home</span></a>
   <a href="#doorsPanel">🚪<span>Doors</span></a>
@@ -1107,14 +1129,26 @@ renderBudget();
 
 /* ---------- Civic Passport: stamps earned by doing ---------- */
 var earnedStamps = {};
-function earn(key){
-  if(earnedStamps[key]) return; earnedStamps[key] = true;
-  var el = document.querySelector('[data-stamp="'+key+'"]');
-  if(el) el.classList.add("earned");
+function paintPassport(){
   var n = Object.keys(earnedStamps).length;
   document.getElementById("passportCount").textContent =
     n + " of 11 stamps" + (n === 11 ? " — full loop! 🏛️ You prepared, met people, welcomed them in, tended the town, watched the week, decided, followed through, and reported." : "");
 }
+function earn(key){
+  if(earnedStamps[key]) return; earnedStamps[key] = true;
+  var el = document.querySelector('[data-stamp="'+key+'"]');
+  if(el) el.classList.add("earned");
+  try { window.localStorage.setItem("maicityStamps", JSON.stringify(Object.keys(earnedStamps))); } catch(e){}
+  paintPassport();
+}
+try {
+  (JSON.parse(window.localStorage.getItem("maicityStamps")) || []).forEach(function(k){
+    earnedStamps[k] = true;
+    var el = document.querySelector('[data-stamp="'+k+'"]');
+    if(el) el.classList.add("earned");
+  });
+} catch(e){}
+paintPassport();
 
 /* ---------- Perspective-unique city homes ---------- */
 var homes = {
@@ -1158,10 +1192,7 @@ document.querySelectorAll(".follow-btn").forEach(function(btn){
 
 /* ---------- Community board: ask + helpful ---------- */
 var boardList = document.getElementById("boardList");
-document.getElementById("askForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  var input = document.getElementById("askInput");
-  var q = input.value.trim(); if(!q) return;
+function makePost(q){
   var li = document.createElement("li");
   var wrap = document.createElement("div"); wrap.className = "mission";
   var left = document.createElement("div");
@@ -1174,9 +1205,28 @@ document.getElementById("askForm").addEventListener("submit", function(e){
   help.type = "button"; help.className = "help-btn";
   help.innerHTML = "Helpful · <span>0</span>";
   wrap.appendChild(left); wrap.appendChild(help); li.appendChild(wrap);
-  boardList.insertBefore(li, boardList.firstChild);
-  input.value = ""; earn("ask");
+  return li;
+}
+function savePosts(){
+  var mine = [];
+  boardList.querySelectorAll("li").forEach(function(li){
+    var b = li.querySelector("b");
+    if(b && b.textContent.indexOf("Q: ") === 0 && li.textContent.indexOf("You ·") !== -1) mine.push(b.textContent.slice(3));
+  });
+  try { window.localStorage.setItem("maicityBoardPosts", JSON.stringify(mine)); } catch(e){}
+}
+document.getElementById("askForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var input = document.getElementById("askInput");
+  var q = input.value.trim(); if(!q) return;
+  boardList.insertBefore(makePost(q), boardList.firstChild);
+  input.value = ""; earn("ask"); savePosts();
 });
+try {
+  (JSON.parse(window.localStorage.getItem("maicityBoardPosts")) || []).reverse().forEach(function(q){
+    boardList.insertBefore(makePost(q), boardList.firstChild);
+  });
+} catch(e){}
 boardList.addEventListener("click", function(e){
   var btn = e.target.closest(".help-btn"); if(!btn) return;
   var span = btn.querySelector("span");
@@ -1634,10 +1684,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
       timerEl.textContent = left + "s of quiet remaining";
     }, 1000);
   });
-  document.getElementById("candleForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var input = document.getElementById("candleInput");
-    var txt = input.value.trim();
+  function makeCandle(txt){
     var li = document.createElement("li");
     var em = document.createElement("i");
     em.textContent = txt ? "\u201C" + txt + "\u201D" : "Lit in silence, for someone unnamed.";
@@ -1646,9 +1693,25 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     var span = document.createElement("span"); span.className = "when";
     span.textContent = " — lit anonymously, just now";
     li.appendChild(span);
-    document.getElementById("candleList").prepend(li);
+    return li;
+  }
+  document.getElementById("candleForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var input = document.getElementById("candleInput");
+    var txt = input.value.trim();
+    document.getElementById("candleList").prepend(makeCandle(txt));
     input.value = "";
+    try {
+      var saved = JSON.parse(window.localStorage.getItem("maicityCandles")) || [];
+      saved.unshift(txt);
+      window.localStorage.setItem("maicityCandles", JSON.stringify(saved.slice(0, 20)));
+    } catch(err){}
   });
+  try {
+    (JSON.parse(window.localStorage.getItem("maicityCandles")) || []).reverse().forEach(function(t){
+      document.getElementById("candleList").prepend(makeCandle(t));
+    });
+  } catch(err){}
 })();
 
 /* ---------- GPU tier probe: WebGPU flagship eligibility ---------- */
@@ -1823,6 +1886,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
   var wrap = document.getElementById("simAgents");
   var feed = document.getElementById("simFeed");
   var answered = 0, timer = null;
+  try { answered = Number(window.localStorage.getItem("maicitySimAnswered")) || 0; } catch(e){}
   function clamp(v){ return Math.max(5, Math.min(100, Math.round(v))); }
   function byName(n){ return agents.filter(function(a){ return a.n === n; })[0]; }
   agents.forEach(function(a, i){
@@ -1848,6 +1912,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     document.getElementById("simEnergy").textContent = avg("energy") + " / 100";
     document.getElementById("simHarmony").textContent = Math.round(100 - sd * 2) + " / 100";
     document.getElementById("simAnswered").textContent = String(answered);
+    try { window.localStorage.setItem("maicitySimAnswered", String(answered)); } catch(e){}
     var tired = byName("June").energy < 15;
     document.getElementById("simWelcome").disabled = tired;
     document.getElementById("simOffice").disabled = tired;
@@ -1985,6 +2050,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
       feedSay("<b>" + ASSETS[c.key].icon + " " + c.label + "</b> (" + streetName(i) + ") — thank its keeper in person. That's the whole mechanic that matters.");
       return;
     }
+    try { window.localStorage.setItem("maicityBuildCells", JSON.stringify(cells)); } catch(e){}
     renderGrid(); renderCaps();
   }
   document.querySelectorAll(".build-pick").forEach(function(btn){
@@ -1996,6 +2062,10 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
       renderGrid();
     });
   });
+  try {
+    var savedCells = JSON.parse(window.localStorage.getItem("maicityBuildCells"));
+    if(savedCells && savedCells.length === 24) cells = savedCells;
+  } catch(e){}
   renderGrid(); renderCaps();
 })();
 
@@ -2226,6 +2296,73 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     playBtn.textContent = "⏸ Auto-play off (reduced motion) — use Next";
   }
   show(0);
+})();
+
+/* ---------- Global search + PWA offline shell ---------- */
+(function(){
+  if("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+  var INDEX = [
+    {t:"Five Doors — pick yours", k:"member clerk resident press staff newcomer student doors", s:"#doorsPanel"},
+    {t:"Council week loop", k:"prepare meet decide follow report loop", s:".loop"},
+    {t:"Living Constellation — town in light", k:"constellation people places promises decisions riverfront rosa", s:'.panel[aria-labelledby="constH"]'},
+    {t:"GPU Particle Sky — live benchmark", k:"gpu particles webgl fps performance stars", s:'.panel[aria-labelledby="gpuH"]'},
+    {t:"Town memory over time", k:"memory temporal library hours history scrubber years", s:'.panel[aria-labelledby="memH2"]'},
+    {t:"Your MaiCity taste — 3 choices", k:"taste personalization style preferences onboarding", s:'.panel[aria-labelledby="tasteH"]'},
+    {t:"Packet Copilot — cited briefings", k:"packet copilot briefing citations riverfront costs", s:'.panel[aria-labelledby="copH"]'},
+    {t:"Decision Memory — ask the past", k:"decisions votes history search memory 2022 levy", s:'.panel[aria-labelledby="memH"]'},
+    {t:"Mission Board — promises tracked", k:"motions tracker missions owners deadlines follow through", s:'.panel[aria-labelledby="misH"]'},
+    {t:"Build the town together", k:"build assets requests skills capacity commons fridge tools help neighbors", s:"#buildPanel"},
+    {t:"Town map — every block in its place", k:"map parcels streets library riverfront zoning pins", s:"#townMap"},
+    {t:"AI Engine settings — plug in your LLM", k:"llm ai settings model local ollama hosted api key engine", s:"#llmPanel"},
+    {t:"Help, close by — care in 3 taps", k:"help emergency 911 988 mental health police legal aid kids child", s:"#helpPanel"},
+    {t:"Quiet Room — spirituality, safely", k:"quiet room spirituality church prayer faith candle meditation interfaith", s:'.panel[aria-labelledby="quietH"]'},
+    {t:"Living Town simulation", k:"simulation agents alive mood energy town social simcity", s:'.panel[aria-labelledby="simH"]'},
+    {t:"Town Story — the week in five frames", k:"story narrative frames week video storytelling", s:'.panel[aria-labelledby="storyH"]'},
+    {t:"Civic Passport — your stamps", k:"passport stamps achievements rewards progress", s:'.panel[aria-labelledby="passH"]'}
+  ];
+  var overlay = document.getElementById("searchOverlay");
+  var input = document.getElementById("searchInput");
+  var list = document.getElementById("searchResults");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function render(q){
+    var needle = (q || "").trim().toLowerCase();
+    list.innerHTML = "";
+    INDEX.filter(function(e){ return !needle || (e.t + " " + e.k).toLowerCase().indexOf(needle) !== -1; }).forEach(function(e){
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = e.t;
+      b.addEventListener("click", function(){
+        close();
+        var el = document.querySelector(e.s);
+        if(el) el.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+      });
+      li.appendChild(b); list.appendChild(li);
+    });
+    if(!list.children.length){
+      var li = document.createElement("li");
+      li.style.padding = "12px 8px"; li.style.color = "var(--muted)";
+      li.textContent = "Nothing matches — try “library”, “help”, or “riverfront”.";
+      list.appendChild(li);
+    }
+  }
+  function open(){
+    overlay.hidden = false; input.value = ""; render("");
+    input.focus();
+  }
+  function close(){ overlay.hidden = true; }
+  document.getElementById("searchBtn").addEventListener("click", open);
+  input.addEventListener("input", function(){ render(input.value); });
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) close(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !overlay.hidden) close();
+    if(e.key === "/" && overlay.hidden){
+      var tag = (document.activeElement && document.activeElement.tagName) || "";
+      if(!/INPUT|TEXTAREA|SELECT/.test(tag)){ e.preventDefault(); open(); }
+    }
+  });
+  render("");
 })();
 </script>
 </body>

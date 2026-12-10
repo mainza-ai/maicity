@@ -234,3 +234,34 @@ Quiet Room anonymously · and watch the town they helped build glow —
 while a clerk, with one tap, stamps the vote into a record the whole
 town can trust for the next fifty years. *That's* when it's brought
 to life.
+
+## 14. Audit revisions (2026-12-12, from docs/REPORT.md)
+
+An executed audit (headless render + static inventory + test runs)
+found the front end sound (0 console errors, all anchors/refs valid)
+with seven P0 gaps — all *unbuilt*, none *broken*. This round closed
+the cheap ones and re-sequences the rest:
+
+**Done from the report:** device persistence for stamps/candles/board/
+build/sim state · PWA manifest + offline service worker · global
+search (17 destinations, `/` shortcut) · backend scaffold v0
+(`services/api`: health, LLM settings without key storage, guarded
+server-side probe; Compose api+Postgres; 4/4 tests) · smoke harness
+in CI.
+
+**Revised sequencing (supersedes §8 ordering where they differ):**
+1. **Eval harness + ingestion spike first** — the wedge's critical
+   path; nothing downstream is safe to scale until citation accuracy
+   on real packets is measured.
+2. **Ledger schema + ElectricSQL spike** in parallel (temporal facts,
+   PostGIS, audit chain) — replaces the in-memory settings store.
+3. **Identity tiers just before pilot** — visitor-first means the
+   pilot can run guest-tier while verified-resident attestation is
+   built with the clerk (not before; not after).
+4. **Map spike** (PMTiles extract + one county parcel layer) when
+   Parcel Lens becomes the asked-for moment; GPU compute constellation
+   after the Pixi frame-table spike, per GPU.md governor rules.
+5. **Kill criteria unchanged:** Gate 1 (blind backtest) and Gate 2
+   (clerk saves time) still kill/pivot phases regardless of schedule.
+
+Full evidence and metrics: docs/REPORT.md.
