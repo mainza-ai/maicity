@@ -72,3 +72,6 @@ wiki/diagram.md: 4 Mermaid diagrams (system overview, council-week loop, data/me
 
 ## [2026-12-12] decision | Branding: the town is MaiCity — former two-word name retired
 User directive: for branding reasons the old town name doesn't stay; "MaiCity" works best. All current docs/wiki/app renamed (50-line audit): entity page demo-city.md → town.md ("MaiCity — the town"), badge/footer/sim copy de-duplicated ("one town, one deployment", "Wake the town"), SCHEMA/AGENTS language rule updated, and wiki_lint check 5 now also bans the retired name. Historical entries above preserve the old wording verbatim (append-only).
+
+## [2026-12-12] ingest | Brand assets placed — logo integrated
+User placed `assets/` (milimo_logo.png master + favicon_io set: ico/16/32/apple-touch/android 192+512 — the white/cyan “m” mark on black, same as the repo avatar). Wired in: full favicon set + apple-touch-icon in app head, 192px mark as header brand tile beside the wordmark (⚖️ emoji removed), master logo centered in README masthead. .DS_Store files remain gitignored.

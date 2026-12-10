@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/milimo_logo.png" alt="MaiCity logo — a stylized lowercase m in white and cyan on black" width="120"></p>
+
 # MaiCity
 
 Open source software that helps city councils prepare, decide, remember, and follow through.
