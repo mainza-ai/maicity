@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaiCity — concept prototype: one council week, five doors</title>
+<meta name="description" content="Interactive concept prototype for MaiCity. Mock Demo City data. No real council record.">
+<style>
+  :root{
+    --ink:#10233f; --ink2:#1b3a66; --amber:#e8a33d; --amber-dark:#b97b1e;
+    --teal:#12808a; --teal-dark:#0c5f67; --paper:#f7f4ec; --card:#fffdf7;
+    --line:#ddd3bd; --muted:#5b6572; --danger:#b3372a; --ok:#1e7a46;
+    --radius:18px; --shadow:0 10px 30px rgba(16,35,63,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important}
+  }
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.5}
+  a{color:var(--teal-dark)}
+  :focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:6px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+  header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:18px 20px;color:#fff;flex-wrap:wrap;background:var(--ink);margin:0 -20px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:.02em}
+  .logo span{color:var(--amber)}
+  .badge{font-size:.8rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px}
+  .hero{color:#fff;text-align:center;padding:28px 32px 84px;margin:0 -20px;
+    background:linear-gradient(180deg,var(--ink),var(--ink2));border-radius:0 0 28px 28px}
+  .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;margin:.2em 0 .3em}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p{max-width:640px;margin:0 auto;color:#dbe6f5;font-size:1.1rem}
+  .hero .fine{font-size:.85rem;color:#9fb4d0;margin-top:14px}
+
+  /* Five doors */
+  .doors{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:22px;margin-top:-52px;border:1px solid var(--line);position:relative}
+  .doors h2,.panel h2{margin:.1em 0 .4em;font-size:1.3rem}
+  .door-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .door{flex:1 1 140px;border:2px solid var(--line);background:#fff;border-radius:999px;
+    padding:12px 10px;font-size:1rem;font-weight:700;cursor:pointer;color:var(--ink);
+    transition:transform .15s ease,border-color .15s ease,background .15s ease}
+  .door:hover{transform:translateY(-2px)}
+  .door[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .door[aria-pressed="true"] .ic{background:var(--amber);color:var(--ink)}
+  .door .ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+    background:var(--paper);margin-right:8px;font-size:.95rem;vertical-align:-7px}
+  #doorPanel{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:16px 18px}
+  #doorPanel .job{font-weight:800;font-size:1.08rem}
+  #doorPanel .fear{color:var(--danger)}
+  #doorPanel ul{margin:.4em 0 0;padding-left:1.2em}
+  .door-stat{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:3px 12px;margin:8px 6px 0 0;font-size:.88rem;font-weight:700;color:var(--teal-dark)}
+
+  /* Loop stepper */
+  .loop{margin-top:26px}
+  .loop-steps{display:flex;gap:8px;flex-wrap:wrap}
+  .step{flex:1 1 150px;border:2px solid var(--line);background:var(--card);border-radius:14px;
+    padding:12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);
+    transition:transform .15s ease}
+  .step:hover{transform:translateY(-2px)}
+  .step[aria-current="step"]{border-color:var(--amber-dark);background:#fdf3df}
+  .step b{display:block}
+  .step small{color:var(--muted)}
+  .step .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    background:var(--teal);color:#fff;font-weight:800;font-size:.85rem;margin-bottom:6px}
+  .step[aria-current="step"] .num{background:var(--amber-dark)}
+  .loop-bar{height:10px;background:#e8e0ca;border-radius:999px;margin:14px 0 10px;overflow:hidden}
+  #loopFill{height:100%;width:20%;background:linear-gradient(90deg,var(--teal),var(--amber));
+    border-radius:999px;transition:width .4s ease}
+  #loopPanel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px 22px}
+  #loopPanel h3{margin:.1em 0 .3em}
+
+  /* Cards grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:26px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px 22px;position:relative;overflow:hidden}
+  .panel .tag{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-dark)}
+  .panel p{color:#33404f}
+  .cite{border:2px solid var(--teal);color:var(--teal-dark);background:#eef7f7;border-radius:999px;
+    font-weight:800;padding:1px 10px;cursor:pointer;font-size:.85rem}
+  .cite:hover{background:#dcf0f0}
+  .excerpt{display:none;background:var(--ink);color:#eaf1fa;border-radius:12px;padding:12px 14px;margin-top:10px}
+  .excerpt.open{display:block}
+  .excerpt mark{background:var(--amber);color:var(--ink);padding:0 3px;border-radius:3px}
+  .gap-box{background:#fdf3df;border:1px dashed var(--amber-dark);border-radius:12px;padding:10px 14px}
+  .btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 20px;
+    font-size:1rem;font-weight:800;cursor:pointer;transition:transform .12s ease,background .12s ease}
+  .btn:hover{background:var(--ink2);transform:translateY(-1px)}
+  .btn.amber{background:var(--amber-dark)}
+  .tally{font-size:1.2rem;font-weight:800;margin:10px 0}
+  .stamp{position:absolute;top:14px;right:14px;border:3px solid var(--ok);color:var(--ok);
+    font-weight:900;letter-spacing:.12em;padding:4px 12px;border-radius:8px;transform:rotate(-8deg) scale(2.4);
+    opacity:0;pointer-events:none;background:rgba(255,255,255,.85)}
+  .stamp.show{animation:stampin .35s ease forwards}
+  @keyframes stampin{to{opacity:1;transform:rotate(-8deg) scale(1)}}
+  .ledger-list{list-style:none;margin:12px 0 0;padding:0}
+  .ledger-list li{border-top:1px solid var(--line);padding:9px 2px}
+  .ledger-list li:first-child{border-top:0}
+  .ledger-list .when{color:var(--muted);font-size:.85rem}
+  .mission{display:flex;justify-content:space-between;gap:10px;align-items:start}
+  .done-btn{border:2px solid var(--teal);background:#fff;color:var(--teal-dark);border-radius:999px;
+    font-weight:800;padding:5px 14px;cursor:pointer;white-space:nowrap}
+  .done-btn[aria-pressed="true"]{background:var(--teal);color:#fff}
+  .status{font-size:.8rem;font-weight:800;border-radius:999px;padding:2px 10px;background:var(--paper);border:1px solid var(--line)}
+  .status.overdue{background:#fbe9e6;border-color:var(--danger);color:var(--danger)}
+  .status.done{background:#e6f4ec;border-color:var(--ok);color:var(--ok)}
+
+  /* Budget seesaw */
+  input[type=range]{width:100%;accent-color:var(--amber-dark);height:34px;cursor:pointer}
+  .seesaw{display:flex;gap:14px;margin-top:8px}
+  .seesaw .side{flex:1}
+  .seesaw .bar{height:26px;border-radius:8px;transition:width .25s ease}
+  .bar.road{background:var(--ink2)}
+  .bar.lib{background:var(--teal)}
+  .side .amt{font-weight:800}
+  .tradeoff{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}
+
+  /* Search */
+  .search-row{display:flex;gap:10px}
+  input[type=search]{flex:1;font:inherit;padding:11px 14px;border:2px solid var(--line);
+    border-radius:999px;background:#fff;color:var(--ink)}
+  .try-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid var(--teal);color:var(--teal-dark);background:#eef7f7;border-radius:999px;
+    padding:4px 12px;cursor:pointer;font-weight:700;font-size:.88rem}
+  footer{color:var(--muted);text-align:center;padding:26px 10px 0;font-size:.9rem}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:560px){ .stamp{position:static;display:inline-block;margin-bottom:8px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">Mai<span>City</span> ⚖️</div>
+    <div class="badge">Concept prototype · Demo City (fictional) · mock data</div>
+  </header>
+
+  <section class="hero">
+    <h1>One council week.<br><em>Five doors in.</em></h1>
+    <p>The meeting is the show. MaiCity is the stage crew, the memory, and the
+       replay system — and everyone in the community can touch it. Try every door below.</p>
+    <p class="fine">This is a clickable concept, not the product. Every button writes to the same mock Ledger — that spine is the thesis of plan.md.</p>
+  </section>
+
+  <!-- FIVE DOORS -->
+  <section class="doors" aria-labelledby="doorsH">
+    <h2 id="doorsH">🚪 Pick your door — same town, same record</h2>
+    <p style="color:var(--muted);margin:.2em 0">Each person in the room has a different job and a different fear. MaiCity meets them at their door.</p>
+    <div class="door-row" role="group" aria-label="Choose a persona">
+      <button class="door" data-door="member" aria-pressed="true"><span class="ic" aria-hidden="true">🧑‍⚖️</span>Member</button>
+      <button class="door" data-door="clerk" aria-pressed="false"><span class="ic" aria-hidden="true">🗂️</span>Clerk</button>
+      <button class="door" data-door="staff" aria-pressed="false"><span class="ic" aria-hidden="true">🧾</span>Staff</button>
+      <button class="door" data-door="resident" aria-pressed="false"><span class="ic" aria-hidden="true">🏠</span>Resident</button>
+      <button class="door" data-door="press" aria-pressed="false"><span class="ic" aria-hidden="true">📰</span>Press</button>
+    </div>
+    <div id="doorPanel" aria-live="polite">
+      <div class="job" id="doorJob"></div>
+      <div class="fear" id="doorFear"></div>
+      <ul id="doorList"></ul>
+      <div id="doorStats"></div>
+    </div>
+  </section>
+
+  <!-- LOOP -->
+  <section class="loop" aria-labelledby="loopH">
+    <h2 id="loopH" class="sr-only">The council loop</h2>
+    <div class="loop-steps" role="group" aria-label="Council week stages">
+      <button class="step" data-step="0" aria-current="step"><span class="num">1</span><b>Prepare</b><small>before the meeting</small></button>
+      <button class="step" data-step="1"><span class="num">2</span><b>Meet</b><small>during the meeting</small></button>
+      <button class="step" data-step="2"><span class="num">3</span><b>Decide</b><small>the vote</small></button>
+      <button class="step" data-step="3"><span class="num">4</span><b>Follow through</b><small>after the meeting</small></button>
+      <button class="step" data-step="4"><span class="num">5</span><b>Report</b><small>the public record</small></button>
+    </div>
+    <div class="loop-bar" aria-hidden="true"><div id="loopFill"></div></div>
+    <div id="loopPanel" aria-live="polite">
+      <h3 id="loopTitle"></h3>
+      <p id="loopBody" style="margin:.2em 0"></p>
+      <p style="color:var(--muted);margin:0" id="loopWho"></p>
+    </div>
+  </section>
+
+  <div class="grid">
+
+    <!-- PACKET COPILOT -->
+    <section class="panel" aria-labelledby="copH">
+      <div class="tag">✨ Signature · Citation pop</div>
+      <h2 id="copH">Packet Copilot: trust you can tap</h2>
+      <p><b>Item 4B — Riverfront repairs.</b> Staff recommend approving
+         <b>$48,000</b> for dock repairs <button class="cite" data-cite="c1" aria-expanded="false" aria-controls="ex1">[p.14]</button>,
+         funded from the harbor reserve <button class="cite" data-cite="c2" aria-expanded="false" aria-controls="ex2">[p.15]</button>.
+         The briefing never recommends a vote — it shows staff&rsquo;s view, labeled as staff&rsquo;s.</p>
+      <div class="excerpt" id="ex1" role="region" aria-label="Packet page 14 excerpt">
+        Packet p.14 — &ldquo;Riverfront dock repairs are estimated at <mark>$48,000</mark> (three contractor quotes attached, Appendix C).&rdquo;
+      </div>
+      <div class="excerpt" id="ex2" role="region" aria-label="Packet page 15 excerpt">
+        Packet p.15 — &ldquo;Funding source: harbor reserve, balance <mark>$210,000</mark> after this item. No levy impact.&rdquo;
+      </div>
+      <div class="gap-box" style="margin-top:12px">
+        <b>🤔 What the briefing could not determine</b><br>
+        The scanned appendix (p.31) was unreadable, so the contractor timeline is <b>not</b> summarized. Honest gaps beat confident guesses.
+      </div>
+    </section>
+
+    <!-- LIVE MEETING -->
+    <section class="panel" id="livePanel" aria-labelledby="liveH">
+      <div class="tag">🔨 Signature · Gavel stamp</div>
+      <h2 id="liveH">Live Meeting Mode: call the vote</h2>
+      <div class="stamp" id="stamp" aria-hidden="true">RECORDED ✓</div>
+      <p><b>Motion:</b> approve Item 4B, riverfront repairs, $48,000. Moved by Member
+         Alvarez, seconded by Member Osei.</p>
+      <button class="btn amber" id="voteBtn" type="button">🔨 Call the vote</button>
+      <div class="tally" id="tally" aria-live="polite">Not yet voted.</div>
+      <p style="color:var(--muted);margin:0">Watch: the vote writes itself into Decision Memory <em>and</em>
+         becomes a mission on the board — one tap, whole loop.</p>
+    </section>
+
+    <!-- DECISION MEMORY -->
+    <section class="panel" aria-labelledby="memH">
+      <div class="tag">⏳ Signature · Time machine</div>
+      <h2 id="memH">Decision Memory: ask the past</h2>
+      <div class="search-row">
+        <label class="sr-only" for="memSearch">Search decisions</label>
+        <input type="search" id="memSearch" placeholder="Try “riverfront”, “levy”, “2022”…">
+      </div>
+      <div class="try-chips" role="group" aria-label="Try a search">
+        <button class="chip" data-q="riverfront">riverfront</button>
+        <button class="chip" data-q="levy">levy</button>
+        <button class="chip" data-q="">show all</button>
+      </div>
+      <ul class="ledger-list" id="memoryList"></ul>
+    </section>
+
+    <!-- MISSION BOARD -->
+    <section class="panel" aria-labelledby="misH">
+      <div class="tag">🎯 Signature · Mission board</div>
+      <h2 id="misH">Motion Tracker: promises you can watch</h2>
+      <ul class="ledger-list" id="missionList"></ul>
+      <p style="color:var(--muted)">Overdue missions surface at the top of the next agenda — voting is not the end of the work.</p>
+    </section>
+
+    <!-- BUDGET SEESAW -->
+    <section class="panel" aria-labelledby="budH">
+      <div class="tag">⚖️ Signature · Budget seesaw</div>
+      <h2 id="budH">Budget Simulator: see the tradeoff</h2>
+      <p>Move $120k between roads and the library. Watch what tips — arithmetic only, no forecasts, no magic.</p>
+      <label for="budgetRange"><b>Shift to roads:</b> <span id="budgetAmt">$0</span> of $120k</label>
+      <input type="range" id="budgetRange" min="0" max="120" step="5" value="0">
+      <div class="seesaw" aria-hidden="true">
+        <div class="side">🛣️ Roads<div class="bar road" id="roadBar" style="width:50%"></div><span class="amt" id="roadAmt">$400k</span></div>
+        <div class="side">📚 Library<div class="bar lib" id="libBar" style="width:50%"></div><span class="amt" id="libAmt">$400k</span></div>
+      </div>
+      <div class="tradeoff" id="tradeoff" aria-live="polite">At $0 shifted: roads and library at baseline. Nothing breaks — yet.</div>
+    </section>
+
+    <!-- PUBLIC PORTAL -->
+    <section class="panel" aria-labelledby="pubH">
+      <div class="tag">🏠 Signature · 30-second answer</div>
+      <h2 id="pubH">Public portal: plain answers, fast</h2>
+      <p><b>“How did my member vote on the levy?”</b></p>
+      <p>Member Alvarez voted <b>yes, 5–2</b> on the 2026 levy (Oct 14, 2025) — for the
+         road-resurfacing fund. <a href="#memH">See the decision and the why</a>, or tap a
+         parcel on <b>Parcel Lens</b> to see zoning, permits, and council history for one property.</p>
+      <div class="gap-box">🌍 Every page: keyboard navigable, screen-reader friendly,
+         translatable — WCAG 2.2 AA from the first screen, not as a retrofit.</div>
+    </section>
+
+  </div>
+
+  <footer>
+    MaiCity concept prototype · fictional Demo City data · rules that bind the real product:
+    cite-or-silence · brief, don&rsquo;t decide · humans own the record · no member-to-member channels.<br>
+    Full brainstorm: <a href="../docs/EXPERIENCE.md">docs/EXPERIENCE.md</a> · Plan: <a href="../plan.md">plan.md</a>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- Five Doors ---------- */
+var doors = {
+  member: {
+    job: "Council member — walk in prepared in 20 minutes",
+    fear: "Fear: looking uninformed, or being steered by a summary.",
+    list: ["Prep runway: decides / costs / asks for every item, ring showing progress",
+           "Citation pops on every claim — check staff's work in one tap",
+           "Budget seesaw before amendments, decision time machine before debate"],
+    stats: ["⏱ Prep: 6 hrs → 20 min", "📄 Briefing error rate published"]
+  },
+  clerk: {
+    job: "Clerk — the front door and the champion",
+    fear: "Fear: a new system that adds work or creates a records problem.",
+    list: ["Packet builder: agenda → reports → packet → public posting in one flow",
+           "Live Meeting Mode: one-tap motion, second, roll call — she types nothing twice",
+           "Minutes drafted from the live record + transcript; she edits and signs off"],
+    stats: ["🗂 Meeting work done once, not three times", "⚠️ Notice-deadline warning light"]
+  },
+  staff: {
+    job: "City manager & staff — fewer repeated questions",
+    fear: "Fear: being second-guessed by a machine.",
+    list: ["Structured staff-report templates (decision, fiscal impact, alternatives)",
+           "The briefing labels staff's recommendation as staff's — always",
+           "Question queue: member asks staff, answer visible to all, no member threads"],
+    stats: ["✍️ Consistent reports, even without AI", "🔍 Every claim cited to source"]
+  },
+  resident: {
+    job: "Resident & press — plain answers, fast",
+    fear: "Fear: being ignored.",
+    list: ["“How did my member vote?” answered in 30 seconds, plain language",
+           "Written public comment counts equally with spoken comment",
+           "Parcel Lens: tap a property, see its council history"],
+    stats: ["🌍 WCAG 2.2 AA + translations", "✉️ Median first response < 5 days"]
+  },
+  press: {
+    job: "Press — the record, searchable and linked",
+    fear: "Fear: the story buried in a 400-page PDF.",
+    list: ["Decision Memory: every vote, motion, ordinance — with the reasoning",
+           "Permanent URLs for every document, vote, and video moment",
+           "Full export anytime: JSON, CSV, PDF. No hostage data, ever"],
+    stats: ["🔗 Permanent links", "📦 One-command export"]
+  }
+};
+var doorBtns = document.querySelectorAll(".door");
+function showDoor(key){
+  var d = doors[key]; if(!d) return;
+  doorBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.door===key ? "true":"false"); });
+  document.getElementById("doorJob").textContent = d.job;
+  document.getElementById("doorFear").textContent = d.fear;
+  document.getElementById("doorList").innerHTML = d.list.map(function(x){return "<li>"+x+"</li>";}).join("");
+  document.getElementById("doorStats").innerHTML =
+    d.stats.map(function(x){return '<span class="door-stat">'+x+"</span>";}).join("");
+}
+doorBtns.forEach(function(b){ b.addEventListener("click", function(){ showDoor(b.dataset.door); }); });
+showDoor("member");
+
+/* ---------- Loop stepper ---------- */
+var loop = [
+  {t:"1 · Prepare — arrive knowing", b:"The packet lands days early; Packet Copilot turns 400 pages into a 20-minute runway. Every claim cites its page. Gaps are listed, not papered over.", w:"Who: member (prep), clerk (packet builder), staff (templates)."},
+  {t:"2 · Meet — the room runs itself", b:"Live Meeting Mode shows the current item big and calm. Public comment flows in and duplicates merge visibly. Nothing deliberates off-record — ever.", w:"Who: clerk (capture), chair (order), resident (comment river)."},
+  {t:"3 · Decide — the gavel lands", b:"One tap calls the vote. The gavel stamp writes it to the Ledger instantly — motion, tally, timestamp, video link. Try it in the simulation below ↓", w:"Who: clerk (record), members (decide), reporter (live result)."},
+  {t:"4 · Follow through — promises kept", b:"The motion becomes a mission: owner, deadline, status. Overdue missions open the next agenda. Done gets a stamp.", w:"Who: staff (own it), member (check), resident (watch)."},
+  {t:"5 · Report — anyone can verify", b:"Plain-language portal, permanent links, full export. “How did my member vote?” is a 30-second question, in any language.", w:"Who: resident & press (verify), clerk (publish once)."}
+];
+var stepBtns = document.querySelectorAll(".step");
+function showStep(i){
+  var s = loop[i]; if(!s) return;
+  stepBtns.forEach(function(b,bi){ if(bi===i){ b.setAttribute("aria-current","step"); } else { b.removeAttribute("aria-current"); } });
+  document.getElementById("loopFill").style.width = ((i+1)*20) + "%";
+  document.getElementById("loopTitle").textContent = s.t;
+  document.getElementById("loopBody").textContent = s.b;
+  document.getElementById("loopWho").textContent = s.w;
+}
+stepBtns.forEach(function(b){ b.addEventListener("click", function(){ showStep(Number(b.dataset.step)); }); });
+showStep(0);
+
+/* ---------- Citation pops ---------- */
+document.querySelectorAll(".cite").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var ex = document.getElementById(btn.getAttribute("aria-controls"));
+    var open = ex.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+});
+
+/* ---------- Mock Ledger (shared spine) ---------- */
+var memory = [
+  {t:"Riverfront master plan adopted", when:"Mar 9, 2022 · 6–1", why:"After the flood study; Alvarez dissented on cost.", keys:"riverfront 2022 plan flood"},
+  {t:"2026 levy set for road resurfacing", when:"Oct 14, 2025 · 5–2", why:"Fund resurfacing without state aid; sunset review in 2028.", keys:"levy 2025 road tax"},
+  {t:"Library hours extended to 8pm", when:"Jan 13, 2025 · 7–0", why:"Pilot funded from the harbor reserve surplus.", keys:"library hours 2025"}
+];
+var missions = [
+  {t:"Resurface Elm St (2025 levy)", owner:"Public Works", due:"Due Sep 2026", status:"On track", cls:"", done:false},
+  {t:"Publish minutes within 5 days", owner:"Clerk's office", due:"Overdue 2 days", status:"⚠ Overdue", cls:"overdue", done:false}
+];
+var memList = document.getElementById("memoryList");
+var misList = document.getElementById("missionList");
+var memQuery = "";
+function renderMemory(){
+  var q = memQuery.trim().toLowerCase();
+  var hits = memory.filter(function(m){ return !q || (m.t+" "+m.why+" "+m.keys).toLowerCase().indexOf(q) !== -1; });
+  memList.innerHTML = hits.length
+    ? hits.map(function(m){ return "<li><b>"+m.t+"</b> <span class='when'>"+m.when+"</span><br>"+m.why+"</li>"; }).join("")
+    : "<li>Nothing in the Ledger yet — for Demo City. In the real product this is where backfilled minutes shine.</li>";
+}
+function renderMissions(){
+  misList.innerHTML = missions.map(function(m,i){
+    var st = m.done ? "<span class='status done'>✓ Done</span>"
+           : "<span class='status "+m.cls+"'>"+m.status+"</span>";
+    return "<li><div class='mission'><div><b>"+m.t+"</b><br><span class='when'>"+m.owner+" · "+m.due+"</span> "+st+"</div>"
+         + "<button class='done-btn' data-i='"+i+"' aria-pressed='"+(m.done?"true":"false")+"'>"+(m.done?"✓ Stamped":"Mark done")+"</button></div></li>";
+  }).join("");
+}
+misList.addEventListener("click", function(e){
+  var btn = e.target.closest(".done-btn"); if(!btn) return;
+  var m = missions[Number(btn.dataset.i)]; m.done = !m.done; renderMissions();
+});
+renderMemory(); renderMissions();
+
+/* ---------- Gavel stamp: vote -> memory + mission ---------- */
+var voted = false;
+document.getElementById("voteBtn").addEventListener("click", function(){
+  if(voted) return; voted = true;
+  var stamp = document.getElementById("stamp");
+  stamp.classList.remove("show"); void stamp.offsetWidth; stamp.classList.add("show");
+  document.getElementById("tally").textContent = "✅ Passed 6–1 · recorded to the Ledger just now.";
+  memory.unshift({t:"Riverfront repairs approved ($48k, harbor reserve)",
+    when:"Today · 6–1", why:"Demo vote from Live Meeting Mode. Alvarez no — asked for the unreadable appendix first.",
+    keys:"riverfront repairs dock vote"});
+  missions.unshift({t:"Complete riverfront dock repairs", owner:"Harbor Master", due:"Due in 60 days",
+    status:"New mission", cls:"", done:false});
+  renderMemory(); renderMissions();
+  this.textContent = "✓ Recorded — see Decision Memory & Mission Board";
+  this.disabled = true;
+});
+
+/* ---------- Decision Memory search ---------- */
+var memSearch = document.getElementById("memSearch");
+memSearch.addEventListener("input", function(){ memQuery = this.value; renderMemory(); });
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){ memQuery = chip.dataset.q; memSearch.value = memQuery; renderMemory(); });
+});
+
+/* ---------- Budget seesaw ---------- */
+var BASE = 400; /* $k */
+var range = document.getElementById("budgetRange");
+function renderBudget(){
+  var shift = Number(range.value); /* $k */
+  document.getElementById("budgetAmt").textContent = "$" + shift + "k";
+  var road = BASE + shift, lib = BASE - shift;
+  document.getElementById("roadBar").style.width = (road/ (BASE*2) *100) + "%";
+  document.getElementById("libBar").style.width  = (lib  / (BASE*2) *100) + "%";
+  document.getElementById("roadAmt").textContent = "$" + road + "k";
+  document.getElementById("libAmt").textContent  = "$" + lib + "k";
+  var msg;
+  if(shift === 0) msg = "At $0 shifted: roads and library at baseline. Nothing breaks — yet.";
+  else if(shift <= 40) msg = "Shift $" + shift + "k to roads (≈ " + Math.round(shift/400*100) + "% of the road line): library loses ~" + Math.round(shift/400*100) + "% — evening hours at risk, per staff's note [no citation in this mock].";
+  else msg = "⚠ Shift $" + shift + "k: library line drops to $" + lib + "k. In the real product this is where fund restrictions (grants, debt service, mandates) flash red before you can attach it to a motion.";
+  document.getElementById("tradeoff").textContent = msg;
+}
+range.addEventListener("input", renderBudget);
+renderBudget();
+</script>
+</body>
+</html>

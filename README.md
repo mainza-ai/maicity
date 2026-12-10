@@ -23,6 +23,14 @@ More modules are planned. See FOUNDATION.md for the full roadmap, and
 plan.md for the Council Ledger spine, trust rules for the AI, legal
 guardrails, and the 90-day gated build order.
 
+## Experience concept
+
+How should this *feel* for a member, a clerk, a resident, and a reporter?
+See [docs/EXPERIENCE.md](docs/EXPERIENCE.md) — and click through the
+working concept prototype at [`prototype/index.html`](prototype/index.html)
+(open it in a browser; no server needed): five doors in, one council week,
+a gavel stamp that writes to the same mock Ledger everywhere.
+
 ## Principles
 
 - One city, one deployment. Each council owns its own instance and its own data.
