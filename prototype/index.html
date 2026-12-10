@@ -138,6 +138,18 @@
   #constCanvas{width:100%;height:330px;display:block;border-radius:14px;cursor:pointer;touch-action:manipulation;
     background:radial-gradient(ellipse at 30% 20%,#1b3a66 0%,#122740 45%,#081120 100%)}
   #gpuCanvas{width:100%;height:240px;display:block;border-radius:14px;background:#081120}
+  /* Quiet Room */
+  .breath-wrap{text-align:center;padding:8px 0 2px}
+  .breath-circle{width:118px;height:118px;border-radius:50%;margin:8px auto;
+    background:radial-gradient(circle at 35% 35%,#ffd98a,#e8a33d 45%,#12808a 100%);
+    transition:transform 4s ease-in-out;box-shadow:0 0 34px rgba(232,163,61,.45)}
+  .breath-circle.breathing{transform:scale(1.17)}
+  .trad-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+  .trad-chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+    padding:6px 13px;cursor:pointer;font-weight:700;font-size:.88rem}
+  .trad-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  body.night .trad-chip{background:var(--card);color:var(--ink)}
+  body.night .trad-chip[aria-pressed="true"]{background:var(--amber);color:#10233f}
   .legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
   .legend span{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 12px;background:#fff;border:1px solid var(--line)}
   .legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
@@ -554,6 +566,58 @@
       </div>
       <div class="help-card urgent" id="helpCard" aria-live="polite"></div>
       <p style="color:var(--muted);margin-bottom:0">Local numbers (non-emergency line, shelter, legal aid office hours) live in a directory maintained by named hosts and re-checked monthly — placeholders here until a real town adopts it. See docs/HELP.md.</p>
+    </section>
+
+    <!-- THE QUIET ROOM -->
+    <section class="panel wide-panel" aria-labelledby="quietH">
+      <div class="tag">🕊️ Spirituality · The Quiet Room (opt-in)</div>
+      <h2 id="quietH">A safe space for the sacred in everyday town life</h2>
+      <p>For many neighbors, church, prayer, and spiritual practice are where meaning, mourning,
+         gratitude, and belonging live — the core of genuine connection. This room is <b>opt-in,
+         plural, and hosted by neighbors, never by the platform or the city</b>. Nothing here is
+         stored about your beliefs, recommended from them, or shown to anyone else. Traditions
+         below are just for this visit — pick any, pick none, change your mind.</p>
+      <div class="trad-row" role="group" aria-label="Sit with whichever tradition is yours today (not saved)">
+        <button class="trad-chip" aria-pressed="false" type="button">✝️ Christian</button>
+        <button class="trad-chip" aria-pressed="false" type="button">✡️ Jewish</button>
+        <button class="trad-chip" aria-pressed="false" type="button">☪️ Muslim</button>
+        <button class="trad-chip" aria-pressed="false" type="button">🕉️ Hindu</button>
+        <button class="trad-chip" aria-pressed="false" type="button">☸️ Buddhist</button>
+        <button class="trad-chip" aria-pressed="false" type="button">🪶 Indigenous</button>
+        <button class="trad-chip" aria-pressed="false" type="button">🌱 Secular / humanist</button>
+        <button class="trad-chip" aria-pressed="false" type="button">🤫 Just here for the quiet</button>
+      </div>
+      <div class="breath-wrap">
+        <div class="breath-circle" id="breathCircle" aria-hidden="true"></div>
+        <p id="breathText" style="margin:.2em 0">A minute of quiet, if you&rsquo;d like one. Breathe in… rest… breathe out.</p>
+        <button class="btn ghost" id="breathBtn" type="button" style="background:#fff;color:var(--ink);border:2px solid var(--line)">🕊️ Begin a minute of quiet</button>
+        <p id="breathTimer" aria-live="polite" style="color:var(--muted);margin:.4em 0 0"></p>
+      </div>
+      <h3 style="margin:16px 0 4px">🕯️ Candle wall — anonymous, no likes, no streaks</h3>
+      <form class="ask-row" id="candleForm">
+        <label class="sr-only" for="candleInput">Leave a simple intention (optional, no names needed)</label>
+        <input type="search" id="candleInput" placeholder="e.g. For Dad's surgery tomorrow — or just leave it blank and light one in silence" autocomplete="off">
+        <button class="btn" type="submit" style="background:var(--amber-dark)">Light a candle 🕯️</button>
+      </form>
+      <ul class="ledger-list" id="candleList">
+        <li>🕯️ <i>&ldquo;For everyone who lost someone this winter.&rdquo;</i> <span class="when">— lit anonymously</span></li>
+        <li>🕯️ <i>&ldquo;Thank you for the rain, and for Rosa.&rdquo;</i> <span class="when">— lit anonymously</span></li>
+        <li>🕯️ <i>&ldquo;Quietly, for the Patels&rsquo; first month on Maple St.&rdquo;</i> <span class="when">— lit anonymously</span></li>
+      </ul>
+      <div class="gap-box" style="margin-top:12px">
+        <b>🛡️ How this room stays safe:</b> faith leaders here are neighbors and guests, never
+        authorities of this app; no private spiritual counseling channels (care belongs to real
+        communities in the directory — churches, mosques, synagogues, temples, secular groups);
+        nothing about your beliefs is inferred, stored by default, or used to target anything.
+        Harassment of anyone for their belief — or non-belief — is a host matter, fast.
+        Design &amp; research: <a href="../docs/SPIRIT.md">docs/SPIRIT.md</a>.
+      </div>
+      <h3 style="margin:16px 0 4px">🤲 The shared table — gatherings hosted by neighbors</h3>
+      <ul class="ledger-list">
+        <li><b>Community iftar, Thursdays at sunset</b> <span class="when">— hosted by neighbors at the library hall. Come as a guest; no program, just table.</span></li>
+        <li><b>Sunday community breakfast</b> <span class="when">— hosted by the Elm St church hall, open to the whole street, secular neighbors included by standing invitation.</span></li>
+        <li><b>Winter solstice gathering</b> <span class="when">— hosted by the secular circle at the riverfront pavilion. Candles, soup, silence if you want it.</span></li>
+      </ul>
     </section>
 
   </div>
@@ -1224,6 +1288,57 @@ if("IntersectionObserver" in window &&
   }
   window.addEventListener("resize", function(){ sizeIt(); frame(performance.now()); });
   requestAnimationFrame(tick);
+})();
+
+/* ---------- The Quiet Room: opt-in, plural, nothing stored ---------- */
+document.querySelectorAll(".trad-chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    var on = chip.getAttribute("aria-pressed") !== "true";
+    document.querySelectorAll(".trad-chip").forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+    chip.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+});
+(function(){
+  var btn = document.getElementById("breathBtn");
+  var circle = document.getElementById("breathCircle");
+  var timerEl = document.getElementById("breathTimer");
+  var textEl = document.getElementById("breathText");
+  var iv = null, left = 60;
+  function stop(done){
+    if(iv){ clearInterval(iv); iv = null; }
+    circle.classList.remove("breathing");
+    btn.textContent = "🕊️ Begin a minute of quiet";
+    if(done){ textEl.textContent = "Quiet complete. 💛 Go gently back into the town."; timerEl.textContent = ""; }
+    else { textEl.textContent = "A minute of quiet, if you'd like one. Breathe in… rest… breathe out."; timerEl.textContent = ""; }
+  }
+  btn.addEventListener("click", function(){
+    if(iv){ stop(false); return; }
+    left = 60;
+    circle.classList.add("breathing");
+    btn.textContent = "⏹ Step out of the quiet";
+    textEl.textContent = "Breathe in… rest… breathe out. Nothing to achieve.";
+    timerEl.textContent = left + "s of quiet remaining";
+    iv = setInterval(function(){
+      left--;
+      if(left <= 0){ stop(true); return; }
+      timerEl.textContent = left + "s of quiet remaining";
+    }, 1000);
+  });
+  document.getElementById("candleForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var input = document.getElementById("candleInput");
+    var txt = input.value.trim();
+    var li = document.createElement("li");
+    var em = document.createElement("i");
+    em.textContent = txt ? "\u201C" + txt + "\u201D" : "Lit in silence, for someone unnamed.";
+    li.appendChild(document.createTextNode("🕯️ "));
+    li.appendChild(em);
+    var span = document.createElement("span"); span.className = "when";
+    span.textContent = " — lit anonymously, just now";
+    li.appendChild(span);
+    document.getElementById("candleList").prepend(li);
+    input.value = "";
+  });
 })();
 </script>
 </body>

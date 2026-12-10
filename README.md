@@ -61,6 +61,12 @@ tiers beneath, semantics always in the DOM. Research and stack plan in
 [docs/GPU.md](docs/GPU.md); the prototype's particle sky runs
 24,000 shader particles live, with your GPU's own FPS readout.
 
+And spirituality — church, prayer, and the sacred are core to genuine
+connection for many neighbors, so the app makes careful room for them:
+an opt-in, plural, neutral Quiet Room where belief is never inferred,
+stored by default, or targeted, and safeguarding comes first. Deep
+research and the gated design are in [docs/SPIRIT.md](docs/SPIRIT.md).
+
 ## Principles
 
 - One city, one deployment. Each council owns its own instance and its own data.
