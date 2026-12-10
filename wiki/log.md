@@ -1,0 +1,50 @@
+# Wiki log — chronological record
+
+Append-only. One entry per ingest/query/lint/decision:
+`## [YYYY-MM-DD] <type> | <Title>` — parse with
+`grep "^## \[" wiki/log.md | tail -5`.
+
+## [2026-12-09] decision | Name settled: MaiCity, Apache 2.0, repo mainza-ai/maicity
+Docs previously split between "MaiCity" (plan) and "OpenGavel" (README/FOUNDATION). Repo creation settled it; OpenGavel retired (name collision noted).
+
+## [2026-12-09] ingest | Repository foundation (dc4da33, c004848)
+Empty GitHub repo initialized with README/FOUNDATION/plan/CONTRIBUTING/LICENSE plus .gitignore, CoC, SECURITY, templates, GitHub Actions CI.
+
+## [2026-12-09] ingest | Experience brainstorm + first prototype (8249f8f)
+Five Doors concept, council-loop stepper, citation pops, gavel stamp, budget seesaw — docs/EXPERIENCE.md + prototype/index.html.
+
+## [2026-12-09] decision | Specific pilot city and contact removed from all docs (e84decb)
+Project stays grounded on the archetype (small city ~16,000, part-time council, clerk-led) without naming a real city/person in documents.
+
+## [2026-12-09] ingest | Civic social network design (08b11f9)
+Graph of civic objects (not followers), per-role homes, designed social norms, Civic Passport, community board — docs/SOCIAL.md.
+
+## [2026-12-09] decision | Relationships-first reframe supersedes ledger-first framing (0f4f964)
+Data as traces of relationships; governance as hosts/circles/agreements; serendipity + small hellos in prototype — docs/RELATIONSHIPS.md becomes north star where older docs conflict.
+
+## [2026-12-09] ingest | Village hospitality philosophy (5330476)
+Strangers → neighbors → family; Welcome Table panel; 9th passport stamp — RELATIONSHIPS.md §8.
+
+## [2026-12-09] ingest | Help, close by — care routing + child safety layer (d3d6364)
+Urgency-sorted routing (911/988/211/Childhelp/CyberTipline/legal-aid), kid mode, sticky Help button — docs/HELP.md.
+
+## [2026-12-09] ingest | Visual standard — dawn scene, Meeting Mode, meaningful motion (126166d)
+docs/VISUAL.md: frameable screens, token system, motion budget, brag test. Prototype: SVG town scene + dark chamber theme.
+
+## [2026-12-09] ingest | Frontier visualization thesis (276e359)
+Living Constellation + aurora colorfields; every generated element resolves to a person/place/promise — docs/FRONTIER.md.
+
+## [2026-12-09] ingest | GPU-first rendering research (10122d1)
+WebGPU compute/bundles/indirect draws (Chrome guide, MDN); PixiJS/Impeller/Rive findings; 24k-particle WebGL2 live demo — docs/GPU.md.
+
+## [2026-12-09] ingest | Spirituality safe-space research (0ea6603)
+Pew harassment/avoidance data, GDPR special-category belief data, safeguarding; opt-in plural Quiet Room prototype — docs/SPIRIT.md.
+
+## [2026-12-09] ingest | Tech stack decision (5fe2e27)
+Next.js shell · PixiJS tiers · Postgres+ElectricSQL · FastAPI · Docling; spike criteria + revisit triggers — docs/STACK.md. Live WebGPU tier probe in prototype.
+
+## [2026-12-09] ingest | Memory systems + database performance (a6370b3)
+Three-memory architecture (civic-temporal/personal/procedural), benchmark-war caveat, town eval as arbiter; PgBouncer/pg_stat_statements/pgvector-now ops — docs/MEMORY.md + temporal scrubber prototype.
+
+## [2026-12-09] create | Wiki instantiated (Karpathy LLM-wiki pattern)
+wiki/ created: SCHEMA, index, log, overview, roadmap, sources, concept + entity pages; root AGENTS.md pointer; scripts/wiki_lint.py in CI. This entry is the wiki's birth certificate — backfilled from git history above.

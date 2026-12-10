@@ -1,0 +1,35 @@
+# Wiki index — MaiCity's compiled knowledge
+
+> Content catalog (Karpathy pattern: read this first, then drill in).
+> Maintained on every ingest. Schema: [SCHEMA.md](SCHEMA.md) ·
+> Chronology: [log.md](log.md) · Lint: `python3 scripts/wiki_lint.py`
+
+## Start here
+
+- [overview.md](overview.md) — MaiCity in one page: north star, status, stack-in-one-line
+- [roadmap.md](roadmap.md) — phases, gates, spikes, open decisions
+- [sources.md](sources.md) — every raw source (repo docs + external research)
+
+## Concepts
+
+- [concepts/relationships-first.md](concepts/relationships-first.md) — people, flow & serendipity over schemas; data as relationship traces; hosts & circles
+- [concepts/village-hospitality.md](concepts/village-hospitality.md) — strangers → neighbors → family; welcome before information; the table is the interface
+- [concepts/social-graph.md](concepts/social-graph.md) — graph of motions/places/questions (not followers); designed norms; productivity metrics
+- [concepts/trust-and-citation.md](concepts/trust-and-citation.md) — cite-or-silence, brief-don't-decide, humans own the record, legal guardrails
+- [concepts/frontier-visualization.md](concepts/frontier-visualization.md) — generative art where every element resolves to a person/place/promise
+- [concepts/gpu-rendering.md](concepts/gpu-rendering.md) — WebGPU flagship / WebGL2 / calm tiers; bundles, compute, adaptive governor
+- [concepts/memory-systems.md](concepts/memory-systems.md) — civic-temporal vs personal vs procedural memory; pgvector-now; town eval as arbiter
+- [concepts/local-first-data.md](concepts/local-first-data.md) — Postgres canonical + ElectricSQL/PowerSync spike; writes API-mediated
+- [concepts/help-and-care.md](concepts/help-and-care.md) — urgency-sorted help routing + protected child layer (911/988/211/Childhelp/legal aid)
+- [concepts/spiritual-safety.md](concepts/spiritual-safety.md) — opt-in plural Quiet Room; belief never inferred/stored/targeted; gated launch
+
+## Entities
+
+- [entities/personas.md](entities/personas.md) — seven doors: member, clerk, staff, resident, press, newcomer, student
+- [entities/demo-city.md](entities/demo-city.md) — the fictional sandbox town and its cast
+- [entities/prototype.md](entities/prototype.md) — the 18-panel living demo, panel by panel
+
+## Meta
+
+- [SCHEMA.md](SCHEMA.md) — how agents maintain this wiki (ingest/query/lint)
+- [log.md](log.md) — chronological record since 2026-12-09

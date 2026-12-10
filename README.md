@@ -75,6 +75,16 @@ an opt-in, plural, neutral Quiet Room where belief is never inferred,
 stored by default, or targeted, and safeguarding comes first. Deep
 research and the gated design are in [docs/SPIRIT.md](docs/SPIRIT.md).
 
+## Wiki — everything, organized
+
+All of the above (and more) is compiled into an LLM-maintained wiki in
+[`wiki/`](wiki/index.md) following Karpathy's LLM-wiki pattern: start at
+[`wiki/overview.md`](wiki/overview.md), browse the catalog in
+[`wiki/index.md`](wiki/index.md), and read [`wiki/SCHEMA.md`](wiki/SCHEMA.md)
+to see how agents keep it current (ingest / query / lint, with
+`scripts/wiki_lint.py` running in CI). New contributors and agents:
+start there.
+
 ## Principles
 
 - One city, one deployment. Each council owns its own instance and its own data.
