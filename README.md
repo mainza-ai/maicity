@@ -75,7 +75,10 @@ record. See [docs/LIVING.md](docs/LIVING.md) and wake the town in the
 prototype. And the point of the mirror is real building: residents add
 assets, post needs, offer skills, and show up — expanding the town's
 actual Welcome/Care/Knowledge/Commons capacity block by block. See
-[docs/BUILD.md](docs/BUILD.md) and the Build panel in the prototype.
+[docs/BUILD.md](docs/BUILD.md) and the Build panel in the prototype —
+which now sits on a real map of the town (own-data-first cartography:
+MapLibre + PMTiles + PostGIS parcels, Google's photorealistic 3D as a
+governed enhancement; see [docs/MAPS.md](docs/MAPS.md)).
 
 And spirituality — church, prayer, and the sacred are core to genuine
 connection for many neighbors, so the app makes careful room for them:

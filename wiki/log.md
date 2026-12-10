@@ -58,5 +58,8 @@ Generative Agents (Park et al.) memory/reflection/planning architecture adapted 
 ## [2026-12-12] decision | SimCity corrected: builder, not simulation
 User pivot: not a gaming app — residents connect/add/help for real and expand the town's capacity. docs/BUILD.md amends LIVING.md (ABCD asset-mapping research); prototype gains Build panel (place assets, resolve requests, capacity meters from verified placements); wiki/concepts/city-building.md created, alive-simulation amended.
 
+## [2026-12-12] ingest | Maps deep research — own-data-first cartography
+Google Maps Platform pricing/terms fetched in full (Dynamic Maps $7/1k after 10k free; 2D Tiles 100k free then $0.60/1k; Photorealistic 3D 1k free then $6/1k root requests, 2,500+ cities; no pre-fetch/store/rehost of tiles). Decision: MapLibre GL JS + self-hosted PMTiles town extract + PostGIS parcels as default; Google/Cesium photorealistic as governed enhancement behind budget caps. Prototype gains tappable SVG town map (6 pins) — docs/MAPS.md, wiki/concepts/maps.md.
+
 ## [2026-12-12] create | Mermaid diagram of everything
 wiki/diagram.md: 4 Mermaid diagrams (system overview, council-week loop, data/memory flow, roadmap gates) covering people, app tiers, sync/API/Postgres, three memories, safety gates, and phases. All 4 validated by rendering with @mermaid-js/mermaid-cli to SVG.

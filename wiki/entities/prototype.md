@@ -28,7 +28,8 @@ Open it in any browser.
 17. **Help, close by** — 6-category router, tap-to-call lifelines, **For kids** toggle; sticky 💛 Help button (all screens).
 18. **Living Town sim** — tick-based Demo City: 6 agents with mood/energy/social, emergent event feed, host-energy interventions (welcome/office hours/social), town stats (belonging/energy/harmony). Sandbox mirror only.
     Plus **Build the town together**: tappable block grid — choose an asset (welcome/fridge/tools/bench/library/light), place it, or tap glowing requests to resolve them; Welcome/Care/Knowledge/Commons capacities grow from placements. Rehearsal of the real four verbs (add/post/offer/show up).
-19. **Quiet Room** — opt-in plural contemplative space: per-visit chips (not saved), breath minute, anonymous candle wall, shared-table events, safety card.
+19. **Town map** — hand-drawn SVG Demo City with 6 tappable pins (library/welcome/riverfront/request/bench/tools); own-data-first cartography rehearsal (MapLibre+PMTiles+PostGIS in the real build).
+20. **Quiet Room** — opt-in plural contemplative space: per-visit chips (not saved), breath minute, anonymous candle wall, shared-table events, safety card.
 
 ## Verification habit
 

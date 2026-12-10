@@ -25,6 +25,7 @@
 - [concepts/spiritual-safety.md](concepts/spiritual-safety.md) — opt-in plural Quiet Room; belief never inferred/stored/targeted; gated launch
 - [concepts/alive-simulation.md](concepts/alive-simulation.md) — living mirror sim (agents, seasons, energy economics); game never touches the official record
 - [concepts/city-building.md](concepts/city-building.md) — SimCity corrected: real assets/requests/skills expand town capacity block by block
+- [concepts/maps.md](concepts/maps.md) — own-data-first cartography: MapLibre+PMTiles+PostGIS parcels; Google 3D as governed enhancement
 
 ## Entities
 

@@ -187,6 +187,16 @@
   body.night .cell.asset{background:var(--card)}
   body.night .cell{background:#122740}
   body.night .cell.request{background:#3a2f16}
+  /* Town map (own-data-first, docs/MAPS.md) */
+  .townmap{position:relative;height:340px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9e2cf}
+  .townmap svg{position:absolute;inset:0;width:100%;height:100%}
+  .pin{position:absolute;transform:translate(-50%,-92%);width:42px;height:42px;border-radius:50%;
+    background:#fff;border:2px solid var(--ink2);box-shadow:0 4px 12px rgba(16,35,63,.3);
+    cursor:pointer;font-size:1.2rem;display:grid;place-items:center;transition:transform .12s ease}
+  .pin:hover{transform:translate(-50%,-98%)}
+  .pin[aria-pressed="true"]{background:var(--amber);border-color:var(--amber-dark)}
+  body.night .pin{background:var(--card);color:var(--ink)}
+  body.night .pin[aria-pressed="true"]{background:var(--amber);color:#10233f}
   .legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
   .legend span{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 12px;background:#fff;border:1px solid var(--line)}
   .legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
@@ -677,6 +687,36 @@
         <li style="color:var(--muted)">Demo City currently: 1 welcome host, 1 quiet bench, 1 little library — and 3 open requests glowing amber. East Elm St is the darkest corner.</li>
       </ul>
       <p style="color:var(--muted);margin-bottom:0">In the real app every pin needs a named human behind it (hosts verify assets before they count toward capacity). Here, you&rsquo;re rehearsing being that human.</p>
+    </section>
+
+    <!-- TOWN MAP -->
+    <section class="panel wide-panel" aria-labelledby="mapH">
+      <div class="tag">🗺️ Maps · Your town, accurately drawn</div>
+      <h2 id="mapH">Every block you built, in its real place</h2>
+      <p>Own-data-first cartography (see <a href="../docs/MAPS.md">docs/MAPS.md</a>): in the real app this is a
+         MapLibre renderer over the town&rsquo;s own PMTiles + PostGIS parcels — stylable to our dawn tokens,
+         offline-capable, no per-view meter. Google&rsquo;s photorealistic 3D becomes an optional, budgeted
+         flyover where coverage exists. Here, it&rsquo;s a hand-drawn Demo City you can touch:</p>
+      <div class="townmap" id="townMap" role="group" aria-label="Stylized map of Demo City with tappable places">
+        <svg viewBox="0 0 800 340" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <rect x="0" y="0" width="800" height="340" fill="#e9e2cf"/>
+          <rect x="24" y="24" width="170" height="110" fill="#f7f4ec"/>
+          <rect x="330" y="20" width="180" height="96" fill="#f7f4ec"/>
+          <rect x="560" y="30" width="200" height="100" fill="#f7f4ec"/>
+          <rect x="40" y="180" width="140" height="90" fill="#f7f4ec"/>
+          <rect x="380" y="190" width="150" height="86" fill="#f7f4ec"/>
+          <ellipse cx="250" cy="70" rx="64" ry="34" fill="#b9d6a5"/>
+          <path d="M0,306 C200,262 420,332 800,282" fill="none" stroke="#35c4cf" stroke-width="26" opacity="0.75"/>
+          <path d="M0,84 L800,84 M0,172 L800,172 M0,258 L800,258" stroke="#fffdf7" stroke-width="13"/>
+          <path d="M150,0 L150,340 M330,0 L330,340 M520,0 L520,340 M680,0 L680,340" stroke="#fffdf7" stroke-width="13"/>
+          <g fill="#5b6572" font-size="14" font-family="system-ui,sans-serif">
+            <text x="18" y="76">Maple St</text><text x="18" y="164">Elm St</text>
+            <text x="18" y="250">River Rd</text><text x="536" y="164">Library Ln</text>
+          </g>
+        </svg>
+      </div>
+      <div id="mapDetail" class="gap-box" style="margin-top:12px" aria-live="polite"></div>
+      <p style="color:var(--muted);margin-bottom:0">Tap any pin: assets carry their human host, requests glow amber until a neighbor closes them — the coverage gaps are the call to action. Temporal layers (the town <i>as of</i> any year) ride on the same data in the real build.</p>
     </section>
 
     <!-- HELP, CLOSE BY -->
@@ -1820,6 +1860,47 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     });
   });
   renderGrid(); renderCaps();
+})();
+
+/* ---------- Town map pins (own-data-first; real build: MapLibre+PMTiles+PostGIS) ---------- */
+(function(){
+  var PINS = [
+    {id:"library", icon:"📚", x:42, y:30, name:"Library & archive", meta:"Knowledge commons · Library Ln",
+     story:"Little library inside, attorney office hours Thursdays, town archive upstairs. Parcel: civic zoning, built 1911 — tap-tested in Parcel Lens."},
+    {id:"welcome", icon:"🏡", x:18, y:50, name:"Welcome host — Rosa", meta:"Welcome capacity · Maple St",
+     story:"Your first door in town. Rosa walks newcomers to their first meeting and introduces June at the door."},
+    {id:"river", icon:"🌊", x:74, y:74, name:"The Riverfront", meta:"Commons · River Rd waterfront",
+     story:"Dock repairs promise lives here ($48,000, harbor reserve). Flood study, fishing access, Theo's Sunday mornings."},
+    {id:"elm", icon:"⚠️", x:30, y:80, name:"Elm St request", meta:"Open need · Care coverage gap",
+     story:"Sweeping help open since Tuesday, no host yet — the darkest corner on the map. Yours could be the first name on it."},
+    {id:"bench", icon:"🪑", x:58, y:44, name:"Quiet bench", meta:"Commons · built by Dev's crew",
+     story:"Shade, silence, and the best people-watching in town. Rest is infrastructure too."},
+    {id:"tools", icon:"🧰", label:"Tool library", x:66, y:36, name:"Tool library shelf", meta:"Commons · shared assets",
+     story:"Forty tools, one famously borrowed dolly. Hosted by Dev; capacity counts only while a human keeps it stocked."}
+  ];
+  var map = document.getElementById("townMap");
+  var detail = document.getElementById("mapDetail");
+  var pinBtns = [];
+  function showPin(p, btn){
+    pinBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+    btn.setAttribute("aria-pressed", "true");
+    detail.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = p.icon + " " + p.name + " ";
+    var m = document.createElement("span"); m.className = "when"; m.textContent = "— " + p.meta + ". ";
+    var s = document.createElement("span"); s.textContent = p.story;
+    detail.appendChild(b); detail.appendChild(m); detail.appendChild(s);
+  }
+  PINS.forEach(function(p){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "pin";
+    btn.style.left = p.x + "%"; btn.style.top = p.y + "%";
+    btn.textContent = p.icon;
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", p.name + " — " + p.meta);
+    btn.addEventListener("click", function(){ showPin(p, btn); });
+    map.appendChild(btn); pinBtns.push(btn);
+    if(p.id === "library") showPin(p, btn);
+  });
 })();
 </script>
 </body>
