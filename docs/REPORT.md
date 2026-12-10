@@ -109,3 +109,30 @@ Sequence strictly by wedge value: **eval harness + ingestion spike
 first** (they de-risk everything downstream), ledger/sync in parallel,
 identity tiers just before the pilot (not before), maps spike when
 Parcel Lens becomes the asked-for moment. Details: IMPLEMENTATION.md §14.
+
+## 8. Second audit (2026-12-12): "traditional website" critique
+
+Executed re-audit (screenshots at desktop + 500px): even after the
+app-shell/launcher round, home still opened with a text hero, a card
+grid, and stacked panels — legible, but *document-shaped*. Findings:
+
+- **Scroll depth remains the price of admission:** quest + constellation
+  stacked below the launcher meant the "world" was still a page.
+- **Panels render as cards in a column** — each surface is a bordered
+  rectangle of prose; the frontier visuals existed but were *inside*
+  documents, not *the world itself*.
+- **No ambient aliveness in the shell:** nothing moved unless you
+  opened a specific panel; readiness/energy had to be discovered.
+
+**Transformation shipped this round:** home is now an immersive world
+screen — a full-bleed living canvas (90 drifting constellation nodes
++ threads + aurora behind the skyline, pointer-reactive, quest
+completion fires a pulse ring through it) filling 88svh; the launcher
+is a horizontal snap-scroll dock of glass tiles overlaid at its base;
+Week Quest pulls up as a HUD card overlapping the world; the
+constellation *panel* leaves home (it lives in its focused view and
+in the world canvas itself). Home scroll is now ~2 viewports to
+footer, and the first thing a resident sees is the town, alive —
+not an article about it. Remaining honest gap: focused views are
+still panel-shaped (Phase-2 work: canvas-first surfaces per view,
+per PLAY.md §5) — but the front door is now a world, not a website.

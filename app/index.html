@@ -399,6 +399,13 @@
   /* APP SHELL: home launcher + focused views (no endless scroll by default) */
   body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
   .view-hidden{display:none !important}
+  /* IMMERSIVE WORLD HOME: full-bleed living canvas, dock launcher, HUD quest */
+  .world-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  body.shell-home .hero{min-height:88svh;display:flex;flex-direction:column;justify-content:center}
+  body.shell-home #questPanel{margin-top:-56px;position:relative;z-index:6}
+  .launcher-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 2px 16px}
+  .tile{min-width:158px;scroll-snap-align:start}
+  @media (max-width:640px){ .tile{min-width:128px;min-height:98px} body.shell-home .hero{min-height:82svh} }
   #helpFab{display:none}
   #mobileNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
     background:rgba(13,24,38,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.18);
@@ -442,6 +449,7 @@
        neighbors — prepare together, decide together, keep promises to each
        other, and bump into each other along the way. Try every door below.</p>
     <p class="fine">This is the application, running live in your browser. <b>No account needed</b> — everything here is open at face value; profiles are always opt-in. Every button writes to the same shared town record — that spine is the thesis of plan.md.</p>
+    <canvas id="worldCanvas" class="world-canvas" aria-hidden="true"></canvas>
     <div class="aurora a1" aria-hidden="true"></div>
     <div class="aurora a2" aria-hidden="true"></div>
     <div class="aurora a3" aria-hidden="true"></div>
@@ -2675,6 +2683,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
         "<p style='color:var(--muted)'>That loop is the real app in miniature: prepare with citations, decide in the open, follow through, report back. Now go do it for real — the panels below are the same moves, with neighbors.</p></div>";
       say("🏆 Week Quest complete! Stamp earned: Play the week 🎮");
       earn("quest");
+      if(window.worldPulse) window.worldPulse();
       resetBtn.hidden = false;
       return;
     }
@@ -2781,7 +2790,7 @@ function showView(mode, target, title){
   if(mode === "all"){
     blocks.forEach(function(el){ el.classList.remove("view-hidden"); });
   } else if(mode === "home"){
-    visible = [".hero", "#launcherPanel", "#questPanel", '.panel[aria-labelledby="constH"]', "footer"];
+    visible = [".hero", "#launcherPanel", "#questPanel", "footer"];
   } else if(mode === "doors"){
     visible = ["#doorsPanel", ".loop"];
   } else {
@@ -2798,6 +2807,7 @@ function showView(mode, target, title){
     var active = a.dataset.view === mode;
     a.classList.toggle("active", active);
   });
+  document.body.classList.toggle("shell-home", mode === "home");
   window.scrollTo(0, 0);
 }
 (function(){
@@ -2816,6 +2826,89 @@ function showView(mode, target, title){
     showView("home");
   });
   showView("home");
+})();
+
+/* ---------- IMMERSIVE WORLD: living canvas behind the home hero ---------- */
+(function(){
+  var canvas = document.getElementById("worldCanvas");
+  if(!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, running = true, rings = [], heroEl = canvas.parentElement;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var seed = 42;
+  function rnd(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  var N = 90, P = [];
+  for(var i = 0; i < N; i++){
+    P.push({x: rnd(), y: rnd() * .82, vx: (rnd() - .5) * .00022, vy: (rnd() - .5) * .00016,
+            r: 1.2 + rnd() * 2.4, gold: rnd() < .3, ph: rnd() * 6.28});
+  }
+  var pointer = {x: -999, y: -999};
+  function sizeIt(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = heroEl.clientWidth; H = heroEl.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function frame(t){
+    ctx.clearRect(0, 0, W, H);
+    var i, j, a, b, dx, dy, d;
+    for(i = 0; i < N; i++){
+      a = P[i];
+      if(!reduced){
+        a.x += a.vx; a.y += a.vy;
+        if(a.x < 0 || a.x > 1) a.vx *= -1;
+        if(a.y < 0 || a.y > .86) a.vy *= -1;
+      }
+      a.px = a.x * W; a.py = a.y * H;
+    }
+    ctx.lineWidth = 1;
+    for(i = 0; i < N; i++){
+      for(j = i + 1; j < N; j++){
+        a = P[i]; b = P[j];
+        dx = a.px - b.px; dy = a.py - b.py; d = dx * dx + dy * dy;
+        if(d < 12100){
+          ctx.strokeStyle = "rgba(255,255,255," + (0.13 * (1 - d / 12100)).toFixed(3) + ")";
+          ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
+        }
+      }
+    }
+    for(i = 0; i < N; i++){
+      a = P[i];
+      dx = a.px - pointer.x; dy = a.py - pointer.y; d = Math.sqrt(dx * dx + dy * dy);
+      var tw = reduced ? .8 : .55 + .45 * Math.sin(t * .001 + a.ph);
+      ctx.shadowBlur = d < 170 ? 16 : 8;
+      ctx.shadowColor = a.gold ? "#e8a33d" : "#35c4cf";
+      ctx.fillStyle = a.gold ? "rgba(232,163,61," + tw.toFixed(2) + ")" : "rgba(140,225,235," + (tw * .85).toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(a.px, a.py, a.r, 0, 7); ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    rings = rings.filter(function(rg){
+      rg.r += 2.6; rg.a -= .015;
+      if(rg.a <= 0) return false;
+      ctx.strokeStyle = "rgba(232,163,61," + rg.a.toFixed(2) + ")";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, 7); ctx.stroke();
+      return true;
+    });
+  }
+  window.worldPulse = function(){
+    for(var k = 0; k < 3; k++) rings.push({x: rnd() * W, y: rnd() * H * .7, r: 6 + k * 14, a: .9});
+    if(reduced) frame(1200);
+  };
+  heroEl.addEventListener("pointermove", function(e){
+    var r = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top;
+  });
+  heroEl.addEventListener("pointerleave", function(){ pointer.x = -999; pointer.y = -999; });
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){ running = en.isIntersecting; });
+    }, {threshold: .02}).observe(heroEl);
+  }
+  window.addEventListener("resize", function(){ sizeIt(); if(reduced) frame(1200); });
+  sizeIt();
+  if(reduced){ frame(1200); }
+  else { (function loop(t){ if(running) frame(t || 0); requestAnimationFrame(loop); })(0); }
 })();
 </script>
 </body>
