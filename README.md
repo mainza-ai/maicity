@@ -104,7 +104,9 @@ to see how agents keep it current (ingest / query / lint, with
 start there. The comprehensive build plan — access tiers (visitor-first,
 opt-in profiles), all 22 features, workstreams, phase gates — is
 [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md). Executed gap audits
-and build evidence are in [docs/REPORT.md](docs/REPORT.md).
+and build evidence are in [docs/REPORT.md](docs/REPORT.md). Playing
+over reading is the doctrine in [docs/PLAY.md](docs/PLAY.md) — the
+Week Quest game leads the application.
 Location-aware by design: enter a ZIP code and MaiCity responds with
 your town instance, timezone, county help, and parcel coverage —
 precision-labeled, device-only by default. See

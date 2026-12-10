@@ -31,6 +31,7 @@
 - [concepts/mobile-first.md](concepts/mobile-first.md) — phone portrait is canonical: bottom thumb-nav, 44px targets, offline packs, low-end reference device budgets
 - [concepts/location.md](concepts/location.md) — ZIP in, relevant town out: resolution pipeline (exact→prefix→provider), precision labels, device-only storage, instance discovery
 - [concepts/visual-storytelling.md](concepts/visual-storytelling.md) — continuity-first narrative: world-state anchors + QA judge (CANVAS/Narrative Weaver/PlotCraft via Lacuna); Town Story player built
+- [concepts/play-first.md](concepts/play-first.md) — visual/interactive over text: Week Quest playable loop leads the app; first interaction <5s doctrine
 - [concepts/implementation-plan.md](concepts/implementation-plan.md) — the full build plan: access tiers (visitor-first, opt-in profiles), 22 features, 8 workstreams, phase gates
 
 ## Entities

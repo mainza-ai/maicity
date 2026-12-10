@@ -211,6 +211,31 @@
     border-radius:10px;background:#fff;color:var(--ink)}
   .cap-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-weight:700}
   .cap-row label{display:flex;gap:7px;align-items:center;cursor:pointer}
+  /* Week Quest game */
+  .quest-path{display:flex;justify-content:space-between;gap:6px;margin:14px 2px 4px}
+  .qstation{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:#fff;
+    font-size:1.35rem;display:grid;place-items:center;color:var(--ink)}
+  .qstation.current{border-color:var(--amber-dark);background:#fdf3df;box-shadow:0 0 0 5px rgba(232,163,61,.25)}
+  .qstation.done{background:var(--teal);border-color:var(--teal-dark)}
+  body.night .qstation{background:var(--card);color:var(--ink)}
+  body.night .qstation.current{background:#3a2f16}
+  .quest-stage{position:relative;margin-top:10px}
+  .packet-visual{position:relative;height:196px;border-radius:14px;border:1px solid var(--line);
+    background:repeating-linear-gradient(180deg,#fffdf7 0 26px,#efe8d5 26px 28px);overflow:hidden}
+  .cite-dot{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--amber-dark);
+    background:var(--amber);color:var(--ink);font-weight:900;cursor:pointer;animation:cite-pulse 1.2s ease-in-out infinite}
+  @keyframes cite-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+  .cite-dot.found{background:var(--teal);color:#fff;border-color:var(--teal-dark);animation:none}
+  .meter-wrap{position:relative;height:28px;background:#e8e0ca;border-radius:999px;margin:16px 0 6px}
+  body.night .meter-wrap{background:#22384f}
+  .meter-zone{position:absolute;left:42%;width:16%;top:0;bottom:0;background:var(--amber);border-radius:999px}
+  .meter-marker{position:absolute;top:-5px;width:7px;height:38px;background:var(--ink);border-radius:4px}
+  body.night .meter-marker{background:#fff}
+  .task-btn{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 15px;border:2px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+  .task-btn.done{background:#e6f4ec;border-color:var(--ok);text-decoration:line-through}
+  body.night .task-btn{background:var(--card)}
+  body.night .task-btn.done{background:#14301f}
   /* Global search */
   #searchOverlay{position:fixed;inset:0;background:rgba(8,17,32,.68);z-index:80;display:grid;
     place-items:start center;padding:10vh 16px 16px}
@@ -451,6 +476,19 @@
 
   <div class="grid">
 
+    <!-- WEEK QUEST GAME -->
+    <section class="panel wide-panel" id="questPanel" aria-labelledby="questH">
+      <div class="tag">🎮 Play the week · Week Quest</div>
+      <h2 id="questH">One week in MaiCity — play it through</h2>
+      <p>Five stations, five tiny civic moves. Do them in order; finish the week, earn the stamp.
+         This is the practice town — the real record stays grave in the panels below.</p>
+      <div class="quest-path" id="questPath" role="group" aria-label="Week Quest stations"></div>
+      <div class="loop-bar" aria-hidden="true"><div id="questFill" style="height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:999px;transition:width .5s ease"></div></div>
+      <div class="quest-stage" id="questStage"></div>
+      <p id="questMsg" aria-live="polite" style="font-weight:700;min-height:1.4em"></p>
+      <button class="btn ghost" id="questReset" type="button" hidden style="background:#fff;color:var(--ink);border:2px solid var(--line)">↺ Play the week again</button>
+    </section>
+
     <!-- LIVING CONSTELLATION -->
     <section class="panel wide-panel" aria-labelledby="constH">
       <div class="tag">🌌 Frontier · The Living Constellation</div>
@@ -611,8 +649,8 @@
       <div class="tag">🎟️ Signature · Civic Passport</div>
       <h2 id="passH">Collect stamps by doing the week</h2>
       <p>Stamps celebrate <em>exploration, kindness, and contribution</em> — never positions taken, never popularity.
-         Yours is private by default. Earn all <b>11</b> by walking the whole loop — meeting, welcoming, and tending people counts:</p>
-      <p class="tally" id="passportCount" aria-live="polite">0 of 11 stamps</p>
+         Yours is private by default. Earn all <b>12</b> by walking the whole loop — meeting, welcoming, and tending people counts:</p>
+      <p class="tally" id="passportCount" aria-live="polite">0 of 12 stamps</p>
       <div class="passport" id="passport">
         <div class="pstamp" data-stamp="door"><span class="em">🚪</span>Walk a door</div>
         <div class="pstamp" data-stamp="cite"><span class="em">🔍</span>Pop a citation</div>
@@ -625,6 +663,7 @@
         <div class="pstamp" data-stamp="welcome"><span class="em">🏡</span>Welcome a neighbor</div>
         <div class="pstamp" data-stamp="tend"><span class="em">🌱</span>Tend the town</div>
         <div class="pstamp" data-stamp="story"><span class="em">🎬</span>Watch the week</div>
+        <div class="pstamp" data-stamp="quest"><span class="em">🎮</span>Play the week</div>
       </div>
     </section>
 
@@ -741,10 +780,7 @@
     <section class="panel wide-panel" id="buildPanel" aria-labelledby="buildH">
       <div class="tag">🏗️ Build together · Real capacity, block by block</div>
       <h2 id="buildH">Expand MaiCity — with things that stay built</h2>
-      <p>Think SimCity, corrected: this isn&rsquo;t a game. Every block you place is a <b>real verb</b> —
-         host something, stock something, show up for a neighbor. In the real town, each pin has a named
-         human behind it and each request gets closed by a person. The map below is a rehearsal of that
-         ledger: dark corners are where the town needs you most.</p>
+      <p>SimCity, corrected: every block you place is a <b>real verb</b> (host, stock, show up) with a named human behind it. Dark corners are where the town needs you most.</p>
       <div id="capBars" aria-label="Town capacities">
         <div class="trait"><b>Welcome capacity</b> <span id="capVal-welcome">–</span><div class="bar"><div class="fill" id="capFill-welcome" style="width:0%"></div></div></div>
         <div class="trait"><b>Care coverage</b> <span id="capVal-care">–</span><div class="bar"><div class="fill" id="capFill-care" style="width:0%"></div></div></div>
@@ -802,10 +838,7 @@
     <section class="panel wide-panel" aria-labelledby="zipH">
       <div class="tag">📍 Location · ZIP code in, your town out</div>
       <h2 id="zipH">Data relevant to where you live</h2>
-      <p>Enter a ZIP code and MaiCity responds with *your* place: timezone-correct meeting times,
-         county-first help routes, parcel coverage, and whether a MaiCity instance serves your town.
-         ZIP-level only — never your exact address — stored only on this device, clearable anytime,
-         no account needed. Design: <a href="../docs/LOCATION.md">docs/LOCATION.md</a>.</p>
+      <p>Enter a ZIP code: MaiCity responds with your place — instance, timezone, county help, parcel coverage. Precision-labeled, device-only, clearable. <a href="../docs/LOCATION.md">docs/LOCATION.md</a>.</p>
       <form id="zipForm" class="zip-row">
         <label class="sr-only" for="zipInput">ZIP code</label>
         <input type="text" id="zipInput" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="e.g. 10001 or 10001-1234">
@@ -830,10 +863,7 @@
     <section class="panel wide-panel" id="llmPanel" aria-labelledby="llmH" tabindex="-1">
       <div class="tag">⚙️ AI engine · Plug in your LLM</div>
       <h2 id="llmH">The soul of MaiCity — your engine, your choice</h2>
-      <p>Any OpenAI-compatible endpoint works: a local model on the town&rsquo;s own machine, a hosted
-         provider with your own key, or no AI at all (the town record, map, and help routes work
-         fully without one). One contract — base URL + key + model — drives briefings, memory
-         reflection, and the living town. Design: <a href="../docs/LLM.md">docs/LLM.md</a>.</p>
+      <p>Any OpenAI-compatible endpoint works — local, hosted, or none. One contract: base URL + key + model. Design: <a href="../docs/LLM.md">docs/LLM.md</a>.</p>
       <div class="mode-grid" role="radiogroup" aria-label="AI mode">
         <label class="mode-card"><input type="radio" name="llmmode" value="none"> <b>🌿 No AI</b>
           <small>Nothing leaves the box. Core town record complete; AI features rest gracefully.</small></label>
@@ -921,11 +951,7 @@
     <section class="panel wide-panel" aria-labelledby="quietH">
       <div class="tag">🕊️ Spirituality · The Quiet Room (opt-in)</div>
       <h2 id="quietH">A safe space for the sacred in everyday town life</h2>
-      <p>For many neighbors, church, prayer, and spiritual practice are where meaning, mourning,
-         gratitude, and belonging live — the core of genuine connection. This room is <b>opt-in,
-         plural, and hosted by neighbors, never by the platform or the city</b>. Nothing here is
-         stored about your beliefs, recommended from them, or shown to anyone else. Traditions
-         below are just for this visit — pick any, pick none, change your mind.</p>
+      <p>Faith and spirituality are core to many neighbors&rsquo; lives — this room makes careful room for them: opt-in, plural, anonymous by default, hosted by neighbors, never by the platform or the city.</p>
       <div class="trad-row" role="group" aria-label="Sit with whichever tradition is yours today (not saved)">
         <button class="trad-chip" aria-pressed="false" type="button">✝️ Christian</button>
         <button class="trad-chip" aria-pressed="false" type="button">✡️ Jewish</button>
@@ -1164,7 +1190,7 @@ var earnedStamps = {};
 function paintPassport(){
   var n = Object.keys(earnedStamps).length;
   document.getElementById("passportCount").textContent =
-    n + " of 11 stamps" + (n === 11 ? " — full loop! 🏛️ You prepared, met people, welcomed them in, tended the town, watched the week, decided, followed through, and reported." : "");
+    n + " of 12 stamps" + (n === 12 ? " — full loop! 🏛️ You prepared, met people, welcomed them in, tended the town, played and watched the week, decided, followed through, and reported." : "");
 }
 function earn(key){
   if(earnedStamps[key]) return; earnedStamps[key] = true;
@@ -2526,6 +2552,138 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     var saved = window.localStorage.getItem("maicityZip");
     if(saved){ input.value = saved; var c0 = resolveZip(saved); if(!c0.error) render(c0); }
   } catch(e){}
+})();
+
+/* ---------- Week Quest: play the council week in five stations ---------- */
+(function(){
+  var ICONS = ["📄", "🔨", "⚖️", "🌱", "📰"];
+  var stageEl = document.getElementById("questStage");
+  var pathEl = document.getElementById("questPath");
+  var fillEl = document.getElementById("questFill");
+  var msgEl = document.getElementById("questMsg");
+  var resetBtn = document.getElementById("questReset");
+  var idx = 0, done = [false, false, false, false, false], meterTimer = null;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function say(t){ msgEl.textContent = t; }
+  function renderPath(){
+    pathEl.innerHTML = "";
+    ICONS.forEach(function(ic, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = ic;
+      b.className = "qstation" + (done[i] ? " done" : i === idx ? " current" : "");
+      b.disabled = true;
+      b.setAttribute("aria-label", "Station " + (i + 1) + [" Prepare", " Meet", " Decide", " Follow through", " Report"][i] + (done[i] ? " — complete" : i === idx ? " — in progress" : ""));
+      pathEl.appendChild(b);
+    });
+    fillEl.style.width = (done.filter(Boolean).length / 5 * 100) + "%";
+  }
+  function stopMeter(){
+    if(meterTimer){ clearInterval(meterTimer); meterTimer = null; }
+  }
+  function complete(){
+    stopMeter();
+    done[idx] = true;
+    idx++;
+    renderPath();
+    if(idx >= 5){
+      stageEl.innerHTML = "<div style='text-align:center;padding:22px 10px'><div style='font-size:3rem'>🏆</div>" +
+        "<h3 style='margin:.2em 0'>Week complete — you kept a promise to the town</h3>" +
+        "<p style='color:var(--muted)'>That loop is the real app in miniature: prepare with citations, decide in the open, follow through, report back. Now go do it for real — the panels below are the same moves, with neighbors.</p></div>";
+      say("🏆 Week Quest complete! Stamp earned: Play the week 🎮");
+      earn("quest");
+      resetBtn.hidden = false;
+      return;
+    }
+    renderStage();
+  }
+  function renderStage(){
+    stopMeter();
+    stageEl.innerHTML = "";
+    if(idx === 0){
+      say("Station 1 · Prepare — tap all 3 glowing citation dots in the packet.");
+      var found = 0;
+      var wrap = document.createElement("div");
+      wrap.innerHTML = "<div class='packet-visual'>" +
+        "<button type='button' class='cite-dot' data-p='p.14' style='left:12%;top:22%' aria-label='Citation page 14'>p.14</button>" +
+        "<button type='button' class='cite-dot' data-p='p.15' style='left:46%;top:52%' aria-label='Citation page 15'>p.15</button>" +
+        "<button type='button' class='cite-dot' data-p='p.31' style='left:76%;top:30%' aria-label='Citation page 31'>p.31</button></div>";
+      stageEl.appendChild(wrap);
+      wrap.querySelectorAll(".cite-dot").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(btn.classList.contains("found")) return;
+          btn.classList.add("found"); btn.textContent = "✓";
+          found++;
+          say("Citation " + btn.dataset.p + " verified (" + found + "/3) — every claim carries its page.");
+          if(found === 3) complete();
+        });
+      });
+    } else if(idx === 1){
+      say("Station 2 · Meet — stamp the gavel while the marker is in the gold zone.");
+      var pos = 0, dir = 1;
+      stageEl.innerHTML = "<div class='meter-wrap'><div class='meter-zone'></div><div class='meter-marker' id='qMarker'></div></div>" +
+        "<button class='btn amber' id='qStamp' type='button' style='min-height:52px'>🔨 Stamp the vote!</button>";
+      var marker = stageEl.querySelector("#qMarker");
+      var step = reduced ? 0.7 : 1.7;
+      meterTimer = setInterval(function(){
+        pos += dir * step;
+        if(pos >= 100){ pos = 100; dir = -1; }
+        if(pos <= 0){ pos = 0; dir = 1; }
+        marker.style.left = "calc(" + pos + "% - 3px)";
+      }, 30);
+      stageEl.querySelector("#qStamp").addEventListener("click", function(){
+        if(pos >= 42 && pos <= 58){
+          say("🔨 Stamped in the gold — recorded 6–1, with the appendix gap carried into the minute.");
+          complete();
+        } else {
+          say("Off the mark — the town can wait. Watch for gold and stamp again.");
+        }
+      });
+    } else if(idx === 2){
+      say("Station 3 · Decide — shift $45–55k to roads, then lock the budget.");
+      stageEl.innerHTML = "<label for='qBudget'><b>Shift to roads:</b> <span id='qBudgetOut'>$0k</span> of $120k</label>" +
+        "<input type='range' id='qBudget' min='0' max='120' step='5' value='0' style='width:100%;accent-color:var(--amber-dark);height:40px;cursor:pointer' aria-label='Shift budget to roads in thousands'>" +
+        "<button class='btn' id='qLock' type='button'>🔒 Lock the budget</button>";
+      var rng = stageEl.querySelector("#qBudget");
+      rng.addEventListener("input", function(){ stageEl.querySelector("#qBudgetOut").textContent = "$" + rng.value + "k"; });
+      stageEl.querySelector("#qLock").addEventListener("click", function(){
+        var v = Number(rng.value);
+        if(v >= 45 && v <= 55){ say("⚖️ Locked at $" + v + "k — roads gain, library keeps its evenings. Tradeoff visible to all."); complete(); }
+        else say("Not yet — aim for the $45–55k band where roads gain without breaking the library.");
+      });
+    } else if(idx === 3){
+      say("Station 4 · Follow through — clear all 3 missions.");
+      var tasks = ["🤝 Confirm Theo's welcome ride", "📚 Stock the little library", "🗂️ Publish minutes within 5 days"];
+      var left = tasks.length;
+      stageEl.innerHTML = "";
+      tasks.forEach(function(t){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "task-btn"; b.textContent = "☐ " + t;
+        b.addEventListener("click", function(){
+          if(b.classList.contains("done")) return;
+          b.classList.add("done"); b.textContent = "✓ " + t;
+          left--;
+          say(left > 0 ? left + " mission" + (left === 1 ? "" : "s") + " left — the board is watching." : "All missions cleared — promises kept in daylight.");
+          if(left === 0) complete();
+        });
+        stageEl.appendChild(b);
+      });
+    } else if(idx === 4){
+      say("Station 5 · Report — deliver tonight's town report.");
+      stageEl.innerHTML = "<div style='text-align:center;padding:18px 10px 6px'><button class='btn amber' id='qDeliver' type='button' style='min-height:56px;font-size:1.1rem'>📰 Deliver the report</button></div>";
+      stageEl.querySelector("#qDeliver").addEventListener("click", function(){
+        say("📰 Delivered — plain language, permanent links, in every neighbor's language. The week completes.");
+        complete();
+      });
+    }
+  }
+  resetBtn.addEventListener("click", function(){
+    stopMeter();
+    idx = 0; done = [false, false, false, false, false];
+    resetBtn.hidden = true;
+    renderPath(); renderStage();
+    say("↺ A new week in the town. Station 1 awaits.");
+  });
+  renderPath(); renderStage();
 })();
 </script>
 </body>
