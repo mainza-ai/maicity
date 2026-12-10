@@ -223,6 +223,10 @@
   #searchResults button{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);
     padding:12px 8px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
   #searchResults button:hover{background:var(--paper)}
+  .zip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .zip-row input{flex:1 1 200px;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+  .zip-result{margin-top:14px}
   /* Town Story player */
   .story-visual{height:190px;border-radius:14px;display:grid;place-items:center;font-size:4.4rem;
     transition:background .6s ease;border:1px solid var(--line)}
@@ -792,6 +796,34 @@
       </div>
       <div id="mapDetail" class="gap-box" style="margin-top:12px" aria-live="polite"></div>
       <p style="color:var(--muted);margin-bottom:0">Tap any pin: assets carry their human host, requests glow amber until a neighbor closes them — the coverage gaps are the call to action. Temporal layers (the town <i>as of</i> any year) ride on the same data in the real build.</p>
+    </section>
+
+    <!-- LOCATION: ZIP IN, YOUR TOWN OUT -->
+    <section class="panel wide-panel" aria-labelledby="zipH">
+      <div class="tag">📍 Location · ZIP code in, your town out</div>
+      <h2 id="zipH">Data relevant to where you live</h2>
+      <p>Enter a ZIP code and MaiCity responds with *your* place: timezone-correct meeting times,
+         county-first help routes, parcel coverage, and whether a MaiCity instance serves your town.
+         ZIP-level only — never your exact address — stored only on this device, clearable anytime,
+         no account needed. Design: <a href="../docs/LOCATION.md">docs/LOCATION.md</a>.</p>
+      <form id="zipForm" class="zip-row">
+        <label class="sr-only" for="zipInput">ZIP code</label>
+        <input type="text" id="zipInput" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="e.g. 10001 or 10001-1234">
+        <button class="btn" type="submit">📍 Show my town</button>
+        <button class="btn ghost" id="zipClear" type="button" style="background:#fff;color:var(--ink);border:2px solid var(--line)">Clear my ZIP</button>
+      </form>
+      <p id="zipError" role="alert" style="color:var(--danger);font-weight:800" hidden></p>
+      <div id="zipResult" class="zip-result" hidden>
+        <div class="help-card" style="background:var(--paper)">
+          <h3 id="zipTitle" style="margin:.1em 0 .3em"></h3>
+          <p id="zipMeta" style="margin:.2em 0"></p>
+          <ul id="zipRelevant" style="margin:.4em 0 0;padding-left:1.2em"></ul>
+          <div class="enc-btns">
+            <a class="btn" href="#helpPanel" style="text-decoration:none">💛 Help near me</a>
+            <a class="btn ghost" href="#townMap" style="text-decoration:none;background:#fff;color:var(--ink);border:2px solid var(--line)">🗺️ See the map</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- AI ENGINE SETTINGS -->
@@ -2363,6 +2395,137 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     }
   });
   render("");
+})();
+
+/* ---------- Location: ZIP in, relevant town out (mirrors services/api resolver) ---------- */
+(function(){
+  var SEED = {
+    "00501":["Holtsville","NY","Suffolk",40.815,-73.045,"America/New_York"],
+    "00901":["San Juan","PR","San Juan",18.465,-66.118,"America/Puerto_Rico"],
+    "02108":["Boston","MA","Suffolk",42.357,-71.065,"America/New_York"],
+    "02903":["Providence","RI","Providence",41.824,-71.413,"America/New_York"],
+    "04101":["Portland","ME","Cumberland",43.661,-70.255,"America/New_York"],
+    "06510":["New Haven","CT","New Haven",41.308,-72.928,"America/New_York"],
+    "10001":["New York","NY","New York",40.750,-73.997,"America/New_York"],
+    "19103":["Philadelphia","PA","Philadelphia",39.952,-75.165,"America/New_York"],
+    "23510":["Norfolk","VA","City of Norfolk",36.850,-76.285,"America/New_York"],
+    "30301":["Atlanta","GA","Fulton",33.752,-84.391,"America/New_York"],
+    "33101":["Miami","FL","Miami-Dade",25.775,-80.208,"America/New_York"],
+    "37201":["Nashville","TN","Davidson",36.165,-86.784,"America/Chicago"],
+    "38103":["Memphis","TN","Shelby",35.149,-90.049,"America/Chicago"],
+    "43215":["Columbus","OH","Franklin",39.962,-83.000,"America/New_York"],
+    "48226":["Detroit","MI","Wayne",42.331,-83.046,"America/Detroit"],
+    "53203":["Milwaukee","WI","Milwaukee",43.038,-87.911,"America/Chicago"],
+    "55401":["Minneapolis","MN","Hennepin",44.977,-93.269,"America/Chicago"],
+    "60601":["Chicago","IL","Cook",41.886,-87.618,"America/Chicago"],
+    "63101":["St. Louis","MO","St. Louis",38.627,-90.199,"America/Chicago"],
+    "64106":["Kansas City","MO","Jackson",39.099,-94.578,"America/Chicago"],
+    "70112":["New Orleans","LA","Orleans",29.951,-90.076,"America/Chicago"],
+    "75201":["Dallas","TX","Dallas",32.787,-96.799,"America/Chicago"],
+    "78701":["Austin","TX","Travis",30.271,-97.743,"America/Chicago"],
+    "80202":["Denver","CO","Denver",39.752,-104.999,"America/Denver"],
+    "85003":["Phoenix","AZ","Maricopa",33.448,-112.074,"America/Phoenix"],
+    "89101":["Las Vegas","NV","Clark",36.171,-115.139,"America/Los_Angeles"],
+    "90012":["Los Angeles","CA","Los Angeles",34.061,-118.238,"America/Los_Angeles"],
+    "94110":["San Francisco","CA","San Francisco",37.750,-122.417,"America/Los_Angeles"],
+    "96813":["Honolulu","HI","Honolulu",21.309,-157.858,"Pacific/Honolulu"],
+    "97201":["Portland","OR","Multnomah",45.515,-122.683,"America/Los_Angeles"],
+    "98101":["Seattle","WA","King",47.606,-122.332,"America/Los_Angeles"],
+    "99501":["Anchorage","AK","Anchorage",61.218,-149.900,"America/Anchorage"]
+  };
+  var PREFIX = [["006","009","PR"],["010","027","MA"],["028","029","RI"],["030","038","NH"],["040","049","ME"],["050","059","VT"],["060","069","CT"],["070","089","NJ"],["100","149","NY"],["150","196","PA"],["197","199","DE"],["200","209","DC"],["210","219","MD"],["220","246","VA"],["247","269","WV"],["270","289","NC"],["290","299","SC"],["300","319","GA"],["320","349","FL"],["350","369","AL"],["370","385","TN"],["386","397","MS"],["400","427","KY"],["430","459","OH"],["460","479","IN"],["480","499","MI"],["500","528","IA"],["529","549","WI"],["550","567","MN"],["570","577","SD"],["580","599","ND"],["600","629","IL"],["630","658","MO"],["660","679","KS"],["680","693","NE"],["700","713","LA"],["714","729","AR"],["730","749","OK"],["750","799","TX"],["800","816","CO"],["817","831","WY"],["832","838","ID"],["840","847","UT"],["850","865","AZ"],["870","884","NM"],["885","885","TX"],["889","898","NV"],["900","961","CA"],["967","968","HI"],["970","979","OR"],["980","994","WA"],["995","999","AK"]];
+  var REGIONS = {"0":"Northeast","1":"Northeast","2":"Mid-Atlantic / Southeast","3":"Southeast","4":"Great Lakes","5":"Midwest","6":"Central","7":"South Central","8":"Mountain West","9":"Pacific West"};
+  function resolveZip(raw){
+    var m = /^(\d{5})(?:-\d{4})?$/.exec(String(raw || "").trim());
+    if(!m) return {error: "Enter a 5-digit ZIP code (ZIP+4 like 10001-1234 also works)."};
+    var zip5 = m[1], region = REGIONS[zip5.charAt(0)] || "United States";
+    var hit = SEED[zip5];
+    if(hit){
+      return {zip5: zip5, city: hit[0], state: hit[1], county: hit[2], lat: hit[3], lon: hit[4],
+              timezone: hit[5], region: region, precision: "zip5", source: "bundled dataset (this device)"};
+    }
+    var prefix = zip5.slice(0, 3), state = null;
+    for(var i = 0; i < PREFIX.length; i++){
+      if(prefix >= PREFIX[i][0] && prefix <= PREFIX[i][1]){ state = PREFIX[i][2]; break; }
+    }
+    var candidates = [];
+    if(state){
+      Object.keys(SEED).forEach(function(z){
+        if(SEED[z][1] === state && candidates.length < 3) candidates.push(SEED[z][0]);
+      });
+    }
+    return {zip5: zip5, city: null, state: state, county: null, lat: null, lon: null,
+            timezone: null, region: region,
+            precision: state ? "zip3-region" : "zip1-region",
+            source: "bundled dataset (this device)", candidates: candidates};
+  }
+  var form = document.getElementById("zipForm");
+  var input = document.getElementById("zipInput");
+  var errEl = document.getElementById("zipError");
+  var result = document.getElementById("zipResult");
+  var titleEl = document.getElementById("zipTitle");
+  var metaEl = document.getElementById("zipMeta");
+  var relEl = document.getElementById("zipRelevant");
+  var PRECISION_LABEL = {
+    "zip5": "Exact ZIP match in the bundled dataset",
+    "zip3-region": "ZIP-prefix region (approximate — pick your town in the real build)",
+    "zip1-region": "Broad region only (approximate)"
+  };
+  function render(ctx){
+    errEl.hidden = true; result.hidden = false;
+    titleEl.textContent = ctx.city ? (ctx.city + ", " + ctx.state + " " + ctx.zip5)
+      : ctx.state ? ("ZIP " + ctx.zip5 + " area — " + ctx.state)
+      : (ctx.region + " · ZIP " + ctx.zip5);
+    var meta = [];
+    if(ctx.county) meta.push("County: " + ctx.county);
+    if(ctx.timezone) meta.push("Timezone: " + ctx.timezone);
+    if(ctx.lat != null) meta.push("Center ≈ " + ctx.lat.toFixed(2) + ", " + ctx.lon.toFixed(2) + " (approximate)");
+    meta.push(PRECISION_LABEL[ctx.precision] || ctx.precision);
+    meta.push("Source: " + ctx.source);
+    metaEl.textContent = meta.join(" · ");
+    var items = [];
+    if(ctx.precision === "zip5"){
+      items.push("🏘️ A MaiCity instance serves " + ctx.city + " in this dataset — if this is home, you're looking at your town.");
+    } else if(ctx.candidates && ctx.candidates.length){
+      items.push("🏘️ Nearest seeded MaiCity towns: " + ctx.candidates.join(", ") + " — your exact town may run its own instance.");
+    } else {
+      items.push("🏘️ No seeded MaiCity instance for this region yet — MaiCity can start here (docs/IMPLEMENTATION §4 discovery).");
+    }
+    items.push(ctx.timezone ? "⏰ Meeting times shown in " + ctx.timezone + "." : "⏰ Meeting times follow your device timezone until a town is matched.");
+    items.push(ctx.county ? "🛡️ " + ctx.county + " County help routes surface first in the directory below." : "🛡️ County-level help routing activates with an exact ZIP match.");
+    items.push(ctx.county ? "📍 Parcel Lens uses " + ctx.county + " County parcel data when published." : "📍 Parcel coverage activates with a county match.");
+    items.push("🌎 Region: " + ctx.region + " — seasonal town stories adapt to your seasons.");
+    relEl.innerHTML = "";
+    items.forEach(function(t){
+      var li = document.createElement("li"); li.textContent = t; relEl.appendChild(li);
+    });
+  }
+  function showError(msg){
+    errEl.textContent = msg; errEl.hidden = false; result.hidden = true;
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ctx = resolveZip(input.value);
+    if(ctx.error){ showError(ctx.error); return; }
+    try { window.localStorage.setItem("maicityZip", ctx.zip5); } catch(err){}
+    render(ctx);
+    /* Server is authoritative when present (same-origin deployment); offline seed already rendered. */
+    if(window.location.protocol.indexOf("http") === 0){
+      fetch("/api/v1/location/resolve", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({zip: ctx.zip5})})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(srv){ if(srv && srv.zip5) render(Object.assign({}, srv, {source: "town server dataset"})); })
+        .catch(function(){});
+    }
+  });
+  document.getElementById("zipClear").addEventListener("click", function(){
+    try { window.localStorage.removeItem("maicityZip"); } catch(e){}
+    input.value = ""; result.hidden = true; errEl.hidden = true;
+  });
+  try {
+    var saved = window.localStorage.getItem("maicityZip");
+    if(saved){ input.value = saved; var c0 = resolveZip(saved); if(!c0.error) render(c0); }
+  } catch(e){}
 })();
 </script>
 </body>

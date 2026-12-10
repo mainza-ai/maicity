@@ -43,7 +43,7 @@ if "maicity-shell" not in sw or "index.html" not in sw:
     failures.append("SW missing shell cache list")
 
 # Persistence hooks the UI depends on stay wired.
-for needle in ["maicityStamps", "maicityCandles", "maicityBoardPosts", "maicityBuildCells", "manifest.webmanifest", "serviceWorker"]:
+for needle in ["maicityStamps", "maicityCandles", "maicityBoardPosts", "maicityBuildCells", "maicityZip", "manifest.webmanifest", "serviceWorker"]:
     if needle not in text:
         failures.append(f"MISSING HOOK {needle}")
 

@@ -105,6 +105,10 @@ start there. The comprehensive build plan — access tiers (visitor-first,
 opt-in profiles), all 22 features, workstreams, phase gates — is
 [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md). Executed gap audits
 and build evidence are in [docs/REPORT.md](docs/REPORT.md).
+Location-aware by design: enter a ZIP code and MaiCity responds with
+your town instance, timezone, county help, and parcel coverage —
+precision-labeled, device-only by default. See
+[docs/LOCATION.md](docs/LOCATION.md).
 
 ## Principles
 

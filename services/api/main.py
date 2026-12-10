@@ -13,6 +13,7 @@ stored, returned, or logged by this scaffold. Phase 1 replaces the
 in-memory settings store with the town Postgres vault (docs/LLM.md §4).
 """
 import json
+import re
 import urllib.error
 import urllib.request
 from urllib.parse import urlparse
@@ -80,6 +81,114 @@ def _guard_url(raw: str, mode: str) -> str:
     if mode == "local" and not loopback:
         raise HTTPException(status_code=400, detail="local mode endpoint must be loopback (the town box)")
     return raw.rstrip("/")
+
+
+# ---------------------------------------------------------------- location
+# Bundled seed dataset (docs/LOCATION.md §5): exact ZIP5 entries are
+# approximate label centroids, never precise addresses. Phase 1 replaces
+# this table with the versioned quarterly dataset + provider backstops;
+# the response contract stays identical.
+DATASET_VERSION = "seed-2026.12"
+ZIP_SEED = {
+    "00501": ("Holtsville", "NY", "Suffolk", 40.815, -73.045, "America/New_York"),
+    "00901": ("San Juan", "PR", "San Juan", 18.465, -66.118, "America/Puerto_Rico"),
+    "02108": ("Boston", "MA", "Suffolk", 42.357, -71.065, "America/New_York"),
+    "02903": ("Providence", "RI", "Providence", 41.824, -71.413, "America/New_York"),
+    "04101": ("Portland", "ME", "Cumberland", 43.661, -70.255, "America/New_York"),
+    "06510": ("New Haven", "CT", "New Haven", 41.308, -72.928, "America/New_York"),
+    "10001": ("New York", "NY", "New York", 40.750, -73.997, "America/New_York"),
+    "19103": ("Philadelphia", "PA", "Philadelphia", 39.952, -75.165, "America/New_York"),
+    "23510": ("Norfolk", "VA", "City of Norfolk", 36.850, -76.285, "America/New_York"),
+    "30301": ("Atlanta", "GA", "Fulton", 33.752, -84.391, "America/New_York"),
+    "33101": ("Miami", "FL", "Miami-Dade", 25.775, -80.208, "America/New_York"),
+    "37201": ("Nashville", "TN", "Davidson", 36.165, -86.784, "America/Chicago"),
+    "38103": ("Memphis", "TN", "Shelby", 35.149, -90.049, "America/Chicago"),
+    "43215": ("Columbus", "OH", "Franklin", 39.962, -83.000, "America/New_York"),
+    "48226": ("Detroit", "MI", "Wayne", 42.331, -83.046, "America/Detroit"),
+    "53203": ("Milwaukee", "WI", "Milwaukee", 43.038, -87.911, "America/Chicago"),
+    "55401": ("Minneapolis", "MN", "Hennepin", 44.977, -93.269, "America/Chicago"),
+    "60601": ("Chicago", "IL", "Cook", 41.886, -87.618, "America/Chicago"),
+    "63101": ("St. Louis", "MO", "St. Louis", 38.627, -90.199, "America/Chicago"),
+    "64106": ("Kansas City", "MO", "Jackson", 39.099, -94.578, "America/Chicago"),
+    "70112": ("New Orleans", "LA", "Orleans", 29.951, -90.076, "America/Chicago"),
+    "75201": ("Dallas", "TX", "Dallas", 32.787, -96.799, "America/Chicago"),
+    "78701": ("Austin", "TX", "Travis", 30.271, -97.743, "America/Chicago"),
+    "80202": ("Denver", "CO", "Denver", 39.752, -104.999, "America/Denver"),
+    "85003": ("Phoenix", "AZ", "Maricopa", 33.448, -112.074, "America/Phoenix"),
+    "89101": ("Las Vegas", "NV", "Clark", 36.171, -115.139, "America/Los_Angeles"),
+    "90012": ("Los Angeles", "CA", "Los Angeles", 34.061, -118.238, "America/Los_Angeles"),
+    "94110": ("San Francisco", "CA", "San Francisco", 37.750, -122.417, "America/Los_Angeles"),
+    "96813": ("Honolulu", "HI", "Honolulu", 21.309, -157.858, "Pacific/Honolulu"),
+    "97201": ("Portland", "OR", "Multnomah", 45.515, -122.683, "America/Los_Angeles"),
+    "98101": ("Seattle", "WA", "King", 47.606, -122.332, "America/Los_Angeles"),
+    "99501": ("Anchorage", "AK", "Anchorage", 61.218, -149.900, "America/Anchorage"),
+}
+# ZIP3 sectional ranges -> state (approximate by construction, USPS structure).
+PREFIX_RANGES = [
+    ("006", "009", "PR"), ("010", "027", "MA"), ("028", "029", "RI"), ("030", "038", "NH"),
+    ("040", "049", "ME"), ("050", "059", "VT"), ("060", "069", "CT"), ("070", "089", "NJ"),
+    ("100", "149", "NY"), ("150", "196", "PA"), ("197", "199", "DE"), ("200", "209", "DC"),
+    ("210", "219", "MD"), ("220", "246", "VA"), ("247", "269", "WV"), ("270", "289", "NC"),
+    ("290", "299", "SC"), ("300", "319", "GA"), ("320", "349", "FL"), ("350", "369", "AL"),
+    ("370", "385", "TN"), ("386", "397", "MS"), ("400", "427", "KY"), ("430", "459", "OH"),
+    ("460", "479", "IN"), ("480", "499", "MI"), ("500", "528", "IA"), ("529", "549", "WI"),
+    ("550", "567", "MN"), ("570", "577", "SD"), ("580", "599", "ND"), ("600", "629", "IL"),
+    ("630", "658", "MO"), ("660", "679", "KS"), ("680", "693", "NE"), ("700", "713", "LA"),
+    ("714", "729", "AR"), ("730", "749", "OK"), ("750", "799", "TX"), ("800", "816", "CO"),
+    ("817", "831", "WY"), ("832", "838", "ID"), ("840", "847", "UT"), ("850", "865", "AZ"),
+    ("870", "884", "NM"), ("885", "885", "TX"), ("889", "898", "NV"), ("900", "961", "CA"),
+    ("967", "968", "HI"), ("970", "979", "OR"), ("980", "994", "WA"), ("995", "999", "AK"),
+]
+FIRST_DIGIT_REGION = {
+    "0": "Northeast", "1": "Northeast", "2": "Mid-Atlantic / Southeast",
+    "3": "Southeast", "4": "Great Lakes", "5": "Midwest", "6": "Central",
+    "7": "South Central", "8": "Mountain West", "9": "Pacific West",
+}
+ZIP_RE = re.compile(r"^(\d{5})(?:-(\d{4}))?$")
+
+
+class LocationIn(BaseModel):
+    zip: str
+
+
+def resolve_zip(raw: str) -> dict:
+    m = ZIP_RE.match((raw or "").strip())
+    if not m:
+        raise HTTPException(status_code=400, detail="Enter a 5-digit ZIP code (ZIP+4 like 10001-1234 also works).")
+    zip5, plus4 = m.group(1), m.group(2)
+    region = FIRST_DIGIT_REGION.get(zip5[0], "United States")
+    if zip5 in ZIP_SEED:
+        city, state, county, lat, lon, tz = ZIP_SEED[zip5]
+        return {
+            "zip5": zip5, "plus4": plus4, "city": city, "state": state, "county": county,
+            "region": region, "lat": lat, "lon": lon, "timezone": tz,
+            "precision": "zip5", "source": "bundled-seed", "dataset_version": DATASET_VERSION,
+            "instance_candidates": [{"city": city, "state": state, "county": county}],
+        }
+    prefix = zip5[:3]
+    state = next((s for lo, hi, s in PREFIX_RANGES if lo <= prefix <= hi), None)
+    candidates = [
+        {"city": c, "state": s, "county": co}
+        for _, (c, s, co, *_rest) in sorted(ZIP_SEED.items())
+        if state and s == state
+    ][:3]
+    return {
+        "zip5": zip5, "plus4": plus4, "city": None, "state": state, "county": None,
+        "region": region, "lat": None, "lon": None, "timezone": None,
+        "precision": "zip3-region" if state else "zip1-region",
+        "source": "bundled-seed", "dataset_version": DATASET_VERSION,
+        "instance_candidates": candidates,
+    }
+
+
+@app.post("/api/v1/location/resolve")
+def resolve_location(body: LocationIn) -> dict:
+    return resolve_zip(body.zip)
+
+
+@app.get("/api/v1/location/resolve")
+def resolve_location_get(zip: str) -> dict:  # noqa: A002 - API contract name
+    return resolve_zip(zip)
 
 
 @app.post("/api/v1/llm/test")
