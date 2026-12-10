@@ -21,12 +21,13 @@ Open it in any browser.
 10. **Mission Board** — promises with owners/deadlines; mark-done stamps.
 11. **Budget Seesaw** — drag $120k roads↔library, tradeoff text updates.
 12. **Public Portal** — 30-second vote answer; Parcel Lens mention.
-13. **Civic Passport** — 9 stamps earned by doing (door/citation/vote/memory/budget/mission/ask/hello/welcome).
+13. **Civic Passport** — 10 stamps earned by doing (door/citation/vote/memory/budget/mission/ask/hello/welcome/tend).
 14. **City Social Graph** — follow-a-promise chips, community board (ask → routed, duplicates merge, Helpful votes).
 15. **Serendipity & small hellos** — encounter cards, shuffle, gratitude, "People you've met."
 16. **Welcome Table** — welcome Theo / offer a hand / tell your street's story.
 17. **Help, close by** — 6-category router, tap-to-call lifelines, **For kids** toggle; sticky 💛 Help button (all screens).
-18. **Quiet Room** — opt-in plural contemplative space: per-visit chips (not saved), breath minute, anonymous candle wall, shared-table events, safety card.
+18. **Living Town sim** — tick-based Demo City: 6 agents with mood/energy/social, emergent event feed, host-energy interventions (welcome/office hours/social), town stats (belonging/energy/harmony). Sandbox mirror only.
+19. **Quiet Room** — opt-in plural contemplative space: per-visit chips (not saved), breath minute, anonymous candle wall, shared-table events, safety card.
 
 ## Verification habit
 

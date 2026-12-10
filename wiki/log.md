@@ -51,3 +51,6 @@ wiki/ created: SCHEMA, index, log, overview, roadmap, sources, concept + entity 
 
 ## [2026-12-12] ingest | Lacuna research polish — adaptive taste onboarding
 Via lacuna-research MCP: GenUI personalization (κ=0.25 designer disagreement; pairwise EIG onboarding; context-rot warning), Mem0 ADD/UPDATE/DELETE/NOOP ops, LoCoMo observations>logs + temporal wall. Prototype gains 3-choice taste panel (device-only, night choice applies Meeting Mode); docs/MEMORY.md §8 addendum with Lacuna citations.
+
+## [2026-12-12] ingest | Living simulation gamification (Lacuna + web research)
+Generative Agents (Park et al.) memory/reflection/planning architecture adapted rules-first; SDT anti-overjustification; OmaStadi/Óvar/@Stake civic-game cases. Two-worlds rule: game never touches Official Record. Prototype gains Living Town tick sim (6 agents, energy economics, emergent feed, interventions) + passport stamp #10 Tend the town — docs/LIVING.md, wiki/concepts/alive-simulation.md.

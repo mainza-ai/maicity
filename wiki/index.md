@@ -22,6 +22,7 @@
 - [concepts/local-first-data.md](concepts/local-first-data.md) — Postgres canonical + ElectricSQL/PowerSync spike; writes API-mediated
 - [concepts/help-and-care.md](concepts/help-and-care.md) — urgency-sorted help routing + protected child layer (911/988/211/Childhelp/legal aid)
 - [concepts/spiritual-safety.md](concepts/spiritual-safety.md) — opt-in plural Quiet Room; belief never inferred/stored/targeted; gated launch
+- [concepts/alive-simulation.md](concepts/alive-simulation.md) — living mirror sim (agents, seasons, energy economics); game never touches the official record
 
 ## Entities
 

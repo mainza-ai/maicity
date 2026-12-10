@@ -164,6 +164,18 @@
   .trad-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
   body.night .trad-chip{background:var(--card);color:var(--ink)}
   body.night .trad-chip[aria-pressed="true"]{background:var(--amber);color:#10233f}
+  /* Living Town sim */
+  .sim-agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .sim-agent{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .sim-agent b{display:block}
+  .sim-agent .role{color:var(--muted);font-size:.82rem}
+  .meter{height:8px;background:#e8e0ca;border-radius:999px;overflow:hidden;margin:4px 0 8px}
+  body.night .meter{background:#22384f}
+  .meter i{display:block;height:100%;border-radius:999px;transition:width .6s ease}
+  .meter .m{background:var(--amber)}
+  .meter .e{background:var(--teal)}
+  .sim-stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-weight:800}
+  .sim-stats span{font-weight:400;color:var(--muted)}
   .legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
   .legend span{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 12px;background:#fff;border:1px solid var(--line)}
   .legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
@@ -500,8 +512,8 @@
       <div class="tag">🎟️ Signature · Civic Passport</div>
       <h2 id="passH">Collect stamps by doing the week</h2>
       <p>Stamps celebrate <em>exploration, kindness, and contribution</em> — never positions taken, never popularity.
-         Yours is private by default. Earn all <b>9</b> by walking the whole loop — meeting and welcoming people counts:</p>
-      <p class="tally" id="passportCount" aria-live="polite">0 of 9 stamps</p>
+         Yours is private by default. Earn all <b>10</b> by walking the whole loop — meeting, welcoming, and tending people counts:</p>
+      <p class="tally" id="passportCount" aria-live="polite">0 of 10 stamps</p>
       <div class="passport" id="passport">
         <div class="pstamp" data-stamp="door"><span class="em">🚪</span>Walk a door</div>
         <div class="pstamp" data-stamp="cite"><span class="em">🔍</span>Pop a citation</div>
@@ -512,6 +524,7 @@
         <div class="pstamp" data-stamp="ask"><span class="em">🙋</span>Ask your city</div>
         <div class="pstamp" data-stamp="hello"><span class="em">👋</span>Say hello</div>
         <div class="pstamp" data-stamp="welcome"><span class="em">🏡</span>Welcome a neighbor</div>
+        <div class="pstamp" data-stamp="tend"><span class="em">🌱</span>Tend the town</div>
       </div>
     </section>
 
@@ -595,6 +608,33 @@
         <li><b>Dev offered Saturday help</b> <span class="when">— Theo&rsquo;s bookshelf up the Elm St stairs, two neighbors, one borrowed dolly.</span></li>
       </ul>
       <p style="color:var(--muted);margin-bottom:0">Strangers are helped to the table; neighbors are helped to flourish at it. Everyone hosts someday.</p>
+    </section>
+
+    <!-- LIVING TOWN SIM -->
+    <section class="panel wide-panel" aria-labelledby="simH">
+      <div class="tag">🎮 Living simulation · Demo City, alive</div>
+      <h2 id="simH">The town breathes — tend it, gently</h2>
+      <p>A simulated mirror of the community (Park et al., <i>Generative Agents</i> — agents with memory,
+         reflection, and routines): residents drift through their week, news travels, kindness costs
+         energy. <b>This is a sandbox, never the record</b> — nothing here changes a real vote or minute.
+         Wake the town, then tend it: every action helps someone and costs someone else&rsquo;s energy.</p>
+      <p class="sim-stats" aria-label="Town wellbeing">
+        <span>Belonging</span><b id="simBelonging">–</b>
+        <span>Energy</span><b id="simEnergy">–</b>
+        <span>Harmony</span><b id="simHarmony">–</b>
+        <span>Open questions answered</span><b id="simAnswered">0</b>
+      </p>
+      <div class="sim-agents" id="simAgents"></div>
+      <div class="enc-btns">
+        <button class="btn" id="simToggle" type="button">▶ Wake Demo City</button>
+        <button class="btn ghost" id="simWelcome" type="button">🏡 Host a welcome (June&rsquo;s energy)</button>
+        <button class="btn ghost" id="simOffice" type="button">🗂️ Clerk office hours (everyone&rsquo;s energy)</button>
+        <button class="btn ghost" id="simSocial" type="button">🎉 Town social (hosts&rsquo; energy)</button>
+      </div>
+      <ul class="ledger-list" id="simFeed" aria-label="Town happenings">
+        <li style="color:var(--muted)">Demo City is asleep. Wake it — then watch who asks, who helps, who rests, and who spreads the news.</li>
+      </ul>
+      <p style="color:var(--muted);margin-bottom:0">The town waits when you leave — no streaks lost, no decay punishment. It only moves while you&rsquo;re here, tending it.</p>
     </section>
 
     <!-- HELP, CLOSE BY -->
@@ -854,7 +894,7 @@ function earn(key){
   if(el) el.classList.add("earned");
   var n = Object.keys(earnedStamps).length;
   document.getElementById("passportCount").textContent =
-    n + " of 9 stamps" + (n === 9 ? " — full loop! 🏛️ You prepared, met people, welcomed them in, decided, followed through, and reported." : "");
+    n + " of 10 stamps" + (n === 10 ? " — full loop! 🏛️ You prepared, met people, welcomed them in, tended the town, decided, followed through, and reported." : "");
 }
 
 /* ---------- Perspective-unique city homes ---------- */
@@ -1549,6 +1589,108 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     renderRound();
   });
   if(saved() && saved().scores){ showResult(); } else { renderRound(); }
+})();
+
+/* ---------- Living Town: tick simulation (sandbox mirror, never the record) ---------- */
+(function(){
+  var agents = [
+    {n:"Rosa",    role:"Neighbor · Elm St",        mood:72, energy:64, social:58},
+    {n:"June",    role:"Clerk's host",             mood:80, energy:70, social:66},
+    {n:"Theo",    role:"New neighbor · since spring", mood:58, energy:74, social:22},
+    {n:"Dev",     role:"Public Works",             mood:68, energy:58, social:50},
+    {n:"Alvarez", role:"Council member",           mood:74, energy:62, social:48},
+    {n:"Osei",    role:"Council member",           mood:70, energy:66, social:52}
+  ];
+  var wrap = document.getElementById("simAgents");
+  var feed = document.getElementById("simFeed");
+  var answered = 0, timer = null;
+  function clamp(v){ return Math.max(5, Math.min(100, Math.round(v))); }
+  function byName(n){ return agents.filter(function(a){ return a.n === n; })[0]; }
+  agents.forEach(function(a, i){
+    var card = document.createElement("div"); card.className = "sim-agent";
+    card.innerHTML = "<b></b><span class='role'></span>" +
+      "<div class='meter'><i class='m' data-m='" + i + "'></i></div>" +
+      "<div class='meter'><i class='e' data-e='" + i + "'></i></div>" +
+      "<span class='role' data-t='" + i + "'></span>";
+    card.querySelector("b").textContent = a.n;
+    card.querySelector(".role").textContent = a.role;
+    wrap.appendChild(card);
+  });
+  function renderSim(){
+    agents.forEach(function(a, i){
+      wrap.querySelector("[data-m='" + i + "']").style.width = a.mood + "%";
+      wrap.querySelector("[data-e='" + i + "']").style.width = a.energy + "%";
+      wrap.querySelector("[data-t='" + i + "']").textContent = "mood " + a.mood + " · energy " + a.energy + " · social " + a.social;
+    });
+    var avg = function(k){ return Math.round(agents.reduce(function(s, a){ return s + a[k]; }, 0) / agents.length); };
+    var mean = agents.reduce(function(s, a){ return s + a.mood; }, 0) / agents.length;
+    var sd = Math.sqrt(agents.reduce(function(s, a){ return s + Math.pow(a.mood - mean, 2); }, 0) / agents.length);
+    document.getElementById("simBelonging").textContent = avg("social") + " / 100";
+    document.getElementById("simEnergy").textContent = avg("energy") + " / 100";
+    document.getElementById("simHarmony").textContent = Math.round(100 - sd * 2) + " / 100";
+    document.getElementById("simAnswered").textContent = String(answered);
+    var tired = byName("June").energy < 15;
+    document.getElementById("simWelcome").disabled = tired;
+    document.getElementById("simOffice").disabled = tired;
+  }
+  function say(msg){
+    var li = document.createElement("li");
+    li.textContent = msg;
+    var empty = feed.querySelector("li[style]");
+    if(empty && empty.textContent.indexOf("asleep") !== -1) empty.remove();
+    feed.prepend(li);
+    while(feed.children.length > 7) feed.removeChild(feed.lastChild);
+  }
+  function other(a){
+    var pool = agents.filter(function(x){ return x !== a; });
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  function tick(){
+    agents.forEach(function(a){ a.energy = clamp(a.energy + 1); });
+    var a = agents[Math.floor(Math.random() * agents.length)];
+    var b = other(a), kind = Math.floor(Math.random() * 6), msg;
+    if(kind === 0){ a.mood = clamp(a.mood - 2); a.social = clamp(a.social + 3); answered++; msg = "🙋 " + a.n + " asked a question — routed to the right desk. (" + answered + " answered so far)"; }
+    else if(kind === 1){ a.energy = clamp(a.energy - 4); b.social = clamp(b.social + 6); b.mood = clamp(b.mood + 4); msg = "🤝 " + a.n + " helped " + b.n + " — a thread between them brightens."; }
+    else if(kind === 2){ a.mood = clamp(a.mood + 6); msg = "💛 " + b.n + " thanked " + a.n + ", by name, for a specific thing."; }
+    else if(kind === 3){ a.energy = clamp(a.energy + 10); a.mood = clamp(a.mood + 2); msg = "🌿 " + a.n + " rested. Even hosts get to rest."; }
+    else if(kind === 4){ a.social = clamp(a.social + 4); a.energy = clamp(a.energy - 6); a.mood = clamp(a.mood + (Math.random() < .5 ? 4 : -2)); msg = "🏛️ " + a.n + " showed up for the town tonight."; }
+    else { a.mood = clamp(a.mood + 3); b.mood = clamp(b.mood + 3); msg = "☕ " + a.n + " and " + b.n + " fell into conversation — the way towns actually happen."; }
+    say(msg); renderSim();
+  }
+  var toggle = document.getElementById("simToggle");
+  toggle.addEventListener("click", function(){
+    if(timer){
+      clearInterval(timer); timer = null;
+      toggle.textContent = "▶ Wake Demo City";
+      say("🌙 Demo City rests. Nothing decays while you're away — it waits, kindly.");
+    } else {
+      say("🌅 Demo City wakes. Rosa is already wondering about the sweeping schedule…");
+      timer = setInterval(tick, 2200);
+      toggle.textContent = "⏸ Let the town rest";
+      tick();
+    }
+  });
+  document.getElementById("simWelcome").addEventListener("click", function(){
+    var theo = byName("Theo"), june = byName("June");
+    theo.social = clamp(theo.social + 18); theo.mood = clamp(theo.mood + 12);
+    june.energy = clamp(june.energy - 6);
+    say("🏡 You hosted a welcome for Theo — June walked him in, Rosa brought introductions. Belonging +18 for Theo.");
+    earn("tend"); renderSim();
+  });
+  document.getElementById("simOffice").addEventListener("click", function(){
+    agents.forEach(function(a){ a.energy = clamp(a.energy - 4); a.social = clamp(a.social + 4); });
+    answered++;
+    say("🗂️ Clerk office hours: questions answered (" + answered + " total), everyone a little tired, everyone a little more connected.");
+    earn("tend"); renderSim();
+  });
+  document.getElementById("simSocial").addEventListener("click", function(){
+    agents.forEach(function(a){ a.mood = clamp(a.mood + 7); a.social = clamp(a.social + 5); });
+    byName("June").energy = clamp(byName("June").energy - 10);
+    byName("Dev").energy = clamp(byName("Dev").energy - 5);
+    say("🎉 Town social: soup, string lights, three new acquaintances. Harmony is what happens between meetings.");
+    earn("tend"); renderSim();
+  });
+  renderSim();
 })();
 </script>
 </body>
