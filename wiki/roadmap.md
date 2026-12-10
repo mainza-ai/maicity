@@ -6,7 +6,7 @@ Gates are kill/pivot criteria, not decoration.
 ## Phases
 
 - **Phase 0 — foundation (done, Dec 2026):** repo, license, docs,
-  CI, Wiki (this), prototype, research briefs (GPU/stack/memory/help/
+  CI, Wiki (this), application, research briefs (GPU/stack/memory/help/
   spirit). ↩ `wiki/log.md`
 - **Phase 1 — wedge + core:** upload UI, cited Packet Copilot on real
   public packets, Demo City, core model, export · clerk/member

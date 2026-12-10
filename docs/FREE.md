@@ -44,7 +44,7 @@ Researched stacks (STACK.md/MAPS.md/MEMORY.md) audited 2026-12-12:
 | Error tracking | Sentry SaaS seats | OTel + local logs; self-host GlitchTip-class if wanted | Hosted error tracking, hosted mode only |
 | Email | Transactional email per-message | In-app notifications primary; council's existing SMTP | Transactional providers, council's choice |
 | Auth | Auth0-style MAU pricing | Passkeys/sessions in our own Postgres | Enterprise OIDC *brought by the city* (their IdP, their terms) |
-| Docs/prototype/wiki | — | Static files, GitHub, $0 | — |
+| Docs/app/wiki | — | Static files, GitHub, $0 | — |
 
 ## What "free" must never become
 

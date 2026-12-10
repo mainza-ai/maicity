@@ -36,9 +36,9 @@ and designed for any council on earth.
 
 ## Status
 
-Phase 0 — foundation. Repo, governance docs, research briefs, and a
-working single-file concept prototype exist; **no application code
-yet**. The wedge (plan.md): *drop in a council packet PDF, get a cited
+Phase 0 — foundation, production-directed. Repo, governance docs,
+research briefs, wiki, and the working front-end application in
+`app/` exist; backend services land in Phase 1. The wedge (plan.md): *drop in a council packet PDF, get a cited
 briefing in minutes* — then gated phases with kill criteria.
 → [roadmap.md](roadmap.md)
 
@@ -53,6 +53,6 @@ ingestion · Docker Compose on a $5–10 VPS.
 ## Connections
 
 - [index.md](index.md) — everything, catalogued
-- [entities/prototype.md](entities/prototype.md) — what exists today, clickable
-- [entities/demo-city.md](entities/demo-city.md) — the fictional sandbox town
+- [entities/application.md](entities/application.md) — what exists today, clickable
+- [entities/demo-city.md](entities/demo-city.md) — the fictional practice town
 - [sources.md](sources.md) — raw sources this wiki compiles

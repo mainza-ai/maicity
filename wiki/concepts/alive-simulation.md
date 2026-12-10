@@ -14,7 +14,7 @@ ticks now; LLM reflection later, batched and reviewed.
 ## Two worlds
 
 - **Official Record** — grave, cited, game-free. No mechanic touches it.
-- **Living Mirror** — Demo City sandbox (real deployments: opt-in,
+- **Living Mirror** — Demo City practice town (real deployments: opt-in,
   aggregate-only reflection). Play lives here; it teaches and connects,
   then hands people to the real town.
 
@@ -30,7 +30,7 @@ ticks now; LLM reflection later, batched and reviewed.
 
 ## Metrics
 
-Sandbox→real bridge rate, first-time voicing, quest completion per
+Practice-to-real bridge rate, first-time voicing, quest completion per
 door, belonging deltas. Time-in-app is explicitly not a KPI.
 
 ## Connections

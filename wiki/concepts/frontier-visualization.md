@@ -35,7 +35,7 @@ equivalents for everything visual.
 
 - [gpu-rendering.md](gpu-rendering.md) — the engine under the art
 - [social-graph.md](social-graph.md) — what the constellation depicts
-- [../entities/prototype.md](../entities/prototype.md) — living demo
+- [../entities/application.md](../entities/application.md) — living application
 
 ## Sources
 

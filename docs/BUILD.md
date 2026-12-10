@@ -66,7 +66,7 @@ where their hour matters most (ABCD's map→connect→celebrate loop).
 ## 4. The living sim's new job
 
 LIVING.md's Demo City agents remain — as *rehearsal and invitation*:
-the sandbox where a nervous newcomer practices hosting before doing
+the practice town where a nervous newcomer practices hosting before doing
 it for real, and where the map's feedback (brightness, pulses) trains
 the eye. In a real deployment the mirror fills with *actual*
 contributions (aggregate-anonymized where sensitive); the sim engine
@@ -84,7 +84,7 @@ by name in person) · every contribution deletable by its owner.
 
 ## 6. Roadmap
 
-1. **Now (prototype):** Build panel — tappable Demo City grid, asset
+1. **Now (application):** Build panel — tappable Demo City grid, asset
    palette, request cells, capacity bars that grow as you build/resolve,
    feed of contributions. Every click is a rehearsal of a real verb.
 2. **Phase 1:** real asset/request/skill records in the town DB

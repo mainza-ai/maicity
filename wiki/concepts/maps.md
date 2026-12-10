@@ -22,7 +22,7 @@ include a small pilot town.
   3D flyovers (own 3D Tiles from buildings/LiDAR, or Google's where
   covered), printable seasonal atlas.
 
-## In the prototype
+## In the application
 
 Hand-drawn SVG Demo City with six tappable pins (library, welcome
 host, riverfront, Elm St request, bench, tool library) — the

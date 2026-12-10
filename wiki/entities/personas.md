@@ -11,10 +11,10 @@ first action, a different definition of "done."
 | **Resident** | Plain answers, fast | Being ignored | The town talks back (30-second vote answer, Parcel Lens, comment counts) |
 | **Press** | The record, searchable + linked | Story buried in a 400-page PDF | Verification desk (permanent URLs, export, accuracy scores) |
 | **Newcomer / multilingual** | Belong before fluent | Arriving as a stranger | Welcome desk: their language first, greeter by name |
-| **Student / first-timer** | Learn the loop safely | Breaking something real | Demo City sandbox: safe to poke, encouraged to break |
+| **Student / first-timer** | Learn the loop safely | Breaking something real | Demo City practice town: safe to poke, encouraged to break |
 
 The clerk is the front door: if her week gets easier, everything else
-follows (plan.md). Prototype: the Five Doors switcher reshapes the
+follows (plan.md). Application: the Five Doors switcher reshapes the
 panel *and* the social "city home" per persona.
 
 ## Connections
@@ -25,4 +25,4 @@ panel *and* the social "city home" per persona.
 
 ## Sources
 
-`plan.md` (persona table), `docs/EXPERIENCE.md`, `docs/SOCIAL.md` §4, prototype Five Doors.
+`plan.md` (persona table), `docs/EXPERIENCE.md`, `docs/SOCIAL.md` §4, application Five Doors.

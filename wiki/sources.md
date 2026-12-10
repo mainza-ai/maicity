@@ -8,8 +8,8 @@ source, then the wiki pages citing it are updated + logged.
 | Source | What it is | Wiki pages fed |
 |---|---|---|
 | `plan.md` | The 410-line master plan: thesis, personas, Ledger spine, pains 1–13, trust rules, legal guardrails, gated 90-day build | overview, trust-and-citation, personas, roadmap |
-| `FOUNDATION.md` | Mission, principles, proposed stack/layout, governance, demo data | overview, roadmap |
-| `README.md` | Public face + status honesty (Phase 0 pre-code) | overview |
+| `FOUNDATION.md` | Mission, principles, proposed stack/layout, governance, Demo City seed data | overview, roadmap |
+| `README.md` | Public face + status honesty (Phase 0, production-directed) | overview |
 | `docs/RELATIONSHIPS.md` | North star: relationships, data-as-traces, hosts/circles, village §8 | relationships-first, village-hospitality |
 | `docs/EXPERIENCE.md` | Experience brainstorm: five doors, signature moments, visual direction | personas, social-graph |
 | `docs/SOCIAL.md` | Civic social network: object graph, norms, passport, metrics | social-graph |
@@ -20,7 +20,7 @@ source, then the wiki pages citing it are updated + logged.
 | `docs/GPU.md` | GPU research: WebGPU/compute/bundles, tiers, governor | gpu-rendering |
 | `docs/STACK.md` | Stack decisions, matrices, spike criteria, revisit triggers | local-first-data, gpu-rendering, roadmap |
 | `docs/MEMORY.md` | Agent memory landscape + DB performance regime + eval gates | memory-systems |
-| `prototype/index.html` | The living demo (18 panels) | prototype entity (all concepts) |
+| `app/index.html` | The living application (20 panels) | application entity (all concepts) |
 | Git history (14 commits, 2026-12-09) | The build timeline itself | log.md |
 
 ## External research (cited inside the briefs above)

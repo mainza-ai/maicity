@@ -1,6 +1,6 @@
 # Help, close by: access to care, safety, legal help, and institutions
 
-> Status: design brief + prototype (`../prototype/index.html`, "Help, close
+> Status: design brief + application (`../app/index.html`, "Help, close
 > by" panel + sticky Help button), Phase 0. US numbers below (911, 988,
 > 211…) are real and must be re-verified and localized at every deployment.
 > This platform connects people to help — it is not itself a therapist,
@@ -153,9 +153,9 @@ service it hasn't had reviewed by that service.
 
 ## 7. Build order
 
-1. **Now (prototype):** Help panel with category router + kid mode,
-   tap-to-call real lifelines, sticky 💛 Help button. Mock-local
-   directory entries labeled as placeholders to localize.
+1. **Now (application):** Help panel with category router + kid mode,
+   tap-to-call real lifelines, sticky 💛 Help button. Sample local
+   directory entries labeled as sample entries to localize.
 2. **Phase 1:** verified local directory (911/988/211 front cards
    fixed; everything else host-maintained), trusted-grown-up list,
    offline/print fridge card. No minor accounts until safeguarding

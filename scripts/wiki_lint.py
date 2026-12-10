@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wiki lint: links resolve, index covers every page, log format, no orphans.
+"""Wiki lint: links resolve, index covers every page, log format, no orphans, production language.
 
 Usage: python3 scripts/wiki_lint.py   (exit 1 on any failure)
 """
@@ -50,6 +50,21 @@ if entries != valid:
 for page, count in inbound.items():
     if count == 0 and page.parent != WIKI:
         failures.append(f"ORPHAN (no inbound links) {page.relative_to(ROOT)}")
+
+# 5. Production language: no throwaway-trial vocabulary for the application.
+FORBIDDEN = re.compile(r"\bprototype\b|\bmock\b", re.I)
+EXEMPT = {"SCHEMA.md", "AGENTS.md", "log.md"}
+SCAN = (
+    list(WIKI.rglob("*.md"))
+    + list((ROOT / "docs").glob("*.md"))
+    + [ROOT / "README.md", ROOT / "FOUNDATION.md", ROOT / "CONTRIBUTING.md", ROOT / "app" / "index.html", ROOT / "plan.md"]
+)
+for f in SCAN:
+    if f.name in EXEMPT or not f.exists():
+        continue
+    for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if FORBIDDEN.search(line):
+            failures.append(f"FORBIDDEN WORD {f.relative_to(ROOT)}:{i} — production language only (see wiki/SCHEMA.md)")
 
 if failures:
     print("WIKI LINT FAILED:")

@@ -2,8 +2,8 @@
 
 > Research: Lacuna (Generative Agents, Park et al. 2023/UIST; AgentSociety;
 > gamification-motivation surveys) + web (participatory-budgeting game
-> cases: Helsinki OmaStadi, Óvar; self-determination theory). Prototype:
-> the Living Town panel in `prototype/index.html` — a working tick-based
+> cases: Helsinki OmaStadi, Óvar; self-determination theory). Application:
+> the Living Town panel in `app/index.html` — a working tick-based
 > simulation you can wake, tend, and watch react.
 
 ## 1. The idea: a simulated mirror of the town, not points on the record
@@ -110,7 +110,7 @@ Town Birthday. Seasons end; the town remembers (temporal memory, §d).
 
 ## 5. Success metrics (alive ≠ addictive)
 
-Sandbox→real bridge rate (sim players who attend/help once for real) ·
+Practice-to-real bridge rate (sim players who attend/help once for real) ·
 first-time participant conversion · quests completed per door ·
 belonging/harmony deltas in sim after interventions · *returning
 because people miss people* (qualitative, clerk council). Time-in-app
@@ -118,7 +118,7 @@ is explicitly **not** a KPI.
 
 ## 6. Roadmap
 
-1. **Now (prototype):** Living Town tick sim — 6 agents, mood/energy/social,
+1. **Now (application):** Living Town tick sim — 6 agents, mood/energy/social,
    emergent event feed, three interventions with energy costs, passport
    stamp #10 *Tend the town*. Fully client-side, seeded, offline.
 2. **Phase 1:** persistent sim state (Electric/Postgres), seasonal arcs

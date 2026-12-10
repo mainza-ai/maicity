@@ -10,7 +10,7 @@
 
 | Layer | Location | Mutability |
 |---|---|---|
-| **Raw sources** | Repo root `*.md` (README, FOUNDATION, plan), `docs/*.md` research briefs, `prototype/`, git history, and the external research URLs cited inside those docs | Append/correct like normal project docs, but do not rewrite history silently; the wiki synthesizes *from* them |
+| **Raw sources** | Repo root `*.md` (README, FOUNDATION, plan), `docs/*.md` research briefs, `app/`, git history, and the external research URLs cited inside those docs | Append/correct like normal project docs, but do not rewrite history silently; the wiki synthesizes *from* them |
 | **The wiki** | `wiki/` (this directory) | LLM-owned. Create, update, cross-link freely — this is the layer that must stay consistent |
 | **The schema** | This file + root `AGENTS.md` (pointer) | Co-evolved deliberately; changes here are decisions, note them in `wiki/log.md` |
 
@@ -25,7 +25,7 @@ wiki/
   roadmap.md       phases, gates, spikes, open decisions
   sources.md       every raw source, repo docs + external research
   concepts/        idea pages (relationships-first, gpu-rendering, …)
-  entities/        people-roles, places, artifacts (personas, Demo City, prototype)
+  entities/        people-roles, places, artifacts (personas, Demo City, application)
 ```
 
 - **Links:** relative markdown links (`[text](concepts/gpu-rendering.md)`)
@@ -34,6 +34,15 @@ wiki/
 - **Page shape:** `# Title` → one-line summary → the essentials →
   `## Connections` (related pages) → `## Sources` (raw docs/URLs).
   Keep pages skimmable; depth lives in linked source docs.
+- **Language discipline (production mindset, 2026-12-12):** never call
+  this application a `prototype`, a `mock`, or a `demo`. It is a real
+  application for real people, production-directed from day one —
+  throwaway-trial vocabulary invites throwaway engineering. The one
+  sanctioned use of that family of words is the proper noun **Demo
+  City**, the named *practice town* feature (seed data, rehearsal sim).
+  Likewise avoid prose `placeholder` for anything shipped. Enforced by
+  `scripts/wiki_lint.py` check 5 (this file, AGENTS.md, and the
+  historical `log.md` are exempt — the log records what was said then).
 - **Temporality:** claims have validity windows in this project
   (see concepts/memory-systems). When a source supersedes an older
   claim, update the wiki page *and* note the supersession — never

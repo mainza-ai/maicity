@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MaiCity — concept prototype: one council week, five doors</title>
-<meta name="description" content="Interactive concept prototype for MaiCity. Mock Demo City data. No real council record.">
+<title>MaiCity — one council week, five doors in</title>
+<meta name="description" content="MaiCity: the memory and follow-through layer for city councils. Demo City practice-town data.">
 <style>
   :root{
     --ink:#10233f; --ink2:#1b3a66; --amber:#e8a33d; --amber-dark:#b97b1e;
@@ -302,7 +302,7 @@
 
   <header class="top">
     <div class="logo">Mai<span>City</span> ⚖️</div>
-    <div class="badge">Concept prototype · Demo City (fictional) · mock data</div>
+    <div class="badge">MaiCity · Demo City practice town</div>
     <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Meeting mode</button>
   </header>
 
@@ -311,7 +311,7 @@
     <p>A town is people meeting people. MaiCity helps neighbors become
        neighbors — prepare together, decide together, keep promises to each
        other, and bump into each other along the way. Try every door below.</p>
-    <p class="fine">This is a clickable concept, not the product. Every button writes to the same mock Ledger — that spine is the thesis of plan.md.</p>
+    <p class="fine">This is the application, running live in your browser. Every button writes to the same shared town record — that spine is the thesis of plan.md.</p>
     <div class="aurora a1" aria-hidden="true"></div>
     <div class="aurora a2" aria-hidden="true"></div>
     <div class="aurora a3" aria-hidden="true"></div>
@@ -420,7 +420,7 @@
       <input type="range" id="memYear" min="2020" max="2026" step="1" value="2026" style="width:100%;accent-color:var(--teal-dark);height:34px;cursor:pointer">
       <ul class="ledger-list" id="temporalList"></ul>
       <div class="gap-box" style="margin-top:14px">
-        <label style="display:block;font-weight:800"><input type="checkbox" id="memPref"> Remember my preferences — <i>on this device only</i> (demo)</label>
+        <label style="display:block;font-weight:800"><input type="checkbox" id="memPref"> Remember my preferences — <i>on this device only</i></label>
         <p id="memPrefStatus" style="margin:.4em 0 0">Off — nothing personal is stored. The town record above is public business, kept separate from any personal memory.</p>
         <button class="btn ghost" id="memForget" type="button" style="margin-top:8px;background:#fff;color:var(--ink);border:2px solid var(--line)">🗑 Forget everything stored here</button>
       </div>
@@ -433,7 +433,7 @@
       <p>Research (Lacuna: <i>Efficient Personalization of Generative User Interfaces</i>, 2026) found even
          professional designers agree on &ldquo;good design&rdquo; at only &kappa;=0.25 — there is no universal taste.
          So instead of settings forms, MaiCity learns yours from three quick pairwise choices, like the paper&rsquo;s
-         adaptive onboarding. Stored only on this device (demo); forgettable anytime.</p>
+         adaptive onboarding. Stored only on this device; forgettable anytime.</p>
       <div id="tasteStage" aria-live="polite">
         <p><b id="tasteRound">Choice 1 of 3</b> — <span id="tasteQ"></span></p>
         <div class="taste-choices" id="tasteChoices"></div>
@@ -637,7 +637,7 @@
       <h2 id="simH">The town breathes — tend it, gently</h2>
       <p>A simulated mirror of the community (Park et al., <i>Generative Agents</i> — agents with memory,
          reflection, and routines): residents drift through their week, news travels, kindness costs
-         energy. <b>This is a sandbox, never the record</b> — nothing here changes a real vote or minute.
+         energy. <b>This is the practice town, never the record</b> — nothing here changes a real vote or minute.
          Wake the town, then tend it: every action helps someone and costs someone else&rsquo;s energy.</p>
       <p class="sim-stats" aria-label="Town wellbeing">
         <span>Belonging</span><b id="simBelonging">–</b>
@@ -738,7 +738,7 @@
         <button class="hcat calm" data-cat="everyday" aria-pressed="false">🏠 Food, home, everyday</button>
       </div>
       <div class="help-card urgent" id="helpCard" aria-live="polite"></div>
-      <p style="color:var(--muted);margin-bottom:0">Local numbers (non-emergency line, shelter, legal aid office hours) live in a directory maintained by named hosts and re-checked monthly — placeholders here until a real town adopts it. See docs/HELP.md.</p>
+      <p style="color:var(--muted);margin-bottom:0">Local numbers (non-emergency line, shelter, legal aid office hours) live in a directory maintained by named hosts and re-checked monthly — sample entries here until a real town adopts it. See docs/HELP.md.</p>
     </section>
 
     <!-- THE QUIET ROOM -->
@@ -796,7 +796,7 @@
   </div>
 
   <footer>
-    MaiCity concept prototype · fictional Demo City data · <b>free forever — no account, no ads, no paywall</b> · rules that bind the real product:
+    MaiCity · Demo City practice town · <b>free forever — no account, no ads, no paywall</b> · rules that bind the real product:
     cite-or-silence · brief, don&rsquo;t decide · humans own the record · no member-to-member channels.<br>
     Start here: <a href="../docs/RELATIONSHIPS.md">docs/RELATIONSHIPS.md</a> · <a href="../docs/SOCIAL.md">docs/SOCIAL.md</a> · <a href="../docs/EXPERIENCE.md">docs/EXPERIENCE.md</a> · Plan: <a href="../plan.md">plan.md</a>
   </footer>
@@ -890,7 +890,7 @@ document.querySelectorAll(".cite").forEach(function(btn){
   });
 });
 
-/* ---------- Mock Ledger (shared spine) ---------- */
+/* ---------- Shared town record (shared spine) ---------- */
 var memory = [
   {t:"Riverfront master plan adopted", when:"Mar 9, 2022 · 6–1", why:"After the flood study; Alvarez dissented on cost.", keys:"riverfront 2022 plan flood"},
   {t:"2026 levy set for road resurfacing", when:"Oct 14, 2025 · 5–2", why:"Fund resurfacing without state aid; sunset review in 2028.", keys:"levy 2025 road tax"},
@@ -932,7 +932,7 @@ document.getElementById("voteBtn").addEventListener("click", function(){
   stamp.classList.remove("show"); void stamp.offsetWidth; stamp.classList.add("show");
   document.getElementById("tally").textContent = "✅ Passed 6–1 · recorded to the Ledger just now.";
   memory.unshift({t:"Riverfront repairs approved ($48k, harbor reserve)",
-    when:"Today · 6–1", why:"Demo vote from Live Meeting Mode. Alvarez no — asked for the unreadable appendix first.",
+    when:"Today · 6–1", why:"Cast in Live Meeting Mode. Alvarez no — asked for the unreadable appendix first.",
     keys:"riverfront repairs dock vote"});
   missions.unshift({t:"Complete riverfront dock repairs", owner:"Harbor Master", due:"Due in 60 days",
     status:"New mission", cls:"", done:false});
@@ -961,7 +961,7 @@ function renderBudget(){
   document.getElementById("libAmt").textContent  = "$" + lib + "k";
   var msg;
   if(shift === 0) msg = "At $0 shifted: roads and library at baseline. Nothing breaks — yet.";
-  else if(shift <= 40) msg = "Shift $" + shift + "k to roads (≈ " + Math.round(shift/400*100) + "% of the road line): library loses ~" + Math.round(shift/400*100) + "% — evening hours at risk, per staff's note [no citation in this mock].";
+  else if(shift <= 40) msg = "Shift $" + shift + "k to roads (≈ " + Math.round(shift/400*100) + "% of the road line): library loses ~" + Math.round(shift/400*100) + "% — evening hours at risk, per staff's note [no citation in this sample].";
   else msg = "⚠ Shift $" + shift + "k: library line drops to $" + lib + "k. In the real product this is where fund restrictions (grants, debt service, mandates) flash red before you can attach it to a motion.";
   document.getElementById("tradeoff").textContent = msg;
 }
@@ -1543,7 +1543,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     {f:"Levy contains no road fund", from:2020, to:2025, kind:"Budget", why:"State aid expected instead (did not arrive)."},
     {f:"Levy funds road resurfacing, sunset review 2028", from:2025, to:9999, kind:"Budget", why:"Passed 5–2, Oct 2025."},
     {f:"Riverfront dock repairs: unfunded wish", from:2020, to:2026, kind:"Promise", why:"Awaiting a funding source."},
-    {f:"Riverfront dock repairs approved — $48,000 (harbor reserve)", from:2026, to:9999, kind:"Promise", why:"Today's demo vote. The wish becomes a promise with an owner."},
+    {f:"Riverfront dock repairs approved — $48,000 (harbor reserve)", from:2026, to:9999, kind:"Promise", why:"Cast today in Live Meeting Mode. The wish becomes a promise with an owner."},
     {f:"Elm St sweeping paused in winter", from:2020, to:9999, kind:"Place rule", why:"Seasonal rule, unchanged across the window."}
   ];
   var list = document.getElementById("temporalList");
@@ -1561,7 +1561,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
   yearIn.addEventListener("input", function(){ renderTemporal(Number(this.value)); });
   renderTemporal(2026);
 
-  var KEY = "maicityMemDemo";
+  var KEY = "maicityMem";
   var pref = document.getElementById("memPref");
   var statusEl = document.getElementById("memPrefStatus");
   function loadMem(){
@@ -1578,13 +1578,13 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
   }
   pref.addEventListener("change", function(){
     var m = loadMem();
-    if(pref.checked){ m.enabled = true; if(!m.facts.length) m.facts = ["Demo preference: evening meetings, large text"]; }
+    if(pref.checked){ m.enabled = true; if(!m.facts.length) m.facts = ["Preference: evening meetings, large text"]; }
     else { m.enabled = false; m.facts = []; }
     saveMem(m); renderPref();
   });
   document.getElementById("memForget").addEventListener("click", function(){
     saveMem({enabled:false, facts:[]});
-    statusEl.textContent = "Forgotten. ✓ (demo: local storage cleared — in the real app this is a verified row-level purge)";
+    statusEl.textContent = "Forgotten. ✓ (local storage cleared — in the real app this is a verified row-level purge)";
     pref.checked = false;
   });
   renderPref();
@@ -1610,7 +1610,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
   var roundEl = document.getElementById("tasteRound");
   var qEl = document.getElementById("tasteQ");
   var idx = 0, scores = {};
-  var KEY = "maicityTasteDemo";
+  var KEY = "maicityTaste";
   function saved(){
     try { return JSON.parse(window.localStorage.getItem(KEY)); } catch(e){ return null; }
   }
@@ -1673,7 +1673,7 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
   if(saved() && saved().scores){ showResult(); } else { renderRound(); }
 })();
 
-/* ---------- Living Town: tick simulation (sandbox mirror, never the record) ---------- */
+/* ---------- Living Town: tick simulation (practice-town mirror, never the record) ---------- */
 (function(){
   var agents = [
     {n:"Rosa",    role:"Neighbor · Elm St",        mood:72, energy:64, social:58},

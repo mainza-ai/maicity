@@ -18,7 +18,7 @@ flowchart TD
         STUDENT["Student and first-timer"]
     end
 
-    DOORS["Five Doors plus welcome desk and Demo City sandbox"]
+    DOORS["Five Doors plus welcome desk and Demo City practice town"]
 
     subgraph APP["MaiCity application"]
         SHELL["Next.js PWA shell<br/>DOM semantics always - a11y, print, i18n"]
@@ -110,7 +110,7 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    P0["Phase 0 - Foundation<br/>done: repo - wiki - prototype - research"]
+    P0["Phase 0 - Foundation<br/>done: repo - wiki - application - research"]
     P1["Phase 1 - Wedge and core<br/>cited Packet Copilot - eval set - spikes"]
     G1{"Gate 1<br/>blind backtest passed?"}
     P2["Phase 2 - Capture and memory<br/>Live Meeting - Mission Tracker - pilot"]
@@ -133,4 +133,4 @@ flowchart TD
 - [overview.md](overview.md) — the prose synthesis behind diagram 1
 - [roadmap.md](roadmap.md) — gates and open decisions behind diagram 4
 - [concepts/memory-systems.md](concepts/memory-systems.md) — diagram 3 in depth
-- [../docs/FRONTIER.md](../docs/FRONTIER.md) — the constellation of diagram 1, drawn in the prototype
+- [../docs/FRONTIER.md](../docs/FRONTIER.md) — the constellation of diagram 1, drawn in the application

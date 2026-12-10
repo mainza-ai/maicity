@@ -110,9 +110,9 @@ and comfort; never amplify struggle, shame, or fear as engagement.
    routes to HELP.md resources (988 etc.) plus community chaplains
    *from the person's own tradition when they ask for one*.
 
-## 4. Surfaces (prototype first, gated in §5)
+## 4. Surfaces (application first, gated in §5)
 
-- **The Quiet Room** 🕊️ *(in prototype)* — the opt-in contemplative
+- **The Quiet Room** 🕊️ *(in application)* — the opt-in contemplative
   corner: a guided minute of quiet (breathing circle, fully optional,
   stills under reduced-motion), an anonymous candle/intention wall
   (no names required, no metrics), and the plural welcome above.
@@ -141,7 +141,7 @@ and comfort; never amplify struggle, shame, or fear as engagement.
   background-checked hosts in any youth/vulnerable-person context;
   spiritual-abuse recognition training; honest mandated-reporting
   scripts; incident learning without exposing belief data.
-- **Build order:** (0) prototype Quiet Room, mock data — now;
+- **Build order:** (0) application Quiet Room, sample data — now;
   (1) policy + legal + advisory circle in the pilot town;
   (2) directory + shared-table events, community-hosted;
   (3) memorials/grief spaces only with partner hospice/faith review.

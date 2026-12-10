@@ -58,6 +58,9 @@ Generative Agents (Park et al.) memory/reflection/planning architecture adapted 
 ## [2026-12-12] decision | SimCity corrected: builder, not simulation
 User pivot: not a gaming app — residents connect/add/help for real and expand the town's capacity. docs/BUILD.md amends LIVING.md (ABCD asset-mapping research); prototype gains Build panel (place assets, resolve requests, capacity meters from verified placements); wiki/concepts/city-building.md created, alive-simulation amended.
 
+## [2026-12-12] decision | Production language — the application is not a prototype
+User directive: never call this a prototype/demo/mock; it's a real application for real people, production-directed. Renamed prototype/ → app/ and wiki/entities/prototype.md → application.md; purged throwaway vocabulary from all current docs/app (Demo City retained as the named practice-town feature); status reframed from pre-code to production-directed (front-end live, services Phase 1) in README/FOUNDATION/CONTRIBUTING/wiki overview. Language rule codified in wiki/SCHEMA.md + AGENTS.md and enforced by wiki_lint check 5. Historical log entries above preserved verbatim (append-only), git history likewise.
+
 ## [2026-12-12] ingest | Maps deep research — own-data-first cartography
 Google Maps Platform pricing/terms fetched in full (Dynamic Maps $7/1k after 10k free; 2D Tiles 100k free then $0.60/1k; Photorealistic 3D 1k free then $6/1k root requests, 2,500+ cities; no pre-fetch/store/rehost of tiles). Decision: MapLibre GL JS + self-hosted PMTiles town extract + PostGIS parcels as default; Google/Cesium photorealistic as governed enhancement behind budget caps. Prototype gains tappable SVG town map (6 pins) — docs/MAPS.md, wiki/concepts/maps.md.
 

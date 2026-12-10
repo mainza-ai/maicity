@@ -15,7 +15,7 @@ The foundation contract for every AI surface (plan.md, trust rules):
 Supporting structures: legal guardrails (open-meeting law — no
 member-to-member channels by design; data classification; retention;
 audit trail; public notice) and the wedge-first gated build order.
-In the prototype: citation pops on claims, the honesty box, and the
+In the application: citation pops on claims, the honesty box, and the
 gavel stamp writing to one shared record.
 
 ## Connections

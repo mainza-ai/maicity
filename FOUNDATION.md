@@ -1,6 +1,6 @@
 # MaiCity Foundation
 
-Name decided by repo creation: MaiCity. Repo: github.com/mainza-ai/maicity. Status: foundation, pre-code. (Earlier drafts used the working name "OpenGavel"; plan.md decision 1 was settled in favor of MaiCity when this repo was created.)
+Name decided by repo creation: MaiCity. Repo: github.com/mainza-ai/maicity. Status: foundation — front-end application live in `app/`; backend services Phase 1. (Earlier drafts used the working name "OpenGavel"; plan.md decision 1 was settled in favor of MaiCity when this repo was created.)
 
 ## Mission
 
@@ -73,13 +73,13 @@ maicity/
 - Code of Conduct and Security policy before the first public commit.
 - The pilot partner is a small city like the one above. The first deployment is a real council, not a demo.
 
-## Demo data
+## Practice-town seed data
 
 - Fictional "Demo City" seed data: a council, members, meetings, packets, votes. Anyone can run the demo in minutes and see the whole product before touching a real packet.
 
 ## Roadmap
 
-- Phase 0, foundation (now): repo, license, docs, CI, Docker Compose skeleton, demo data. This document.
+- Phase 0, foundation (now): repo, license, docs, CI, Docker Compose skeleton, practice-town seed data. This document.
 - Phase 1, core plus Packet Copilot: meetings, agendas, packets, members, and the packet briefing. First real value.
 - Phase 2, memory and follow-through: Decision Memory, Motion Tracker.
 - Phase 3, the rest: Constituent Inbox, Budget Simulator, Ordinance Workbench, Public Comment Manager, Parcel Lens, Staff Question Queue, Vote Tracker.

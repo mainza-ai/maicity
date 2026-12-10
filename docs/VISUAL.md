@@ -86,7 +86,7 @@ gimmicks on scroll-jacking pages. Motion is a courtesy, not a tax.
 Flat, warm, geometric SVG scenes only — town skylines (redrawable per
 deployment), river, hills, a meeting table from above. No stock photos
 of smiling hands over laptops; no purple gradients; no emoji-as-icons
-in the real product (the prototype's emoji are placeholders for a
+in the real product (the application's emoji are placeholders for a
 drawn icon set — line icons, same optical weight as type). Photography,
 when residents contribute it (their street, their parcel), sits inside
 the token frame like a picture in a shared album.
@@ -105,7 +105,7 @@ If #5 is ever no, we repaint. Beauty that outranks meaning is decoration;
 beauty that *is* the hierarchy is craft. That distinction — intelligence
 you can see — is what we brag about.
 
-## 7. In the prototype now
+## 7. In the application now
 
 - Dawn hero: layered SVG hills/river/sun behind the headline.
 - **🌙 Meeting Mode toggle** (header): whole-app dark chamber theme

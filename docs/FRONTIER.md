@@ -29,21 +29,21 @@ what the brush may paint.
 
 ## 2. Signature frontier surfaces
 
-1. **The Living Constellation** *(in prototype)* — the town as a
+1. **The Living Constellation** *(in application)* — the town as a
    drifting star-map: **amber = people, teal = places, violet =
    promises, white = decisions**, threads of light between things that
    have actually touched (Rosa asked about Elm St; Dev answered; the
    resurfacing promise connects them). Pulses travel the threads like
    rumors and thanks. Touch any star: its story opens, its threads
    light. A keyboard/list twin names every star for accessibility.
-2. **Aurora hero** *(in prototype)* — the dawn scene gains slow auroral
+2. **Aurora hero** *(in application)* — the dawn scene gains slow auroral
    colorfields (amber/teal/violet, heavily blurred, drifting on a 30s
    cycle) behind the town skyline: AI-generative sky, human town
    silhouette in front. The frontier is weather; the village stands still.
 3. **The week as a light-river** — the loop is no longer a progress
    bar but a flowing stream of the week's events left-to-right:
    packet, comment, vote, mission-done as bright motes in one current.
-   (Prototype: the constellation's traveling pulses are the seed.)
+   (Application: the constellation's traveling pulses are the seed.)
 4. **Generative town murals** — each deployment's skyline, constellation
    layout, and seasonal colorfields are *generated from that town's own
    real shape* (its river bend, its street grid, its meeting nights)
@@ -76,7 +76,7 @@ what the brush may paint.
 
 | Bet | Frontier factor | Human payoff | First test |
 |---|---|---|---|
-| Living Constellation (prototype now) | High | Belonging made visible; "find me in the town" delight | 3 clerks + 5 residents: can they find Rosa & the riverfront promise unaided? |
+| Living Constellation (application now) | High | Belonging made visible; "find me in the town" delight | 3 clerks + 5 residents: can they find Rosa & the riverfront promise unaided? |
 | Aurora/colorfield hero per town/season | High | Instant identity; seasonal pride | Same town, winter vs. festival palettes |
 | Week light-river | Medium | The loop felt as one flow | Meeting-night live companion |
 | Decision nebulae | High | Trust in contested decisions | One real contested vote, clerk-reviewed |

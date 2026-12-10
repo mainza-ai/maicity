@@ -20,7 +20,7 @@ taking people in.
 - **Civility is hospitality with memory:** disagree kindly and
   specifically, repair restoratively, forgive and feed.
 
-## In the prototype
+## In the application
 
 The **Welcome Table**: host June at the door, newcomer Theo, and three
 village acts — welcome him, offer a hand, tell your street's story.
@@ -35,4 +35,4 @@ Passport stamp #9: *Welcome a neighbor* — same civic weight as
 
 ## Sources
 
-`docs/RELATIONSHIPS.md` §8; prototype Welcome Table panel.
+`docs/RELATIONSHIPS.md` §8; application Welcome Table panel.

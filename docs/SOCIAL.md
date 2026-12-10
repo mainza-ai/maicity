@@ -1,6 +1,6 @@
 # MaiCity as a civic social network: fun, personal at every door, productive for the city
 
-> Status: design brief + prototype (`../prototype/index.html`, "City social
+> Status: design brief + application (`../app/index.html`, "City social
 > graph" + "Civic Passport" panels), Phase 0. It extends
 > [EXPERIENCE.md](EXPERIENCE.md) and is bound by plan.md: cite-or-silence,
 > brief-don't-decide, humans own the record, no member-to-member channels
@@ -64,7 +64,7 @@ place and promise, in the order the week happens.
 
 ## 4. Every door feels unique — and special in a different way
 
-One Ledger, five (really seven) bespoke homes. The prototype switches
+One Ledger, five (really seven) bespoke homes. The application switches
 the social home with the door; the real product goes further:
 
 - **Member — the cockpit.** Prep runway, docket, "what's overdue that I
@@ -89,7 +89,7 @@ the social home with the door; the real product goes further:
 - **Newcomer / multilingual resident — the welcome desk.** Same home,
   their language first, translation as a peer contribution, plain-language
   summaries. Special: *you belong here before you understand everything.*
-- **Student / first-time participant — Demo City.** The sandbox:
+- **Student / first-time participant — Demo City.** The practice town:
   quests, a messy scanned packet, a contested vote. Special: *safe to
   break, encouraged to poke.*
 
@@ -138,7 +138,7 @@ otherwise left in peace. Productivity over time-on-app, always.
 
 ## 6. Fun mechanics that serve the loop (and their guardrails)
 
-- **Civic Passport** *(in prototype)*: stamps earned by *doing* — call a
+- **Civic Passport** *(in application)*: stamps earned by *doing* — call a
   vote, pop a citation, move the budget, find a decision, close a
   mission, ask a question, walk a new door. Collection drives exploration
   of the whole loop; stamps are private-by-default, shareable if the
@@ -189,8 +189,8 @@ the app for delight.
 
 ## 9. Build order for the social layer
 
-1. **Now (prototype)**: five doors, my-city home, follow-a-motion,
-   community board, Civic Passport stamps — all mock, all one Ledger.
+1. **Now (application)**: five doors, my-city home, follow-a-motion,
+   community board, Civic Passport stamps — all Demo City data, all one shared record.
 2. **Phase 1**: real identity roles + question routing (resident ask →
    clerk desk → public answer) on the wedge; measure response time.
 3. **Phase 2**: Live Meeting Mode social moments (comment river, gavel

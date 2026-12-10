@@ -119,13 +119,13 @@ Serendipity guardrail: it must feel like a thoughtful host introducing
 two guests, never like being targeted. If the "why am I seeing this
 person?" answer isn't kind and obvious, don't show it.
 
-## 6. What this changes in the product (and the prototype)
+## 6. What this changes in the product (and the application)
 
 - Hero language leads with people ("one council week, five doors in" →
   doors are people now, not roles-with-permissions).
 - Decision/Motion surfaces lead with *who it touches and who promised*;
   tallies and schemas one tap deeper.
-- A **serendipity panel** in the prototype: encounter cards ("you both
+- A **serendipity panel** in the application: encounter cards ("you both
   care about Elm St"), *say a small hello*, gratitude, and a growing
   "people you've met" thread — the relationship graph, made visible.
 - Passport stamps now include **Say hello** and **Welcome a neighbor** —
@@ -192,7 +192,7 @@ help lives — emergency, mental-health, legal-aid, and care institutions
 reachable in three taps, with a protected layer for children. That
 design lives in [HELP.md](HELP.md).
 
-In the prototype this is the **Welcome Table** panel: a host (June),
+In the application this is the **Welcome Table** panel: a host (June),
 a newcomer (Theo, new since spring), and the three village acts —
 **welcome him, offer a hand, tell him your street's story** — each one
 a small, real thing a neighbor can do in under a minute. The passport

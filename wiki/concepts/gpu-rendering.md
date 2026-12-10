@@ -11,7 +11,7 @@ while hardware improves underneath.
    GPU culling), render bundles, post-processing/bloom. 500k–1M
    ambient particles at 60fps is the researched class of performance.
 2. **WebGL2:** instanced/point sprites, capped counts — the live
-   prototype demo (24,000 shader particles, 1 draw call/frame, FPS readout).
+   live application (24,000 shader particles, 1 draw call/frame, FPS readout).
 3. **Calm:** Canvas2D/DOM for reduced-motion, low-end devices, print.
    Every GPU visual has a DOM twin — a11y/search never depend on a shader.
 
@@ -31,7 +31,7 @@ while hardware improves underneath.
 
 - [frontier-visualization.md](frontier-visualization.md) — what gets painted
 - [memory-systems.md](memory-systems.md) — the database side of performance
-- [../entities/prototype.md](../entities/prototype.md) — particle sky + tier probe
+- [../entities/application.md](../entities/application.md) — particle sky + tier probe
 
 ## Sources
 

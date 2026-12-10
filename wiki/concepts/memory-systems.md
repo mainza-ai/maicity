@@ -36,11 +36,11 @@ published in-repo per release.
 - **Budgets (release gates):** citation retrieval p95 <300ms, temporal
   queries p95 <100ms — on the reference $5–10 VPS.
 
-## In the prototype
+## In the application
 
 Temporal scrubber ("What was true in 2022?" — library hours change,
 levy changes, dock repairs become a promise) + on-device
-personal-memory consent/forget demo (localStorage).
+personal-memory consent/forget controls (localStorage).
 
 ## Connections
 

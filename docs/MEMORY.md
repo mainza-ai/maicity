@@ -20,7 +20,7 @@
 
 Conflating (1) and (2) is how a helpful assistant becomes a surveillance
 feature. They live in different tables, different retention jobs, and
-different consent surfaces — the prototype's memory panel (below)
+different consent surfaces — the application's memory panel (below)
 demonstrates the consent mechanics on-device.
 
 ## 2. Agent-memory frameworks: what the research surfaced
@@ -146,8 +146,8 @@ no-lock-in principle exactly.
 
 ## 6. Roadmap
 
-1. **Now (prototype):** temporal-fact scrubber ("what was true in
-   2022?") + on-device personal-memory consent/forget demo.
+1. **Now (application):** temporal-fact scrubber ("what was true in
+   2022?") + on-device personal-memory consent/forget controls.
 2. **Phase 1:** Postgres FTS + pgvector hybrid on the eval set;
    PgBouncer + pg_stat_statements in the compose stack; temporal
    tables for civic facts; publish eval v1 scores.
@@ -192,7 +192,7 @@ Found via the Lacuna research graph; these sharpen §§2–4:
   **adaptive pairwise onboarding + mixture-of-archetypes reranking**
   (60.35% online win rate vs 41.25% zero-shot), while few-shot prompting a
   large model with examples *degraded* results ("context rot").
-  → Adopted in the prototype as 3-choice taste onboarding (device-only,
+  → Adopted in the application as 3-choice taste onboarding (device-only,
   forgettable); in the product: preference *profiles* as structured
   mixtures, never example-dumps into prompts.
   Lacuna: https://lacuna.tiptreesystems.com/work/efficient-personalization-of-generative-user-interfaces

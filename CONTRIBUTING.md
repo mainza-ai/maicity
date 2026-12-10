@@ -2,18 +2,25 @@
 
 ## Getting started
 
-MaiCity is pre-code (Phase 0, foundation). There is no app to run yet — the
-planned one-command start is:
+MaiCity is a production-directed application in Phase 0 (foundation): the
+front-end app in `app/index.html` runs live in any browser today, and the
+backend services land in Phase 1. The planned one-command full-stack start is:
 
 ```bash
 docker compose up
 # then open http://localhost:3000 (web app, API, Postgres, Demo City seed data)
 ```
 
-Until Phase 1 lands, the useful contributions are docs, evaluation packets
-(public council packets with hand-checked briefing answers), and the
-command-line Packet Copilot spike described in plan.md. See FOUNDATION.md
-for the planned stack and repo layout.
+Until Phase 1 lands, the useful contributions are the application in `app/`,
+docs, evaluation packets (public council packets with hand-checked briefing
+answers), and the command-line Packet Copilot described in plan.md. See
+FOUNDATION.md for the stack and repo layout, and the wiki
+(`wiki/index.md`) for the compiled project knowledge.
+
+> Language discipline: this is a real application for real people — never
+> describe it with throwaway-trial vocabulary (see the lint list in
+> `wiki/SCHEMA.md`). Demo City is the named *practice town* feature; the
+> application itself is production software under construction.
 
 ## How work happens
 

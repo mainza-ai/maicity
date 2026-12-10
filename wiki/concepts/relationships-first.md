@@ -31,7 +31,7 @@ app; the plumbing stays excellent and mostly invisible.
 - [village-hospitality.md](village-hospitality.md) — the village philosophy beneath this
 - [social-graph.md](social-graph.md) — the graph this produces
 - [../entities/personas.md](../entities/personas.md) — flow per door
-- [../entities/prototype.md](../entities/prototype.md) — serendipity panel, small hellos
+- [../entities/application.md](../entities/application.md) — serendipity panel, small hellos
 
 ## Sources
 

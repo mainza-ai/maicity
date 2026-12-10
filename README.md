@@ -6,12 +6,14 @@ Every council on earth should be able to run better meetings for free. MaiCity i
 
 **One line:** MaiCity is the memory and follow-through layer for city councils, free to run and owned by the town.
 
-> **Status: Phase 0 — foundation, pre-code.** The repo, license, and
-> governance are set up; the application is not written yet. The planned
-> quick start (`docker compose up` → http://localhost:3000) will work once
-> Phase 1 lands. See [FOUNDATION.md](FOUNDATION.md) and [plan.md](plan.md)
-> for the stack, build order, and stage gates — do not mistake the docs for
-> a runnable app yet.
+> **Status: Phase 0 — foundation, production-directed.** This is a real
+> application being built for real use, not a throwaway trial: the
+> front-end application in [`app/`](app/index.html) runs live in your
+> browser today, and backend services (API, database, sync) land in
+> Phase 1 per [docs/STACK.md](docs/STACK.md). The planned full quick
+> start (`docker compose up` → http://localhost:3000) arrives with
+> Phase 1. See [FOUNDATION.md](FOUNDATION.md) and [plan.md](plan.md)
+> for the stack, build order, and stage gates.
 
 ## What it does (planned)
 
@@ -23,13 +25,13 @@ More modules are planned. See FOUNDATION.md for the full roadmap, and
 plan.md for the Council Ledger spine, trust rules for the AI, legal
 guardrails, and the 90-day gated build order.
 
-## Experience concept
+## The application
 
 How should this *feel* for a member, a clerk, a resident, and a reporter?
-See [docs/EXPERIENCE.md](docs/EXPERIENCE.md) — and click through the
-working concept prototype at [`prototype/index.html`](prototype/index.html)
+See [docs/EXPERIENCE.md](docs/EXPERIENCE.md) — and open the working
+application at [`app/index.html`](app/index.html)
 (open it in a browser; no server needed): five doors in, one council week,
-a gavel stamp that writes to the same mock Ledger everywhere.
+a gavel stamp that writes to the same shared town record everywhere.
 
 For the social layer — a civic social network where the graph is made of
 motions, places, and questions (not followers), every role gets a unique
@@ -54,11 +56,11 @@ means something — the standard is in [docs/VISUAL.md](docs/VISUAL.md).
 And beyond "visually stunning" altogether: frontier, generative,
 out-of-this-world visualization that still resolves to a neighbor, a
 place, and a story — aurora colorfields and a Living Constellation of
-the town in the prototype, thinking in [docs/FRONTIER.md](docs/FRONTIER.md).
+the town in the application, thinking in [docs/FRONTIER.md](docs/FRONTIER.md).
 And underneath it all, GPU-first rendering — not a regular web app:
 WebGPU compute and render bundles at the flagship tier, WebGL2 and calm
 tiers beneath, semantics always in the DOM. Research and stack plan in
-[docs/GPU.md](docs/GPU.md); the prototype's particle sky runs
+[docs/GPU.md](docs/GPU.md); the application's particle sky runs
 24,000 shader particles live, with your GPU's own FPS readout.
 The full stack decision — shell, GPU engines, local-first sync,
 backend, ingestion, infra, with scored tradeoffs and spike criteria —
@@ -70,12 +72,12 @@ eval set as arbiter over disputed vendor benchmarks — see
 [docs/MEMORY.md](docs/MEMORY.md). And nothing is static: a living
 simulation layer (Demo City agents with routines, moods, and finite
 host energy; seasons; emergent town events) makes the community feel
-alive — as a labeled sandbox mirror that never touches the official
+alive — as a labeled practice-town mirror that never touches the official
 record. See [docs/LIVING.md](docs/LIVING.md) and wake the town in the
-prototype. And the point of the mirror is real building: residents add
+application. And the point of the mirror is real building: residents add
 assets, post needs, offer skills, and show up — expanding the town's
 actual Welcome/Care/Knowledge/Commons capacity block by block. See
-[docs/BUILD.md](docs/BUILD.md) and the Build panel in the prototype —
+[docs/BUILD.md](docs/BUILD.md) and the Build panel in the application —
 which now sits on a real map of the town (own-data-first cartography:
 MapLibre + PMTiles + PostGIS parcels, Google's photorealistic 3D as a
 governed enhancement; see [docs/MAPS.md](docs/MAPS.md)).

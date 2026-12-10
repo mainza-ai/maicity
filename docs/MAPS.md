@@ -21,7 +21,7 @@
   Geocoding where they pay; **Photorealistic 3D Tiles via CesiumJS**
   only as a flagship "flyover" moment, only where coverage exists,
   only behind a strict root-request budget governor.
-- **Prototype today:** a hand-drawn SVG town with tappable pins —
+- **Application today:** a hand-drawn SVG town with tappable pins —
   proves the interaction model with zero keys, zero cost, offline.
 
 Why not Google-first? §§2–3: the pricing shape, the coverage gap for
@@ -123,7 +123,7 @@ is a *button*, not ambient); every map surface degrades to our tiles
 with zero feature loss on the data side. Spike checklist (Phase 1):
 (1) photorealistic coverage for the pilot bbox? (2) PMTiles build
 time/size for the town extract? (3) custom style parity Day/Night?
-(4) one county parcel layer ingested + Parcel Lens query demo?
+(4) one county parcel layer ingested + Parcel Lens query test?
 (5) load test: 1.5M tile requests/mo cost on chosen tile host.
 
 ## 6. Above-and-beyond differentiators (only possible own-data-first)
@@ -132,7 +132,7 @@ time/size for the town extract? (3) custom style parity Day/Night?
   wired to MEMORY.md temporal facts ("show the riverfront in 2022").
 - **Coverage-gap cartography** — BUILD.md capacities rendered as
   honest choropleths; dark blocks are the call to action.
-- **Constellation-on-map** — people/place/promise pins (the prototype's
+- **Constellation-on-map** — people/place/promise pins (the application's
   town panel) become deck.gl layers on real streets.
 - **Meeting-night flyover** — chamber screen orbits the actual
   agenda-item parcels in 3D while the vote happens next door.

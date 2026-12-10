@@ -34,11 +34,11 @@ Interfaith advisory circle (faith + secular + safeguarding lead) ·
 legal review of civic neutrality + sensitive-data basis per deployment ·
 Phase-1 default: **no belief field in the schema at all**.
 
-## In the prototype
+## In the application
 
 Quiet Room: per-visit tradition chips ("not saved"), guided minute of
 quiet, anonymous candle wall, shared-table events labeled by host,
-safety card. Mock data; real spaces stay dark until gates pass.
+safety card. Sample data; real spaces stay dark until gates pass.
 
 ## Connections
 

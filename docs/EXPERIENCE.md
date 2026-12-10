@@ -1,6 +1,6 @@
 # MaiCity experience brainstorm: cool, epic, and for everyone in the room
 
-> Status: concept + working prototype (`../prototype/index.html`), Phase 0.
+> Status: working application (`../app/index.html`), Phase 0.
 > Ground rules from `plan.md` still bind every idea below: cite-or-silence,
 > brief-don't-decide, humans own the record, no member-to-member channels
 > (open-meeting law), WCAG 2.2 AA or it doesn't ship.
@@ -73,13 +73,13 @@ whose tradeoff you can *see*.
    owners and deadlines public, overdue items impossible to miss.
 5. **Five doors.** One switcher — Member / Clerk / Staff / Resident /
    Press — that reshapes the home screen to that person's job and fear.
-   The prototype leads with this.
+   The application leads with this.
 6. **Budget seesaw** and **Parcel Lens**: the two "wow, I can *do* that"
    moments for budget night and land-use night.
 
 ## The community layer (everyone can play a part)
 
-- **Demo City sandbox** — a fictional council with a messy scanned packet,
+- **Demo City practice town** — a fictional council with a messy scanned packet,
   a contested vote, and a resident thread. Anyone can break it, poke it,
   and learn the loop in ten minutes without touching a real record.
 - **Packet bake-offs** — the public evaluation set (plan.md trust rule 5)
@@ -90,7 +90,7 @@ whose tradeoff you can *see*.
   one county, a clerk-advisory session. Good-first-issue labels, fast kind
   review, a maintainer ladder (FOUNDATION.md governance).
 - **Clerks as co-designers, not users** — a clerk advisory group reviews
-  prototypes like this one and kills anything that makes a clerk's week
+  applications like this one and kills anything that makes a clerk's week
   harder. Their stamp of approval is the real gamification milestone.
 
 ## Visual language (direction, to be tested with clerks)
@@ -116,7 +116,7 @@ whose tradeoff you can *see*.
 
 | Bet | Wow | Trust | Cost | First test |
 |---|---|---|---|---|
-| Five Doors home + loop stepper | High | High | Low | This prototype; 3 clerks, 10-min hallway test |
+| Five Doors home + loop stepper | High | High | Low | This application; 3 clerks, 10-min hallway test |
 | Citation pop in Packet Copilot | High | Highest | Medium | Wedge spike on real public packets; Gate 1 backtest |
 | Gavel stamp / Live Meeting Mode | High | High | Medium | Shadow-mode one real meeting (Phase 2) |
 | Mission board | Medium | High | Low | Track one real motion vote→done (Gate 2) |
@@ -129,7 +129,7 @@ doesn't serve the loop gets cut like anything else.
 
 ## Try it
 
-Open `prototype/index.html` in any browser (no server, no dependencies,
+Open `app/index.html` in any browser (no server, no dependencies,
 works offline). Switch doors, walk the loop, call a vote, drag the
 budget seesaw, scrub Decision Memory. Every interaction writes to the
-same mock Ledger — that *is* the product thesis, made touchable.
+same shared town record — that *is* the product thesis, made touchable.

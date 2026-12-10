@@ -17,7 +17,7 @@
    Best GPUs → best experience, automatically, forever: the same scene
    just gets faster and richer as hardware improves.
 2. **WebGL2 tier** (instancing, capped particle counts) — today's
-   prototype demo lives here (24,000 shader-animated particles).
+   live application runs here (24,000 shader-animated particles).
 3. **Calm tier** — Canvas2D/DOM, reduced motion, low-end phones,
    print. Always available, equally truthful.
 
@@ -84,7 +84,7 @@ consistently: **500k–1M particles simulated on GPU at locked 60fps**
 in a browser tab, versus tens of ms/frame for the equivalent JS loop —
 roughly a 4×+ frame-rate class difference at 500k particles. Chrome's
 guide adds the honest caveat: savings depend on scene/browser/device —
-*measure, don't assume*. Our prototype therefore ships an FPS readout
+*measure, don't assume*. Our application therefore ships an FPS readout
 (24k WebGL2 particles) so every machine reports its own truth.
 
 ## Architecture for MaiCity
@@ -98,7 +98,7 @@ guide adds the honest caveat: savings depend on scene/browser/device —
 │  T1 WebGPU: compute constellation physics │
 │     + GPU culling + render bundles + bloom│
 │  T2 WebGL2: instanced/point sprites,     │
-│     capped counts (prototype demo)       │
+│     capped counts (live application)       │
 │  T3 Canvas2D/DOM calm: reduced motion,   │
 │     low-end, projector-safe stills       │
 └──────────────────────────────────────────┘
@@ -139,7 +139,7 @@ Rules learned from the research, adopted as law:
 
 ## Roadmap
 
-1. **Now:** WebGL2 particle-sky demo in the prototype (24k shader
+1. **Now:** WebGL2 particle-sky in the application (24k shader
    particles + live FPS). The decision is demonstrated, not just argued.
 2. **Phase 1 spike (2 weeks):** same constellation in PixiJS v8 —
    WebGPU vs WebGL2 frame-time table on ≥3 machines (flagship laptop,

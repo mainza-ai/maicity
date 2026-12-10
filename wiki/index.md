@@ -31,8 +31,8 @@
 ## Entities
 
 - [entities/personas.md](entities/personas.md) — seven doors: member, clerk, staff, resident, press, newcomer, student
-- [entities/demo-city.md](entities/demo-city.md) — the fictional sandbox town and its cast
-- [entities/prototype.md](entities/prototype.md) — the 18-panel living demo, panel by panel
+- [entities/demo-city.md](entities/demo-city.md) — the fictional practice town and its cast
+- [entities/application.md](entities/application.md) — the 20-panel living application, panel by panel
 
 ## Meta
 
