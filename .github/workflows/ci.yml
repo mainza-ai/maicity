@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repo-setup:
+    name: Repository setup checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Required files exist
+        run: |
+          set -euo pipefail
+          for f in README.md LICENSE FOUNDATION.md CONTRIBUTING.md \
+                   CODE_OF_CONDUCT.md SECURITY.md .gitignore plan.md; do
+            test -s "$f" || { echo "MISSING: $f"; exit 1; }
+          done
+          grep -q "Apache License" LICENSE
+          grep -q "Version 2.0" LICENSE
+
+      - name: Nothing local or secret is tracked
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '^(\.opencode/|\.env$|.*\.pem$|.*\.key$)'; then
+            echo "Local/secret files must not be tracked"; exit 1
+          fi
+
+      - name: Docs referenced by README exist
+        run: |
+          set -euo pipefail
+          for f in FOUNDATION.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md LICENSE; do
+            grep -q "$f" README.md || { echo "README does not link $f"; exit 1; }
+          done

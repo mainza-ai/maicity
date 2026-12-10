@@ -1,0 +1,48 @@
+# MaiCity
+
+Open source software that helps city councils prepare, decide, remember, and follow through.
+
+Every council on earth should be able to run better meetings for free. MaiCity is built for Red Wing, Minnesota first, and designed for any council on the planet: download it, run it on your own server, shape it with your community. No vendor lock-in, no per-seat fees, no data held hostage.
+
+**One line:** MaiCity is the memory and follow-through layer for city councils, free to run and owned by the town.
+
+> **Status: Phase 0 — foundation, pre-code.** The repo, license, and
+> governance are set up; the application is not written yet. The planned
+> quick start (`docker compose up` → http://localhost:3000) will work once
+> Phase 1 lands. See [FOUNDATION.md](FOUNDATION.md) and [plan.md](plan.md)
+> for the stack, build order, and stage gates — do not mistake the docs for
+> a runnable app yet.
+
+## What it does (planned)
+
+- **Packet Copilot:** reads the whole council packet and briefs each member on what each item decides, what it costs, and what to ask. Every claim cites the exact page and passage; it never recommends a vote.
+- **Decision Memory:** searchable institutional memory. Every vote, motion, and ordinance, with the reasoning attached.
+- **Motion Tracker:** every motion passed gets an owner, a deadline, and a status. Voting is not the end of the work.
+
+More modules are planned. See FOUNDATION.md for the full roadmap, and
+plan.md for the Council Ledger spine, trust rules for the AI, legal
+guardrails, and the 90-day gated build order.
+
+## Principles
+
+- One city, one deployment. Each council owns its own instance and its own data.
+- Public by default, private by design.
+- No lock-in. Full export at any time.
+- Cheap to run. One command, five dollar VPS.
+- AI is optional and local-first capable. No council data leaves the instance unless that council chooses a hosted model.
+- Accessible (WCAG 2.2 AA) and built for translation from day one.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Good first issues are labeled. PRs
+need tests.
+
+## Conduct & security
+
+- Be kind by default: see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- Report vulnerabilities privately, never as public issues: see
+  [SECURITY.md](SECURITY.md).
+
+## License
+
+Apache 2.0. See [LICENSE](LICENSE).

@@ -1,0 +1,43 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local agent / tool state (never commit)
+.opencode/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies & builds (planned stack: Next.js + FastAPI)
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.next/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+coverage/
+htmlcov/
+
+# Local data (council packets, databases, uploads — stay on the instance)
+data/
+uploads/
+*.db
+*.sqlite3
+docker-compose.override.yml
+
+# Logs
+*.log
