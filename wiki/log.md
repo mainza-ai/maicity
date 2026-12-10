@@ -81,3 +81,6 @@ docs/LLM.md: one OpenAI-compatible contract (base_url+key+model), capability pro
 
 ## [2026-12-12] decision | Mobile-first framing — phone portrait is canonical
 User directive: most people are mobile-first; frame/target the entire application for a mobile audience. docs/MOBILE.md doctrine (reference low-end Android, bottom thumb-nav, 44px targets, offline/data budgets, test matrix). App gains ≤640px layer: compact header, 2-up doors/steps, shorter canvases/map, 44px targets + 16px inputs, safe-area padding, fixed bottom nav (Home/Doors/Map/Build/Help) replacing the floating Help button on phones, theme-color meta — wiki/concepts/mobile-first.md.
+
+## [2026-12-12] ingest | Lacuna visual-storytelling research — Town Story player
+Via lacuna-research MCP (3 searches + 3 get_paper): CANVAS (world-state + visual anchors + QA judge N=3, +21.6% background continuity), Narrative Weaver (director + geometric-decay memory bank, cinematic cuts), PlotCraft (reasoning wall: templates+refinement beat free layout). docs/STORYTELLING.md synthesizes director/anchors/judge pattern for MaiCity; app gains Town Story player (5 chapters, continuity QA line per frame, autoplay manual-first under reduced motion, stamp #11 Watch the week; passport now 11) — wiki/concepts/visual-storytelling.md.
