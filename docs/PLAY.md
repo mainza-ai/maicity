@@ -65,6 +65,29 @@ feature ships, it ships with its mechanic or a written reason why not.
 3. **Then:** seasonal quest arcs (Budget Season, Welcome Week) per
    LIVING.md; Town Story frames generated from *your* quest run.
 
+## 6. App-shell navigation (2026-12-12): no endless scroll by default
+
+User critique, second form: *"I have to scroll forever to the bottom.
+Like logging into a PlayStation/Netflix/Xbox — people don't have time
+to scroll and read endless text. Make it intuitive like an iPhone."*
+
+Response — the application is now an **app shell**, not a document:
+
+- **Home = launcher.** Brand hero, then a tile grid ("Your town, at a
+  glance"): Play the week, Constellation, Doors & packet, Live vote,
+  Budget, Build together, Town map, Help, Quiet Room, AI Engine,
+  Town Story, Browse everything. One tap opens one surface,
+  full-screen focus, `‹ Home` view bar to return.
+- **Bottom tab bar on every screen size** (Home · Doors · Map ·
+  Build · Help) — the iPhone/console pattern, thumb-reachable;
+  the floating Help button yields to it everywhere.
+- **Focused views by default; scroll is opt-in.** The long page still
+  exists behind "Browse everything" for deep reading/search engines,
+  but no resident ever *needs* it. Search results now route through
+  the same view switcher.
+- **Jobs test applied:** one job per screen, direct manipulation,
+  invisible chrome — the interface disappears into the town.
+
 ## Sources
 
 Repo audit 2026-12-12 (24 sections, text-first hierarchy);
