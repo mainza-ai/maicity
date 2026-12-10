@@ -26,6 +26,7 @@
 - [concepts/alive-simulation.md](concepts/alive-simulation.md) — living mirror sim (agents, seasons, energy economics); game never touches the official record
 - [concepts/city-building.md](concepts/city-building.md) — SimCity corrected: real assets/requests/skills expand town capacity block by block
 - [concepts/maps.md](concepts/maps.md) — own-data-first cartography: MapLibre+PMTiles+PostGIS parcels; Google 3D as governed enhancement
+- [concepts/free-forever.md](concepts/free-forever.md) — no pricing wall: core runs complete on a $5 VPS with zero paid APIs required; every meter audited to an optional enhancement
 
 ## Entities
 

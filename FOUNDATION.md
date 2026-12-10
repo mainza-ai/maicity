@@ -23,7 +23,7 @@ Every city council on earth should be able to run better meetings for free. MaiC
 
 1. One city, one deployment. Each council runs its own instance and owns its own data. No central server.
 2. Public by default, private by design. Council business is public record. Constituent personal data stays private, with clear boundaries and no cross-city sharing.
-3. No lock-in. Full export at any time: JSON plus PDF. Standard formats only.
+3. No lock-in, no pricing wall. The software is free forever — no per-seat fees, no feature gates, no required paid APIs. Full export at any time: JSON plus PDF. Standard formats only. (Charter + dependency audit: docs/FREE.md.)
 4. Cheap to run. Docker Compose, one command, runs on a five dollar VPS. No exotic dependencies.
 5. AI is optional. The Packet Copilot works with any model, including local models. No council data leaves the instance unless that council chooses a hosted model.
 6. Accessible from day one. WCAG 2.2 AA. Keyboard navigable, screen reader friendly.

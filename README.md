@@ -102,6 +102,7 @@ start there.
 - One city, one deployment. Each council owns its own instance and its own data.
 - Public by default, private by design.
 - No lock-in. Full export at any time.
+- **Free forever, no pricing wall.** The whole software is Apache-2.0 and runs core-complete with no account, no credit card, and no paid APIs required — every metered service (maps, hosting, models) is an optional enhancement with a documented free self-hosted path. See [docs/FREE.md](docs/FREE.md).
 - Cheap to run. One command, five dollar VPS.
 - AI is optional and local-first capable. No council data leaves the instance unless that council chooses a hosted model.
 - Accessible (WCAG 2.2 AA) and built for translation from day one.

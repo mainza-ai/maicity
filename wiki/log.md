@@ -61,5 +61,8 @@ User pivot: not a gaming app — residents connect/add/help for real and expand 
 ## [2026-12-12] ingest | Maps deep research — own-data-first cartography
 Google Maps Platform pricing/terms fetched in full (Dynamic Maps $7/1k after 10k free; 2D Tiles 100k free then $0.60/1k; Photorealistic 3D 1k free then $6/1k root requests, 2,500+ cities; no pre-fetch/store/rehost of tiles). Decision: MapLibre GL JS + self-hosted PMTiles town extract + PostGIS parcels as default; Google/Cesium photorealistic as governed enhancement behind budget caps. Prototype gains tappable SVG town map (6 pins) — docs/MAPS.md, wiki/concepts/maps.md.
 
+## [2026-12-12] decision | Free forever — no pricing wall (charter + audit)
+User directive elevated: core software free forever; repo-wide pricing audit found the seed in plan.md sustainability. docs/FREE.md charters the rule + PR test and audits every metered dependency (maps, sync, realtime, DB hosting, AI APIs, storage, error tracking, email, auth) to a free self-hosted default with paid only as optional convenience. FOUNDATION principle 3 + README principles amended; prototype footer states it; wiki/concepts/free-forever.md created.
+
 ## [2026-12-12] create | Mermaid diagram of everything
 wiki/diagram.md: 4 Mermaid diagrams (system overview, council-week loop, data/memory flow, roadmap gates) covering people, app tiers, sync/API/Postgres, three memories, safety gates, and phases. All 4 validated by rendering with @mermaid-js/mermaid-cli to SVG.
