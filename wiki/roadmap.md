@@ -1,7 +1,11 @@
 # Roadmap — phases, gates, spikes, open decisions
 
 Canonical plan lives in `../plan.md`; this page is its living summary.
-Gates are kill/pivot criteria, not decoration.
+Gates are kill/pivot criteria, not decoration. The comprehensive
+build plan — access tiers, per-surface barrier audit, workstreams
+A–H, safety/legal gates, staffing — is
+[`docs/IMPLEMENTATION.md`](../docs/IMPLEMENTATION.md); summary at
+[concepts/implementation-plan.md](concepts/implementation-plan.md).
 
 ## Phases
 

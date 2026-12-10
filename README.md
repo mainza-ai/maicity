@@ -101,7 +101,9 @@ All of the above (and more) is compiled into an LLM-maintained wiki in
 [`wiki/diagram.md`](wiki/diagram.md) (Mermaid: system, week loop, data/memory, roadmap), and read [`wiki/SCHEMA.md`](wiki/SCHEMA.md)
 to see how agents keep it current (ingest / query / lint, with
 `scripts/wiki_lint.py` running in CI). New contributors and agents:
-start there.
+start there. The comprehensive build plan — access tiers (visitor-first,
+opt-in profiles), all 22 features, workstreams, phase gates — is
+[docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
 
 ## Principles
 
