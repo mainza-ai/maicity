@@ -69,3 +69,6 @@ User directive elevated: core software free forever; repo-wide pricing audit fou
 
 ## [2026-12-12] create | Mermaid diagram of everything
 wiki/diagram.md: 4 Mermaid diagrams (system overview, council-week loop, data/memory flow, roadmap gates) covering people, app tiers, sync/API/Postgres, three memories, safety gates, and phases. All 4 validated by rendering with @mermaid-js/mermaid-cli to SVG.
+
+## [2026-12-12] decision | Branding: the town is MaiCity — former two-word name retired
+User directive: for branding reasons the old town name doesn't stay; "MaiCity" works best. All current docs/wiki/app renamed (50-line audit): entity page demo-city.md → town.md ("MaiCity — the town"), badge/footer/sim copy de-duplicated ("one town, one deployment", "Wake the town"), SCHEMA/AGENTS language rule updated, and wiki_lint check 5 now also bans the retired name. Historical entries above preserve the old wording verbatim (append-only).

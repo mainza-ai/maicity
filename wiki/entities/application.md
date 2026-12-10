@@ -1,7 +1,7 @@
 # Application — the living application
 
 `app/index.html` — one self-contained file (no dependencies,
-works offline), Demo City practice-town data. Every interaction writes
+works offline), with the town's own seed data. Every interaction writes
 to one shared town record.
 Open it in any browser.
 
@@ -26,9 +26,9 @@ Open it in any browser.
 15. **Serendipity & small hellos** — encounter cards, shuffle, gratitude, "People you've met."
 16. **Welcome Table** — welcome Theo / offer a hand / tell your street's story.
 17. **Help, close by** — 6-category router, tap-to-call lifelines, **For kids** toggle; sticky 💛 Help button (all screens).
-18. **Living Town sim** — tick-based Demo City: 6 agents with mood/energy/social, emergent event feed, host-energy interventions (welcome/office hours/social), town stats (belonging/energy/harmony). Practice mirror only.
+18. **Living Town sim** — tick-based MaiCity: 6 agents with mood/energy/social, emergent event feed, host-energy interventions (welcome/office hours/social), town stats (belonging/energy/harmony). Practice mirror only.
     Plus **Build the town together**: tappable block grid — choose an asset (welcome/fridge/tools/bench/library/light), place it, or tap glowing requests to resolve them; Welcome/Care/Knowledge/Commons capacities grow from placements. Rehearsal of the real four verbs (add/post/offer/show up).
-19. **Town map** — hand-drawn SVG Demo City with 6 tappable pins (library/welcome/riverfront/request/bench/tools); own-data-first cartography rehearsal (MapLibre+PMTiles+PostGIS in the real build).
+19. **Town map** — hand-drawn SVG MaiCity with 6 tappable pins (library/welcome/riverfront/request/bench/tools); own-data-first cartography rehearsal (MapLibre+PMTiles+PostGIS in the real build).
 20. **Quiet Room** — opt-in plural contemplative space: per-visit chips (not saved), breath minute, anonymous candle wall, shared-table events, safety card.
 
 ## Verification habit
@@ -39,7 +39,7 @@ found by screenshot were fixed before commit — see git log).
 
 ## Connections
 
-- [demo-city.md](demo-city.md) — its world & cast · [personas.md](personas.md) — its doors
+- [town.md](town.md) — its world & cast · [personas.md](personas.md) — its doors
 - [../concepts/frontier-visualization.md](../concepts/frontier-visualization.md) · [../concepts/gpu-rendering.md](../concepts/gpu-rendering.md)
 
 ## Sources

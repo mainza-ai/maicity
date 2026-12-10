@@ -8,7 +8,7 @@ source, then the wiki pages citing it are updated + logged.
 | Source | What it is | Wiki pages fed |
 |---|---|---|
 | `plan.md` | The 410-line master plan: thesis, personas, Ledger spine, pains 1–13, trust rules, legal guardrails, gated 90-day build | overview, trust-and-citation, personas, roadmap |
-| `FOUNDATION.md` | Mission, principles, proposed stack/layout, governance, Demo City seed data | overview, roadmap |
+| `FOUNDATION.md` | Mission, principles, proposed stack/layout, governance, MaiCity seed data | overview, roadmap |
 | `README.md` | Public face + status honesty (Phase 0, production-directed) | overview |
 | `docs/RELATIONSHIPS.md` | North star: relationships, data-as-traces, hosts/circles, village §8 | relationships-first, village-hospitality |
 | `docs/EXPERIENCE.md` | Experience brainstorm: five doors, signature moments, visual direction | personas, social-graph |

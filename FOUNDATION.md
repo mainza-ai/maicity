@@ -75,7 +75,7 @@ maicity/
 
 ## Practice-town seed data
 
-- Fictional "Demo City" seed data: a council, members, meetings, packets, votes. Anyone can run the demo in minutes and see the whole product before touching a real packet.
+- Fictional "MaiCity" seed data: a council, members, meetings, packets, votes. Anyone can run MaiCity in minutes and see the whole product before touching a real packet.
 
 ## Roadmap
 

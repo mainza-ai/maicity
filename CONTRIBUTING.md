@@ -8,7 +8,7 @@ backend services land in Phase 1. The planned one-command full-stack start is:
 
 ```bash
 docker compose up
-# then open http://localhost:3000 (web app, API, Postgres, Demo City seed data)
+# then open http://localhost:3000 (web app, API, Postgres, MaiCity seed data)
 ```
 
 Until Phase 1 lands, the useful contributions are the application in `app/`,
@@ -19,7 +19,7 @@ FOUNDATION.md for the stack and repo layout, and the wiki
 
 > Language discipline: this is a real application for real people — never
 > describe it with throwaway-trial vocabulary (see the lint list in
-> `wiki/SCHEMA.md`). Demo City is the named *practice town* feature; the
+> `wiki/SCHEMA.md`). MaiCity is the named *practice town* feature; the
 > application itself is production software under construction.
 
 ## How work happens

@@ -1,4 +1,4 @@
-# Gamification as a living simulation — Demo City, alive
+# Gamification as a living simulation — MaiCity, alive
 
 > Research: Lacuna (Generative Agents, Park et al. 2023/UIST; AgentSociety;
 > gamification-motivation surveys) + web (participatory-budgeting game
@@ -22,7 +22,7 @@ whole thing safe):
 - **The Official Record** — grave, cited, human-owned. Game mechanics
   never touch it: no points for votes, no scores on comments, nothing
   in the sim can alter a real agenda, minute, or decision.
-- **The Living Mirror** — Demo City (and, in a real deployment, an
+- **The Living Mirror** — MaiCity (and, in a real deployment, an
   opt-in, aggregate-only reflection fed by the town's public rhythms).
   Here everything is play: quests, seasons, emergent stories. It is
   always labeled as simulation. Its job is to teach, attract, and

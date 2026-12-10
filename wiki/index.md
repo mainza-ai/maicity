@@ -31,7 +31,7 @@
 ## Entities
 
 - [entities/personas.md](entities/personas.md) — seven doors: member, clerk, staff, resident, press, newcomer, student
-- [entities/demo-city.md](entities/demo-city.md) — the fictional practice town and its cast
+- [entities/town.md](entities/town.md) — MaiCity the town: its cast, streets, and seed data
 - [entities/application.md](entities/application.md) — the 20-panel living application, panel by panel
 
 ## Meta

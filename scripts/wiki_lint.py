@@ -52,7 +52,7 @@ for page, count in inbound.items():
         failures.append(f"ORPHAN (no inbound links) {page.relative_to(ROOT)}")
 
 # 5. Production language: no throwaway-trial vocabulary for the application.
-FORBIDDEN = re.compile(r"\bprototype\b|\bmock\b", re.I)
+FORBIDDEN = re.compile(r"\bprototype\b|\bmock\b|demo\s+city", re.I)
 EXEMPT = {"SCHEMA.md", "AGENTS.md", "log.md"}
 SCAN = (
     list(WIKI.rglob("*.md"))

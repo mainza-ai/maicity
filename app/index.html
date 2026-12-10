@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MaiCity — one council week, five doors in</title>
-<meta name="description" content="MaiCity: the memory and follow-through layer for city councils. Demo City practice-town data.">
+<meta name="description" content="MaiCity: the memory and follow-through layer for city councils — prepare, decide, remember, follow through.">
 <style>
   :root{
     --ink:#10233f; --ink2:#1b3a66; --amber:#e8a33d; --amber-dark:#b97b1e;
@@ -302,7 +302,7 @@
 
   <header class="top">
     <div class="logo">Mai<span>City</span> ⚖️</div>
-    <div class="badge">MaiCity · Demo City practice town</div>
+    <div class="badge">MaiCity · one town, one deployment</div>
     <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Meeting mode</button>
   </header>
 
@@ -378,7 +378,7 @@
       <div class="tag">🌌 Frontier · The Living Constellation</div>
       <h2 id="constH">Your town, alive in light</h2>
       <p>Not a dashboard — a star-map of us. Every light is a <b>person, place, promise, or decision</b>
-         in Demo City; every thread is a real connection. Touch a star and it tells its story.
+         in MaiCity; every thread is a real connection. Touch a star and it tells its story.
          The sky is generated from the town&rsquo;s own threads — no two towns would shine alike.</p>
       <div class="legend" aria-hidden="true">
         <span><i class="dot" style="background:#e8a33d"></i>People</span>
@@ -386,7 +386,7 @@
         <span><i class="dot" style="background:#b78cff"></i>Promises</span>
         <span><i class="dot" style="background:#f5f7fa;border:1px solid #999"></i>Decisions</span>
       </div>
-      <canvas id="constCanvas" role="img" aria-label="Animated constellation of Demo City people, places, promises and decisions. Use the list of town stars below the map for the same information."></canvas>
+      <canvas id="constCanvas" role="img" aria-label="Animated constellation of MaiCity people, places, promises and decisions. Use the list of town stars below the map for the same information."></canvas>
       <div id="constStory" aria-live="polite"><b>✨ Touch a star</b> — or pick a name below — and its thread in the town lights up.</div>
       <div class="enc-btns" style="margin-top:10px">
         <button class="btn ghost" id="stirBtn" type="button">🌪 Stir the town</button>
@@ -633,7 +633,7 @@
 
     <!-- LIVING TOWN SIM -->
     <section class="panel wide-panel" aria-labelledby="simH">
-      <div class="tag">🎮 Living simulation · Demo City, alive</div>
+      <div class="tag">🎮 Living simulation · MaiCity, alive</div>
       <h2 id="simH">The town breathes — tend it, gently</h2>
       <p>A simulated mirror of the community (Park et al., <i>Generative Agents</i> — agents with memory,
          reflection, and routines): residents drift through their week, news travels, kindness costs
@@ -647,13 +647,13 @@
       </p>
       <div class="sim-agents" id="simAgents"></div>
       <div class="enc-btns">
-        <button class="btn" id="simToggle" type="button">▶ Wake Demo City</button>
+        <button class="btn" id="simToggle" type="button">▶ Wake the town</button>
         <button class="btn ghost" id="simWelcome" type="button">🏡 Host a welcome (June&rsquo;s energy)</button>
         <button class="btn ghost" id="simOffice" type="button">🗂️ Clerk office hours (everyone&rsquo;s energy)</button>
         <button class="btn ghost" id="simSocial" type="button">🎉 Town social (hosts&rsquo; energy)</button>
       </div>
       <ul class="ledger-list" id="simFeed" aria-label="Town happenings">
-        <li style="color:var(--muted)">Demo City is asleep. Wake it — then watch who asks, who helps, who rests, and who spreads the news.</li>
+        <li style="color:var(--muted)">The town is asleep. Wake it — then watch who asks, who helps, who rests, and who spreads the news.</li>
       </ul>
       <p style="color:var(--muted);margin-bottom:0">The town waits when you leave — no streaks lost, no decay punishment. It only moves while you&rsquo;re here, tending it.</p>
     </section>
@@ -661,7 +661,7 @@
     <!-- BUILD THE TOWN TOGETHER -->
     <section class="panel wide-panel" aria-labelledby="buildH">
       <div class="tag">🏗️ Build together · Real capacity, block by block</div>
-      <h2 id="buildH">Expand Demo City — with things that stay built</h2>
+      <h2 id="buildH">Expand MaiCity — with things that stay built</h2>
       <p>Think SimCity, corrected: this isn&rsquo;t a game. Every block you place is a <b>real verb</b> —
          host something, stock something, show up for a neighbor. In the real town, each pin has a named
          human behind it and each request gets closed by a person. The map below is a rehearsal of that
@@ -682,9 +682,9 @@
         <button class="trad-chip build-pick" data-asset="light" aria-pressed="false" type="button">💡 Streetlight crew</button>
       </div>
       <p style="margin:8px 0 0"><b>2 · Place it on a block</b> — or tap a glowing <b>request</b> to show up and close it.</p>
-      <div class="build-grid" id="buildGrid" role="group" aria-label="Demo City blocks"></div>
+      <div class="build-grid" id="buildGrid" role="group" aria-label="MaiCity blocks"></div>
       <ul class="ledger-list" id="buildFeed" aria-label="Contributions">
-        <li style="color:var(--muted)">Demo City currently: 1 welcome host, 1 quiet bench, 1 little library — and 3 open requests glowing amber. East Elm St is the darkest corner.</li>
+        <li style="color:var(--muted)">MaiCity currently: 1 welcome host, 1 quiet bench, 1 little library — and 3 open requests glowing amber. East Elm St is the darkest corner.</li>
       </ul>
       <p style="color:var(--muted);margin-bottom:0">In the real app every pin needs a named human behind it (hosts verify assets before they count toward capacity). Here, you&rsquo;re rehearsing being that human.</p>
     </section>
@@ -696,8 +696,8 @@
       <p>Own-data-first cartography (see <a href="../docs/MAPS.md">docs/MAPS.md</a>): in the real app this is a
          MapLibre renderer over the town&rsquo;s own PMTiles + PostGIS parcels — stylable to our dawn tokens,
          offline-capable, no per-view meter. Google&rsquo;s photorealistic 3D becomes an optional, budgeted
-         flyover where coverage exists. Here, it&rsquo;s a hand-drawn Demo City you can touch:</p>
-      <div class="townmap" id="townMap" role="group" aria-label="Stylized map of Demo City with tappable places">
+         flyover where coverage exists. Here, it&rsquo;s a hand-drawn MaiCity you can touch:</p>
+      <div class="townmap" id="townMap" role="group" aria-label="Stylized map of MaiCity with tappable places">
         <svg viewBox="0 0 800 340" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <rect x="0" y="0" width="800" height="340" fill="#e9e2cf"/>
           <rect x="24" y="24" width="170" height="110" fill="#f7f4ec"/>
@@ -796,7 +796,7 @@
   </div>
 
   <footer>
-    MaiCity · Demo City practice town · <b>free forever — no account, no ads, no paywall</b> · rules that bind the real product:
+    MaiCity · one town, one deployment · <b>free forever — no account, no ads, no paywall</b> · rules that bind the real product:
     cite-or-silence · brief, don&rsquo;t decide · humans own the record · no member-to-member channels.<br>
     Start here: <a href="../docs/RELATIONSHIPS.md">docs/RELATIONSHIPS.md</a> · <a href="../docs/SOCIAL.md">docs/SOCIAL.md</a> · <a href="../docs/EXPERIENCE.md">docs/EXPERIENCE.md</a> · Plan: <a href="../plan.md">plan.md</a>
   </footer>
@@ -908,7 +908,7 @@ function renderMemory(){
   var hits = memory.filter(function(m){ return !q || (m.t+" "+m.why+" "+m.keys).toLowerCase().indexOf(q) !== -1; });
   memList.innerHTML = hits.length
     ? hits.map(function(m){ return "<li><b>"+m.t+"</b> <span class='when'>"+m.when+"</span><br>"+m.why+"</li>"; }).join("")
-    : "<li>Nothing in the Ledger yet — for Demo City. In the real product this is where backfilled minutes shine.</li>";
+    : "<li>Nothing in the Ledger yet — for MaiCity. In the real product this is where backfilled minutes shine.</li>";
 }
 function renderMissions(){
   misList.innerHTML = missions.map(function(m,i){
@@ -1743,10 +1743,10 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
   toggle.addEventListener("click", function(){
     if(timer){
       clearInterval(timer); timer = null;
-      toggle.textContent = "▶ Wake Demo City";
-      say("🌙 Demo City rests. Nothing decays while you're away — it waits, kindly.");
+      toggle.textContent = "▶ Wake the town";
+      say("🌙 MaiCity rests. Nothing decays while you're away — it waits, kindly.");
     } else {
-      say("🌅 Demo City wakes. Rosa is already wondering about the sweeping schedule…");
+      say("🌅 The town wakes. Rosa is already wondering about the sweeping schedule…");
       timer = setInterval(tick, 2200);
       toggle.textContent = "⏸ Let the town rest";
       tick();

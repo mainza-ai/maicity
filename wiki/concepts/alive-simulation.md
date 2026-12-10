@@ -5,7 +5,7 @@
 > contributions (assets, requests, skills, follow-through), played on
 > the Build panel — not from the simulation itself.
 
-**The app is a living mirror of the community.** Demo City sim agents
+**The app is a living mirror of the community.** MaiCity sim agents
 (GenAI-agent architecture adapted: memory stream, reflection,
 planning — Park et al. 2023, via Lacuna) drift through routines,
 spread news person-to-person, and react to your tending. Rules-first
@@ -14,7 +14,7 @@ ticks now; LLM reflection later, batched and reviewed.
 ## Two worlds
 
 - **Official Record** — grave, cited, game-free. No mechanic touches it.
-- **Living Mirror** — Demo City practice town (real deployments: opt-in,
+- **Living Mirror** — MaiCity (real deployments: opt-in,
   aggregate-only reflection). Play lives here; it teaches and connects,
   then hands people to the real town.
 

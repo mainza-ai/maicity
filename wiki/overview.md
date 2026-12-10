@@ -54,5 +54,5 @@ ingestion · Docker Compose on a $5–10 VPS.
 
 - [index.md](index.md) — everything, catalogued
 - [entities/application.md](entities/application.md) — what exists today, clickable
-- [entities/demo-city.md](entities/demo-city.md) — the fictional practice town
+- [entities/town.md](entities/town.md) — the town itself: cast, streets, seed data
 - [sources.md](sources.md) — raw sources this wiki compiles

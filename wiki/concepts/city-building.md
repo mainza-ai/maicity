@@ -22,7 +22,7 @@ Welcome / Care / Knowledge / Commons meters computed from *verified*
 contributions (hosts confirm assets before they count). Dark map
 cells are the call to action — coverage gaps shown, never hidden by
 averages. In the application: capacity bars grow as you place assets and
-resolve requests on the Demo City grid.
+resolve requests on the MaiCity grid.
 
 ## Connections
 

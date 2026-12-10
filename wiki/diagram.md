@@ -18,7 +18,7 @@ flowchart TD
         STUDENT["Student and first-timer"]
     end
 
-    DOORS["Five Doors plus welcome desk and Demo City practice town"]
+    DOORS["Five Doors plus welcome desk and MaiCity"]
 
     subgraph APP["MaiCity application"]
         SHELL["Next.js PWA shell<br/>DOM semantics always - a11y, print, i18n"]

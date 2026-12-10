@@ -89,7 +89,7 @@ the social home with the door; the real product goes further:
 - **Newcomer / multilingual resident — the welcome desk.** Same home,
   their language first, translation as a peer contribution, plain-language
   summaries. Special: *you belong here before you understand everything.*
-- **Student / first-time participant — Demo City.** The practice town:
+- **Student / first-time participant — MaiCity.** The practice town:
   quests, a messy scanned packet, a contested vote. Special: *safe to
   break, encouraged to poke.*
 
@@ -146,7 +146,7 @@ otherwise left in peace. Productivity over time-on-app, always.
 - **Missions** (Motion Tracker): promises with owners and deadlines.
   Watching one reach "done" is the town's version of a level-up —
   because it *is* progress, not a depiction of it.
-- **Quests in Demo City**: scoped, finishable challenges (brief this
+- **Quests in MaiCity**: scoped, finishable challenges (brief this
   packet; find the 2022 riverfront decision) that teach the real product
   and feed the public evaluation set.
 - **Seasonal town moments**: budget season (seesaw tournaments with
@@ -190,11 +190,11 @@ the app for delight.
 ## 9. Build order for the social layer
 
 1. **Now (application)**: five doors, my-city home, follow-a-motion,
-   community board, Civic Passport stamps — all Demo City data, all one shared record.
+   community board, Civic Passport stamps — all MaiCity data, all one shared record.
 2. **Phase 1**: real identity roles + question routing (resident ask →
    clerk desk → public answer) on the wedge; measure response time.
 3. **Phase 2**: Live Meeting Mode social moments (comment river, gavel
-   stamp), mission board public, first passport season in Demo City.
+   stamp), mission board public, first passport season in MaiCity.
 4. **Only when a pilot asks**: budget-season events, Parcel Lens social
    layers, student quest packs.
 

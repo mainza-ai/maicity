@@ -1,9 +1,11 @@
-# Demo City — the fictional practice town
+# MaiCity — the town
 
-The safe place to learn/break/test MaiCity without touching a real
-record: a fictional council with a **messy scanned packet** (unreadable
-appendix p.31 — the honesty-box feature), a contested riverfront vote,
-a resident complaint thread, and seed data shaped like real life.
+Every deployment **is** a MaiCity town's own instance. The town in the
+application — its council, streets, and cast — is the working example
+each new MaiCity starts from and makes its own: a council with a
+**messy scanned packet** (unreadable appendix p.31 — the honesty-box
+feature), a contested riverfront vote, a resident complaint thread,
+and seed data shaped like real life.
 
 ## Why it exists
 
@@ -17,7 +19,7 @@ a resident complaint thread, and seed data shaped like real life.
 
 ## Connections
 
-- [application.md](application.md) — Demo City rendered, interactive
+- [application.md](application.md) — MaiCity rendered, interactive
 - [personas.md](personas.md) — who practices here first
 - [../concepts/frontier-visualization.md](../concepts/frontier-visualization.md) — its constellation
 

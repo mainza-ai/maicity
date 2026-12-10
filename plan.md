@@ -274,7 +274,7 @@ The stack in FOUNDATION.md is sound. Boring technology, small surface area. Thes
 - **Background jobs.** A simple queue for ingestion and AI tasks. Keep it inside the Compose stack.
 - **Security basics from day one.** Role based access (member, clerk, staff, attorney, public), audit log, encrypted backups with a tested restore, dependency scanning in CI, a documented threat model, and a security policy with a disclosure address.
 - **Deployment truth.** Target a small server with 2 GB of RAM or more for the base system. Say "five to ten dollars a month" and mean it.
-- **Demo City built from real shapes.** Seed data is fictional but includes a messy scanned packet, a long staff report, a contested vote, and a resident complaint thread, so the demo and the evaluation set reflect real life.
+- **MaiCity built from real shapes.** Seed data is fictional but includes a messy scanned packet, a long staff report, a contested vote, and a resident complaint thread, so the application and the evaluation set reflect real life.
 
 ## The smallest thing that matters (the wedge)
 
@@ -289,7 +289,7 @@ You do not need anyone's permission to start. Council packets are public records
 ## Build order, with stage gates
 
 - **Phase 0, foundation (weeks 1 to 2).** Repo, license, docs, CI, Docker Compose skeleton, Code of Conduct, Security policy. A command line spike of the wedge on ten to twenty public packets. A first evaluation set. Name and license decided.
-- **Phase 1, wedge and core (weeks 3 to 8).** Upload UI, cited Packet Copilot, Demo City, core model (meetings, agendas, members, documents), data export. Clerk and member interviews. Backtest with pilot-city members on past packets.
+- **Phase 1, wedge and core (weeks 3 to 8).** Upload UI, cited Packet Copilot, MaiCity, core model (meetings, agendas, members, documents), data export. Clerk and member interviews. Backtest with pilot-city members on past packets.
   - **Gate 1 (end of week 6):** in a blind backtest, at least four of five members rate the briefing more useful than the raw packet, and the clerk's spot check finds no material factual errors. If not, fix before building anything else.
 - **Phase 2, capture and memory (weeks 7 to 12).** Live Meeting Mode, Motion Tracker, Decision Memory seeded by backfilled minutes, basic public portal and Vote Tracker, first live pilot meeting.
   - **Gate 2 (end of week 12):** the clerk says the system saves time, not adds it. At least one real motion tracked from vote to done. At least one decision recalled that would have been re-litigated.
@@ -364,12 +364,12 @@ Open source does not mean unfunded. A project that cities depend on must outlive
 ## 90 days, week by week
 
 - **Weeks 1 to 2:** decide name, license, and repo home. Set up the repo with CI, Code of Conduct, and Security policy. Collect 15 to 20 public packets from small cities like the pilot archetype (part-time councils). Build the command line spike: PDF in, cited briefing out. First evaluation set. Reach out to the pilot city (clerk first).
-- **Weeks 3 to 4:** upload UI, Docker Compose, Demo City seed data. Interview the clerk and three to five members about their real week. Publish the repo with a README a stranger can follow.
+- **Weeks 3 to 4:** upload UI, Docker Compose, MaiCity seed data. Interview the clerk and three to five members about their real week. Publish the repo with a README a stranger can follow.
 - **Weeks 5 to 6:** backtest with pilot-city members on past packets, blind rated. Legal review of the open meeting and data design. **Gate 1.**
 - **Weeks 7 to 8:** shadow mode for the first real meeting. Start Live Meeting Mode. Begin backfilling minutes into Decision Memory.
 - **Weeks 9 to 10:** Motion Tracker fed by Live Meeting Mode. Decision Memory search live on the backfilled history. Basic public portal with agendas, minutes, and votes.
 - **Weeks 11 to 12:** first live pilot meeting with briefings distributed to members. Collect measures. **Gate 2.**
-- **Week 13:** retrospective with the council. Publish the numbers and the case study (with permission). Release v0.1. Ask a clerk in another state to follow the README to a running demo in ten minutes.
+- **Week 13:** retrospective with the council. Publish the numbers and the case study (with permission). Release v0.1. Ask a clerk in another state to follow the README to a running MaiCity in ten minutes.
 
 ## What success looks like in 90 days
 
@@ -378,7 +378,7 @@ Open source does not mean unfunded. A project that cities depend on must outlive
 - One motion tracked from vote to done.
 - One resident who got an answer the same week they wrote in.
 - One clerk who says their week got easier.
-- A public repo with a README a clerk in another state can follow to a running demo in ten minutes.
+- A public repo with a README a clerk in another state can follow to a running MaiCity in ten minutes.
 - A published evaluation score and honest pilot numbers.
 
 ## Why open source

@@ -25,7 +25,7 @@ wiki/
   roadmap.md       phases, gates, spikes, open decisions
   sources.md       every raw source, repo docs + external research
   concepts/        idea pages (relationships-first, gpu-rendering, …)
-  entities/        people-roles, places, artifacts (personas, Demo City, application)
+  entities/        people-roles, places, artifacts (personas, MaiCity, application)
 ```
 
 - **Links:** relative markdown links (`[text](concepts/gpu-rendering.md)`)
@@ -37,9 +37,11 @@ wiki/
 - **Language discipline (production mindset, 2026-12-12):** never call
   this application a `prototype`, a `mock`, or a `demo`. It is a real
   application for real people, production-directed from day one —
-  throwaway-trial vocabulary invites throwaway engineering. The one
-  sanctioned use of that family of words is the proper noun **Demo
-  City**, the named *practice town* feature (seed data, rehearsal sim).
+  throwaway-trial vocabulary invites throwaway engineering. The former
+  two-word town name is retired for branding (2026-12-12): **the town
+  is MaiCity** — every deployment is a MaiCity town, and the example
+  town in the application is MaiCity too. (The rehearsal sim is a
+  practice mirror by *function*, never by brand.)
   Likewise avoid prose `placeholder` for anything shipped. Enforced by
   `scripts/wiki_lint.py` check 5 (this file, AGENTS.md, and the
   historical `log.md` are exempt — the log records what was said then).

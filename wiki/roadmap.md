@@ -9,7 +9,7 @@ Gates are kill/pivot criteria, not decoration.
   CI, Wiki (this), application, research briefs (GPU/stack/memory/help/
   spirit). ↩ `wiki/log.md`
 - **Phase 1 — wedge + core:** upload UI, cited Packet Copilot on real
-  public packets, Demo City, core model, export · clerk/member
+  public packets, MaiCity, core model, export · clerk/member
   interviews · **town eval set built first** (memory-systems gate).
   *Spikes:* PixiJS 3-machine frame table · Electric-vs-PowerSync
   offline-write test · shell bundle check on low-end Android.

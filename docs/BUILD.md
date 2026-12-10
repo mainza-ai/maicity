@@ -65,7 +65,7 @@ where their hour matters most (ABCD's map→connect→celebrate loop).
 
 ## 4. The living sim's new job
 
-LIVING.md's Demo City agents remain — as *rehearsal and invitation*:
+LIVING.md's MaiCity agents remain — as *rehearsal and invitation*:
 the practice town where a nervous newcomer practices hosting before doing
 it for real, and where the map's feedback (brightness, pulses) trains
 the eye. In a real deployment the mirror fills with *actual*
@@ -84,12 +84,12 @@ by name in person) · every contribution deletable by its owner.
 
 ## 6. Roadmap
 
-1. **Now (application):** Build panel — tappable Demo City grid, asset
+1. **Now (application):** Build panel — tappable MaiCity grid, asset
    palette, request cells, capacity bars that grow as you build/resolve,
    feed of contributions. Every click is a rehearsal of a real verb.
 2. **Phase 1:** real asset/request/skill records in the town DB
    (ElectricSQL sync), host verification flow, coverage-gap map from
-   the Ledger — Demo City seeds become the pilot town's map.
+   the Ledger — MaiCity seeds become the pilot town's map.
 3. **Phase 2:** time-bank reciprocity ledger (social currency only),
    crew scheduling for commons upkeep, capacity trends in the
    morning-after recap ("Welcome capacity grew this week because…").

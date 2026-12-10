@@ -24,7 +24,7 @@ include a small pilot town.
 
 ## In the application
 
-Hand-drawn SVG Demo City with six tappable pins (library, welcome
+Hand-drawn SVG MaiCity with six tappable pins (library, welcome
 host, riverfront, Elm St request, bench, tool library) — the
 interaction model, zero API keys.
 

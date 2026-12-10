@@ -79,7 +79,7 @@ whose tradeoff you can *see*.
 
 ## The community layer (everyone can play a part)
 
-- **Demo City practice town** — a fictional council with a messy scanned packet,
+- **MaiCity** — a fictional council with a messy scanned packet,
   a contested vote, and a resident thread. Anyone can break it, poke it,
   and learn the loop in ten minutes without touching a real record.
 - **Packet bake-offs** — the public evaluation set (plan.md trust rule 5)

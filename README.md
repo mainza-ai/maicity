@@ -70,7 +70,7 @@ procedural), PgBouncer/`pg_stat_statements` database operations,
 pgvector-now/vector-DB-later on measured evidence, and our own town
 eval set as arbiter over disputed vendor benchmarks — see
 [docs/MEMORY.md](docs/MEMORY.md). And nothing is static: a living
-simulation layer (Demo City agents with routines, moods, and finite
+simulation layer (MaiCity agents with routines, moods, and finite
 host energy; seasons; emergent town events) makes the community feel
 alive — as a labeled practice-town mirror that never touches the official
 record. See [docs/LIVING.md](docs/LIVING.md) and wake the town in the
