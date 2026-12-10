@@ -357,6 +357,7 @@
          <a href="../docs/GPU.md">docs/GPU.md</a> at WebGL2 scale; WebGPU compute takes it to
          hundreds of thousands. The readout is your machine&rsquo;s own truth:</p>
       <p class="tally" id="gpuStatus" aria-live="polite" style="font-size:1rem">Starting GPU…</p>
+      <p id="gpuTier" aria-live="polite" style="color:var(--muted);margin:.2em 0 .6em">GPU tier probe…</p>
       <canvas id="gpuCanvas" role="img" aria-label="24,000 GPU-animated particles in amber, teal, violet and white, drifting and twinkling. Decorative; the town's information is in the surrounding panels."></canvas>
       <p style="color:var(--muted);margin-bottom:0">Amber people · teal places · violet promises · white decisions — same legend as the constellation, ten thousand times the sky.</p>
     </section>
@@ -1338,6 +1339,25 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     li.appendChild(span);
     document.getElementById("candleList").prepend(li);
     input.value = "";
+  });
+})();
+
+/* ---------- GPU tier probe: WebGPU flagship eligibility ---------- */
+(function(){
+  var el = document.getElementById("gpuTier");
+  if(!el) return;
+  function show(msg){ el.textContent = "🎛️ GPU tier probe: " + msg; }
+  if(!("gpu" in navigator)){
+    show("WebGPU not exposed in this context (needs HTTPS or localhost, and a supporting browser) → WebGL2 tier above, calm tier elsewhere.");
+    return;
+  }
+  navigator.gpu.requestAdapter({ powerPreference: "high-performance" }).then(function(adapter){
+    if(!adapter){ show("no WebGPU adapter here → WebGL2 tier above."); return; }
+    var info = adapter.info || {};
+    var name = info.description || info.device || info.vendor || "GPU adapter";
+    show("WebGPU available (" + name + ") → flagship tier eligible: PixiJS WebGPU path + compute shaders (docs/STACK.md §2).");
+  }).catch(function(){
+    show("WebGPU adapter request failed here → WebGL2 tier above, calm tier elsewhere.");
   });
 })();
 </script>

@@ -60,6 +60,9 @@ WebGPU compute and render bundles at the flagship tier, WebGL2 and calm
 tiers beneath, semantics always in the DOM. Research and stack plan in
 [docs/GPU.md](docs/GPU.md); the prototype's particle sky runs
 24,000 shader particles live, with your GPU's own FPS readout.
+The full stack decision — shell, GPU engines, local-first sync,
+backend, ingestion, infra, with scored tradeoffs and spike criteria —
+is in [docs/STACK.md](docs/STACK.md).
 
 And spirituality — church, prayer, and the sacred are core to genuine
 connection for many neighbors, so the app makes careful room for them:

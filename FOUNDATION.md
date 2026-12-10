@@ -32,7 +32,9 @@ Every city council on earth should be able to run better meetings for free. MaiC
 9. Modules, not a monolith. Core plus independent modules. A council adopts what it needs.
 10. Honest about limits. The tool briefs and tracks. It does not decide. Council members decide.
 
-## Stack (proposed)
+## Stack (proposed — researched and updated in docs/STACK.md, Dec 2026)
+
+See [docs/STACK.md](docs/STACK.md) for the deep-research version: Next.js shell, PixiJS/WebGPU GPU tiers, Postgres + ElectricSQL local-first sync, FastAPI monolith, Docling ingestion — with spike criteria and revisit triggers for every layer.
 
 - Frontend: Next.js, React, TypeScript. Matches Mainza's React experience and Kubona's console.
 - Backend: FastAPI, Python. The most common language among civic tech volunteers, and AI work is Python native.
