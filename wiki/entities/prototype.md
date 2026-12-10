@@ -13,6 +13,8 @@ Open it in any browser.
 4. **Living Constellation** — canvas star-map (16 nodes, 19 threads, pulses; tap-a-star stories + name-chip twin; Stir/Calm).
 5. **GPU Particle Sky** — 24,000 WebGL2 shader particles + live FPS + WebGPU tier probe.
 6. **Town Memory over time** — temporal scrubber 2020–2026 + on-device personal-memory consent/forget demo.
+   Plus **adaptive taste onboarding** (Lacuna-informed): 3 pairwise style choices → device-only trait
+   profile; the night/day choice applies Meeting Mode live; redo/forget anytime.
 7. **Packet Copilot** — citation pops + "could not determine" honesty box.
 8. **Live Meeting Mode** — gavel-stamp vote → writes Decision Memory + Mission Board.
 9. **Decision Memory** — searchable mock ledger (includes the demo vote once cast).

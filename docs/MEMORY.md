@@ -167,3 +167,32 @@ no-lock-in principle exactly.
 - Vector DB comparisons (directional) — https://encore.dev/articles/best-vector-databases ; arxiv.org/html/2608.12812 (empirical eval of 7 systems)
 - PgBouncer transaction pooling + pg_stat_statements practice — https://johal.in/step-by-step-tutorial-optimizing-postgres-17-performance-pg_stat_statements-and-pgbouncer-1.22
 - ElectricSQL Sync (Shapes) — https://electric-sql.com/docs/sync
+
+## 8. Lacuna addendum (primary-source papers, Dec 2026)
+
+Found via the Lacuna research graph; these sharpen §§2–4:
+
+- **LoCoMo** (Maharana et al., ACL 2024; arXiv:2402.17753) — the benchmark
+  itself: distilled **observations beat raw conversation logs** for recall
+  (+~5% F1), **temporal reasoning is the hardest category**, and long-context
+  models fall into an adversarial "hallucination trap" (up to 83% drop).
+  → Validates our design: civic memory stores *observations with validity
+  windows* (temporal facts), never raw dumps, and the town eval must include
+  adversarial/temporal questions. Lacuna: https://lacuna.tiptreesystems.com/work/evaluating-very-long-term-conversational-memory-of-llm
+- **Mem0** (Chhikara et al., arXiv:2504.19413) — extraction + update ops
+  (**ADD / UPDATE / DELETE / NOOP**) over a managed fact store; selective
+  retrieval claimed −91% p95 latency, −90% tokens vs full-context on their
+  setup. → Adopted as our *interface contract* for personal memory
+  (ops are auditable and deletable by construction), numbers treated as
+  vendor-side until our §4 eval reproduces directionally.
+  Lacuna: https://lacuna.tiptreesystems.com/work/mem0-building-production-ready-ai-agents-with-scalable/version/art_5b48b75e0c7d4318b2d426b9beb825ed
+- **Efficient Personalization of Generative User Interfaces**
+  (Peng et al., arXiv:2604.09876) — professional designers agree on "good
+  UI" at only Cohen's κ=0.25; taste is learned sample-efficiently via
+  **adaptive pairwise onboarding + mixture-of-archetypes reranking**
+  (60.35% online win rate vs 41.25% zero-shot), while few-shot prompting a
+  large model with examples *degraded* results ("context rot").
+  → Adopted in the prototype as 3-choice taste onboarding (device-only,
+  forgettable); in the product: preference *profiles* as structured
+  mixtures, never example-dumps into prompts.
+  Lacuna: https://lacuna.tiptreesystems.com/work/efficient-personalization-of-generative-user-interfaces

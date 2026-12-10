@@ -48,3 +48,6 @@ Three-memory architecture (civic-temporal/personal/procedural), benchmark-war ca
 
 ## [2026-12-09] create | Wiki instantiated (Karpathy LLM-wiki pattern)
 wiki/ created: SCHEMA, index, log, overview, roadmap, sources, concept + entity pages; root AGENTS.md pointer; scripts/wiki_lint.py in CI. This entry is the wiki's birth certificate — backfilled from git history above.
+
+## [2026-12-12] ingest | Lacuna research polish — adaptive taste onboarding
+Via lacuna-research MCP: GenUI personalization (κ=0.25 designer disagreement; pairwise EIG onboarding; context-rot warning), Mem0 ADD/UPDATE/DELETE/NOOP ops, LoCoMo observations>logs + temporal wall. Prototype gains 3-choice taste panel (device-only, night choice applies Meeting Mode); docs/MEMORY.md §8 addendum with Lacuna citations.

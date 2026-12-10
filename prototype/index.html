@@ -138,6 +138,20 @@
   #constCanvas{width:100%;height:330px;display:block;border-radius:14px;cursor:pointer;touch-action:manipulation;
     background:radial-gradient(ellipse at 30% 20%,#1b3a66 0%,#122740 45%,#081120 100%)}
   #gpuCanvas{width:100%;height:240px;display:block;border-radius:14px;background:#081120}
+  /* Adaptive taste onboarding (Lacuna-informed) */
+  .taste-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+  .taste-opt{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;
+    padding:12px;text-align:left;cursor:pointer;font:inherit;transition:transform .15s ease,border-color .15s ease}
+  .taste-opt:hover{transform:translateY(-3px);border-color:var(--amber-dark)}
+  .taste-opt .swatch{height:70px;border-radius:10px;margin-bottom:9px}
+  .taste-opt b{display:block}
+  .taste-opt small{color:var(--muted)}
+  body.night .taste-opt{background:var(--card);color:var(--ink)}
+  .trait{margin:7px 0}
+  .trait .bar{height:10px;background:#e8e0ca;border-radius:999px;overflow:hidden;margin-top:3px}
+  body.night .trait .bar{background:#22384f}
+  .trait .fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:999px}
+
   /* Quiet Room */
   .breath-wrap{text-align:center;padding:8px 0 2px}
   .breath-circle{width:118px;height:118px;border-radius:50%;margin:8px auto;
@@ -376,6 +390,25 @@
         <label style="display:block;font-weight:800"><input type="checkbox" id="memPref"> Remember my preferences — <i>on this device only</i> (demo)</label>
         <p id="memPrefStatus" style="margin:.4em 0 0">Off — nothing personal is stored. The town record above is public business, kept separate from any personal memory.</p>
         <button class="btn ghost" id="memForget" type="button" style="margin-top:8px;background:#fff;color:var(--ink);border:2px solid var(--line)">🗑 Forget everything stored here</button>
+      </div>
+    </section>
+
+    <!-- ADAPTIVE TASTE ONBOARDING -->
+    <section class="panel" aria-labelledby="tasteH">
+      <div class="tag">🎨 Lacuna-informed · Adaptive taste onboarding</div>
+      <h2 id="tasteH">Your MaiCity, tuned in 3 choices</h2>
+      <p>Research (Lacuna: <i>Efficient Personalization of Generative User Interfaces</i>, 2026) found even
+         professional designers agree on &ldquo;good design&rdquo; at only &kappa;=0.25 — there is no universal taste.
+         So instead of settings forms, MaiCity learns yours from three quick pairwise choices, like the paper&rsquo;s
+         adaptive onboarding. Stored only on this device (demo); forgettable anytime.</p>
+      <div id="tasteStage" aria-live="polite">
+        <p><b id="tasteRound">Choice 1 of 3</b> — <span id="tasteQ"></span></p>
+        <div class="taste-choices" id="tasteChoices"></div>
+      </div>
+      <div id="tasteResult" hidden>
+        <div id="tasteBars"></div>
+        <p id="tasteSummary" aria-live="polite"></p>
+        <button class="btn ghost" id="tasteReset" type="button" style="background:#fff;color:var(--ink);border:2px solid var(--line)">↺ Redo my 3 choices</button>
       </div>
     </section>
 
@@ -1433,6 +1466,89 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     pref.checked = false;
   });
   renderPref();
+})();
+
+/* ---------- Adaptive taste onboarding (Lacuna: Efficient Personalization of GenUIs, 2026) ---------- */
+(function(){
+  var ROUNDS = [
+    {q:"How does your town feel?",
+     a:{label:"Star-map town 🌌", desc:"The constellation first — alive, drifting, human", sw:"linear-gradient(135deg,#081120,#1b3a66 55%,#e8a33d)", traits:{visual:2, ambient:1}},
+     b:{label:"Quiet dashboard 📋", desc:"Calm cards, lists, numbers first", sw:"linear-gradient(135deg,#f7f4ec,#cbbfa3)", traits:{calm:2, dense:1}}},
+    {q:"Briefings, your way?",
+     a:{label:"Dense & complete 📄", desc:"Every citation, all on one page", sw:"linear-gradient(135deg,#fffdf7,#b9c8dd)", traits:{dense:2}},
+     b:{label:"Breathing room 🌿", desc:"One thing at a time, room to think", sw:"linear-gradient(135deg,#eaf6f0,#12808a)", traits:{calm:2, visual:1}}},
+    {q:"Light of the town?",
+     a:{label:"Night chamber 🌙", desc:"Dark, calm, projected big — applies now", sw:"linear-gradient(135deg,#081120,#122740 60%,#e8a33d)", traits:{night:2, calm:1}, night:true},
+     b:{label:"Daylight paper ☀️", desc:"Bright paper, ink on cream — applies now", sw:"linear-gradient(135deg,#fff6e0,#f7f4ec)", traits:{calm:1}, night:false}}
+  ];
+  var LABELS = {visual:"Visual-first 🌌", calm:"Calm 🕊️", dense:"Complete 📄", night:"Night chamber 🌙", ambient:"Ambient/alive ✨"};
+  var stage = document.getElementById("tasteStage");
+  var result = document.getElementById("tasteResult");
+  var choicesEl = document.getElementById("tasteChoices");
+  var roundEl = document.getElementById("tasteRound");
+  var qEl = document.getElementById("tasteQ");
+  var idx = 0, scores = {};
+  var KEY = "maicityTasteDemo";
+  function saved(){
+    try { return JSON.parse(window.localStorage.getItem(KEY)); } catch(e){ return null; }
+  }
+  function renderRound(){
+    var r = ROUNDS[idx];
+    roundEl.textContent = "Choice " + (idx + 1) + " of 3";
+    qEl.textContent = r.q;
+    choicesEl.innerHTML = "";
+    [r.a, r.b].forEach(function(opt){
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "taste-opt";
+      var sw = document.createElement("div"); sw.className = "swatch"; sw.style.background = opt.sw; sw.setAttribute("aria-hidden", "true");
+      var b = document.createElement("b"); b.textContent = opt.label;
+      var small = document.createElement("small"); small.textContent = opt.desc;
+      btn.appendChild(sw); btn.appendChild(b); btn.appendChild(small);
+      btn.addEventListener("click", function(){ pick(opt); });
+      choicesEl.appendChild(btn);
+    });
+  }
+  function pick(opt){
+    Object.keys(opt.traits).forEach(function(k){ scores[k] = (scores[k] || 0) + opt.traits[k]; });
+    if(typeof opt.night === "boolean" && typeof setNight === "function") setNight(opt.night);
+    idx++;
+    if(idx < ROUNDS.length){ renderRound(); return; }
+    try { window.localStorage.setItem(KEY, JSON.stringify({scores: scores})); } catch(e){}
+    showResult();
+  }
+  function showResult(){
+    var s = saved();
+    if(s && s.scores) scores = s.scores;
+    stage.hidden = true; result.hidden = false;
+    var max = Math.max.apply(null, Object.keys(scores).map(function(k){ return scores[k]; }).concat([1]));
+    var bars = document.getElementById("tasteBars");
+    bars.innerHTML = "";
+    Object.keys(LABELS).forEach(function(k){
+      if(!scores[k]) return;
+      var wrap = document.createElement("div"); wrap.className = "trait";
+      var lab = document.createElement("b"); lab.textContent = LABELS[k] + " — " + scores[k];
+      var bar = document.createElement("div"); bar.className = "bar";
+      var fill = document.createElement("div"); fill.className = "fill";
+      fill.style.width = Math.round(scores[k] / max * 100) + "%";
+      bar.appendChild(fill); wrap.appendChild(lab); wrap.appendChild(bar); bars.appendChild(wrap);
+    });
+    var top = Object.keys(scores).sort(function(x, y){ return scores[y] - scores[x]; })[0];
+    var sum = {
+      visual:"Your MaiCity leads with the living constellation — visual, ambient, unmistakably a town.",
+      calm:"Your MaiCity leads with calm — one thing at a time, room to breathe, nothing blinking undeservedly.",
+      dense:"Your MaiCity leads with completeness — every citation on the page, nothing hidden.",
+      night:"Your MaiCity glows at night — chamber-dark, built for big screens and tired evenings.",
+      ambient:"Your MaiCity stays alive at the edges — aurora skies and drifting light, quiet at the center."
+    }[top] || "Your MaiCity is yours.";
+    document.getElementById("tasteSummary").textContent = sum + " (Remembered only on this device; redo anytime.)";
+  }
+  document.getElementById("tasteReset").addEventListener("click", function(){
+    try { window.localStorage.removeItem(KEY); } catch(e){}
+    scores = {}; idx = 0;
+    result.hidden = true; stage.hidden = false;
+    renderRound();
+  });
+  if(saved() && saved().scores){ showResult(); } else { renderRound(); }
 })();
 </script>
 </body>
