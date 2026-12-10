@@ -52,6 +52,21 @@ def test_resolve_zip_invalid():
         assert client.post("/api/v1/location/resolve", json={"zip": bad}).status_code == 400
 
 
+def test_feeds_registry_complete():
+    b = client.get("/api/v1/feeds").json()
+    ids = {f["id"] for f in b["feeds"]}
+    assert {"census-acs", "nws", "fema", "gtfs", "osm", "parcels"} <= ids
+    for f in b["feeds"]:
+        assert f["ttl"] and f["license"] and f["status"]
+
+
+def test_location_context_enrichment():
+    b = client.get("/api/v1/location/context", params={"zip": "10001"}).json()
+    assert b["context"]["precision"] == "zip5"
+    assert len(b["feeds"]) >= 5
+    assert b["relevance"] and any("New York" in r or "instance" in r for r in b["relevance"])
+
+
 def test_http_non_loopback_rejected():
     client.post("/api/v1/llm/settings", json={
         "mode": "hosted", "endpoint": "http://example.com/v1", "model": "m"})

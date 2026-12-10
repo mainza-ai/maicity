@@ -904,6 +904,8 @@
           <h3 id="zipTitle" style="margin:.1em 0 .3em"></h3>
           <p id="zipMeta" style="margin:.2em 0"></p>
           <ul id="zipRelevant" style="margin:.4em 0 0;padding-left:1.2em"></ul>
+          <p style="margin:10px 0 2px"><b>Live local feeds for this area</b> <span style="color:var(--muted);font-weight:400">(source · refresh · status — stale is labeled, never hidden)</span></p>
+          <ul id="zipFeeds" style="margin:.2em 0 0;padding-left:1.2em"></ul>
           <div class="enc-btns">
             <a class="btn" href="#helpPanel" style="text-decoration:none">💛 Help near me</a>
             <a class="btn ghost" href="#townMap" style="text-decoration:none;background:#fff;color:var(--ink);border:2px solid var(--line)">🗺️ See the map</a>
@@ -2555,6 +2557,14 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
   var titleEl = document.getElementById("zipTitle");
   var metaEl = document.getElementById("zipMeta");
   var relEl = document.getElementById("zipRelevant");
+  var FEED_SAMPLE = [
+    {name:"US Census ACS (demographics)", kind:"demographics", ttl:"annual", status:"seed-bundled dataset"},
+    {name:"National Weather Service (weather & alerts)", kind:"weather", ttl:"alerts 5m", status:"via town server in the real build"},
+    {name:"OpenFEMA (disaster history)", kind:"disasters", ttl:"daily", status:"via town server in the real build"},
+    {name:"County parcels & zoning", kind:"parcels", ttl:"county cadence", status:"activate with county match"},
+    {name:"OpenStreetMap places (self-host)", kind:"places", ttl:"nightly extract", status:"town tile pack"},
+    {name:"GTFS transit (agency feeds)", kind:"transit", ttl:"per agency", status:"per-town feed URL"}
+  ];
   var PRECISION_LABEL = {
     "zip5": "Exact ZIP match in the bundled dataset",
     "zip3-region": "ZIP-prefix region (approximate — pick your town in the real build)",
@@ -2588,6 +2598,13 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     items.forEach(function(t){
       var li = document.createElement("li"); li.textContent = t; relEl.appendChild(li);
     });
+    var feedsEl = document.getElementById("zipFeeds");
+    feedsEl.innerHTML = "";
+    (ctx.feeds && ctx.feeds.length ? ctx.feeds : FEED_SAMPLE).forEach(function(f){
+      var li = document.createElement("li");
+      li.textContent = f.name + " — " + f.kind + " · refresh " + f.ttl + " · " + f.status;
+      feedsEl.appendChild(li);
+    });
   }
   function showError(msg){
     errEl.textContent = msg; errEl.hidden = false; result.hidden = true;
@@ -2600,10 +2617,14 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     render(ctx);
     /* Server is authoritative when present (same-origin deployment); offline seed already rendered. */
     if(window.location.protocol.indexOf("http") === 0){
-      fetch("/api/v1/location/resolve", {method: "POST", headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({zip: ctx.zip5})})
+      fetch("/api/v1/location/context?zip=" + encodeURIComponent(ctx.zip5))
         .then(function(r){ return r.ok ? r.json() : null; })
-        .then(function(srv){ if(srv && srv.zip5) render(Object.assign({}, srv, {source: "town server dataset"})); })
+        .then(function(data){
+          if(data && data.context){
+            var srv = Object.assign({}, data.context, {source: "town server dataset", feeds: data.feeds});
+            render(srv);
+          }
+        })
         .catch(function(){});
     }
   });

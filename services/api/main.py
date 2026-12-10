@@ -191,6 +191,70 @@ def resolve_location_get(zip: str) -> dict:  # noqa: A002 - API contract name
     return resolve_zip(zip)
 
 
+# ---------------------------------------------------------------- local feeds
+# Connector registry (docs/LOCALDATA.md §2). Live fetching lands per-connector
+# in Phase 1 behind these exact shapes; statuses are honest about what is
+# bundled-seed vs server-fetch vs requires-provider-setup.
+FEEDS = [
+    {"id": "census-acs", "name": "US Census ACS 5-year (ZCTA demographics)", "kind": "demographics",
+     "auth": "free key; bulk-download once, serve offline", "ttl": "annual release (cache 365d)",
+     "license": "US government public data", "status": "seed-bundled; bulk download Phase 1"},
+    {"id": "nws", "name": "National Weather Service (weather & alerts)", "kind": "weather",
+     "auth": "none — descriptive User-Agent required", "ttl": "alerts 5m / forecast 1h",
+     "license": "US government open data", "status": "server-fetch Phase 1"},
+    {"id": "fema", "name": "OpenFEMA disaster declarations", "kind": "disasters",
+     "auth": "none", "ttl": "daily",
+     "license": "US government open data", "status": "server-fetch Phase 1"},
+    {"id": "airnow", "name": "AirNow air quality", "kind": "air-quality",
+     "auth": "free key", "ttl": "hourly",
+     "license": "AirNow terms", "status": "optional enhancement"},
+    {"id": "gtfs", "name": "GTFS transit schedules (agency feeds)", "kind": "transit",
+     "auth": "agency public ZIP feeds", "ttl": "per agency (feed validity window)",
+     "license": "per-agency (recorded in registry)", "status": "per-town feed URL Phase 2"},
+    {"id": "osm", "name": "OpenStreetMap places (self-host extract)", "kind": "places",
+     "auth": "none (self-host)", "ttl": "nightly extract rebuild",
+     "license": "ODbL — attribution + share-alike duties", "status": "extract pipeline Phase 1 (MAPS.md)"},
+    {"id": "parcels", "name": "County parcels & zoning (ArcGIS REST)", "kind": "parcels",
+     "auth": "none (public county layers)", "ttl": "county cadence",
+     "license": "per-county open data", "status": "ingest spike Phase 1"},
+    {"id": "nominatim", "name": "Nominatim geocoding (self-host)", "kind": "geocoding",
+     "auth": "none (self-host); public instance is 1 req/s policy-limited", "ttl": "with extract rebuild",
+     "license": "ODbL via OSM data", "status": "self-host Phase 1"},
+]
+
+
+@app.get("/api/v1/feeds")
+def list_feeds() -> dict:
+    return {"feeds": FEEDS, "dataset_version": DATASET_VERSION}
+
+
+@app.get("/api/v1/location/context")
+def location_context(zip: str) -> dict:  # noqa: A002 - API contract name
+    ctx = resolve_zip(zip)
+    relevance = []
+    if ctx["precision"] == "zip5":
+        relevance.append(f"A MaiCity instance serves {ctx['city']} in this dataset — if this is home, you are looking at your town.")
+    elif ctx["instance_candidates"]:
+        names = ", ".join(c["city"] for c in ctx["instance_candidates"])
+        relevance.append(f"Nearest seeded MaiCity towns: {names}.")
+    else:
+        relevance.append("No seeded MaiCity instance for this region yet — MaiCity can start here.")
+    relevance.append(
+        f"Meeting times in {ctx['timezone']}." if ctx["timezone"]
+        else "Meeting times follow the serving town's timezone until a town is matched."
+    )
+    relevance.append(
+        f"{ctx['county']} County help routes surface first in the directory." if ctx["county"]
+        else "County-level help routing activates with an exact ZIP match."
+    )
+    relevance.append(
+        f"Parcel Lens uses {ctx['county']} County parcel data when published." if ctx["county"]
+        else "Parcel coverage activates with a county match."
+    )
+    relevance.append(f"Region: {ctx['region']} — seasonal town stories adapt to your seasons.")
+    return {"context": ctx, "feeds": FEEDS, "relevance": relevance}
+
+
 @app.post("/api/v1/llm/test")
 def test_connection(body: LlmTestIn) -> dict:
     mode, base, model = _settings["mode"], _settings["endpoint"], _settings["model"]

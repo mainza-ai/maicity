@@ -110,7 +110,9 @@ Week Quest game leads the application.
 Location-aware by design: enter a ZIP code and MaiCity responds with
 your town instance, timezone, county help, and parcel coverage —
 precision-labeled, device-only by default. See
-[docs/LOCATION.md](docs/LOCATION.md).
+[docs/LOCATION.md](docs/LOCATION.md), fed by public local-data
+feeds with provenance — Census, weather/alerts, disasters, transit,
+parcels — in [docs/LOCALDATA.md](docs/LOCALDATA.md).
 
 ## Principles
 
