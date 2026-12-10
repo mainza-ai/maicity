@@ -139,6 +139,20 @@
     font-weight:800;padding:4px 12px;cursor:pointer;white-space:nowrap}
   .ask-row{display:flex;gap:10px;margin-top:10px}
   .ask-row input{flex:1}
+  /* Serendipity */
+  .encounter{display:flex;gap:16px;background:var(--paper);border:1px solid var(--line);
+    border-radius:16px;padding:16px;margin-top:12px}
+  .avatar{flex:0 0 56px;width:56px;height:56px;border-radius:50%;background:var(--teal);
+    color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.15rem}
+  .encounter .who{font-weight:900;font-size:1.08rem}
+  .encounter .meta{color:var(--muted);font-size:.9rem}
+  .encounter .thread{display:inline-block;background:#fff;border:1px solid var(--amber-dark);
+    color:var(--amber-dark);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.85rem;margin-top:6px}
+  .enc-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .enc-btns .btn{background:var(--teal)}
+  .enc-btns .btn:hover{background:var(--teal-dark)}
+  .enc-btns .ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .enc-btns .ghost:hover{background:var(--paper)}
   footer{color:var(--muted);text-align:center;padding:26px 10px 0;font-size:.9rem}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:560px){ .stamp{position:static;display:inline-block;margin-bottom:8px} }
@@ -154,8 +168,9 @@
 
   <section class="hero">
     <h1>One council week.<br><em>Five doors in.</em></h1>
-    <p>The meeting is the show. MaiCity is the stage crew, the memory, and the
-       replay system — and everyone in the community can touch it. Try every door below.</p>
+    <p>A town is people meeting people. MaiCity helps neighbors become
+       neighbors — prepare together, decide together, keep promises to each
+       other, and bump into each other along the way. Try every door below.</p>
     <p class="fine">This is a clickable concept, not the product. Every button writes to the same mock Ledger — that spine is the thesis of plan.md.</p>
   </section>
 
@@ -285,9 +300,9 @@
     <section class="panel" aria-labelledby="passH">
       <div class="tag">🎟️ Signature · Civic Passport</div>
       <h2 id="passH">Collect stamps by doing the week</h2>
-      <p>Stamps celebrate <em>exploration and contribution</em> — never positions taken, never popularity.
-         Yours is private by default. Earn all <b>7</b> by walking the whole loop:</p>
-      <p class="tally" id="passportCount" aria-live="polite">0 of 7 stamps</p>
+      <p>Stamps celebrate <em>exploration, kindness, and contribution</em> — never positions taken, never popularity.
+         Yours is private by default. Earn all <b>8</b> by walking the whole loop — meeting a person counts:</p>
+      <p class="tally" id="passportCount" aria-live="polite">0 of 8 stamps</p>
       <div class="passport" id="passport">
         <div class="pstamp" data-stamp="door"><span class="em">🚪</span>Walk a door</div>
         <div class="pstamp" data-stamp="cite"><span class="em">🔍</span>Pop a citation</div>
@@ -296,6 +311,7 @@
         <div class="pstamp" data-stamp="budget"><span class="em">⚖️</span>Tip the seesaw</div>
         <div class="pstamp" data-stamp="mission"><span class="em">✅</span>Close a mission</div>
         <div class="pstamp" data-stamp="ask"><span class="em">🙋</span>Ask your city</div>
+        <div class="pstamp" data-stamp="hello"><span class="em">👋</span>Say hello</div>
       </div>
     </section>
 
@@ -323,12 +339,39 @@
       <p style="color:var(--muted);margin-bottom:0">Questions route to a desk with a due date; answers publish to everyone. “Me too” merges duplicates instead of piling on — that&rsquo;s the norm, built in.</p>
     </section>
 
+    <!-- SERENDIPITY -->
+    <section class="panel" aria-labelledby="serH">
+      <div class="tag">💛 Signature · Serendipity &amp; small hellos</div>
+      <h2 id="serH">Meet someone your life already crosses</h2>
+      <p>Not a feed — a thoughtful host introducing two guests. These are people whose
+         threads already cross yours in town. Say hello, mean it, move on human.</p>
+      <div class="encounter" aria-live="polite">
+        <div class="avatar" id="encAvatar" aria-hidden="true">R</div>
+        <div>
+          <div class="who" id="encName">Rosa</div>
+          <div class="meta" id="encMeta">Neighbor · Elm St</div>
+          <p id="encStory" style="margin:.3em 0"></p>
+          <span class="thread" id="encThread"></span>
+        </div>
+      </div>
+      <div class="enc-btns">
+        <button class="btn" id="helloBtn" type="button">👋 Say a small hello</button>
+        <button class="btn ghost" id="thanksBtn" type="button">💛 Send thanks (<span id="thanksCount">0</span>)</button>
+        <button class="btn ghost" id="shuffleBtn" type="button">↻ Another encounter</button>
+      </div>
+      <h3 style="margin:18px 0 4px">People you&rsquo;ve met through town</h3>
+      <ul class="ledger-list" id="metList">
+        <li id="metEmpty" style="color:var(--muted)">No one yet — say hello to a likely neighbor above. That&rsquo;s how towns happen.</li>
+      </ul>
+      <p style="color:var(--muted);margin-bottom:0">Relationships, not metrics: this list is yours, private by default, and it only grows by hellos you actually said.</p>
+    </section>
+
   </div>
 
   <footer>
     MaiCity concept prototype · fictional Demo City data · rules that bind the real product:
     cite-or-silence · brief, don&rsquo;t decide · humans own the record · no member-to-member channels.<br>
-    Full brainstorm: <a href="../docs/EXPERIENCE.md">docs/EXPERIENCE.md</a> · Plan: <a href="../plan.md">plan.md</a>
+    Start here: <a href="../docs/RELATIONSHIPS.md">docs/RELATIONSHIPS.md</a> · <a href="../docs/SOCIAL.md">docs/SOCIAL.md</a> · <a href="../docs/EXPERIENCE.md">docs/EXPERIENCE.md</a> · Plan: <a href="../plan.md">plan.md</a>
   </footer>
 </div>
 
@@ -505,7 +548,7 @@ function earn(key){
   if(el) el.classList.add("earned");
   var n = Object.keys(earnedStamps).length;
   document.getElementById("passportCount").textContent =
-    n + " of 7 stamps" + (n === 7 ? " — full loop! 🏛️ You prepared, met, decided, followed through, and reported." : "");
+    n + " of 8 stamps" + (n === 8 ? " — full loop! 🏛️ You prepared, met people, decided, followed through, and reported." : "");
 }
 
 /* ---------- Perspective-unique city homes ---------- */
@@ -574,6 +617,58 @@ boardList.addEventListener("click", function(e){
   var span = btn.querySelector("span");
   span.textContent = String(Number(span.textContent) + 1);
 });
+
+/* ---------- Serendipity encounters ---------- */
+var encounters = [
+  {ini:"R", name:"Rosa", meta:"Neighbor · Elm St",
+   story:"Asked the paving question last month. Lives two doors down from the worst pothole on the street.",
+   thread:"💛 You both care about Elm St resurfacing"},
+  {ini:"D", name:"Dev", meta:"Public Works · staff desk",
+   story:"Answered four duplicate sweeping questions kindly, once, in public — so nobody had to ask twice.",
+   thread:"💛 You both asked about street sweeping"},
+  {ini:"J", name:"June", meta:"Clerk's office · meeting-night host",
+   story:"Greets first-timers at the door and walks them to a seat. Says the five minutes before a meeting are the town.",
+   thread:"💛 June hosts the greetings you'll walk into"},
+  {ini:"T", name:"Theo", meta:"New neighbor · since spring",
+   story:"Moved to town last spring, offered to translate the winter notices, fishes the riverfront most Sundays.",
+   thread:"💛 You both follow the riverfront repairs"}
+];
+var encIdx = 0, metNames = {};
+var helloBtn = document.getElementById("helloBtn");
+function renderEncounter(){
+  var e = encounters[encIdx];
+  document.getElementById("encAvatar").textContent = e.ini;
+  document.getElementById("encName").textContent = e.name;
+  document.getElementById("encMeta").textContent = e.meta;
+  document.getElementById("encStory").textContent = e.story;
+  document.getElementById("encThread").textContent = e.thread;
+  var met = !!metNames[e.name];
+  helloBtn.textContent = met ? "✓ You said hello" : "👋 Say a small hello";
+  helloBtn.disabled = met;
+}
+document.getElementById("shuffleBtn").addEventListener("click", function(){
+  var next; do { next = Math.floor(Math.random() * encounters.length); } while(next === encIdx);
+  encIdx = next; renderEncounter();
+});
+helloBtn.addEventListener("click", function(){
+  var e = encounters[encIdx];
+  if(metNames[e.name]) return;
+  metNames[e.name] = true;
+  var empty = document.getElementById("metEmpty");
+  if(empty) empty.remove();
+  var li = document.createElement("li");
+  li.innerHTML = "<b></b> <span class='when'></span>";
+  li.querySelector("b").textContent = "👋 " + e.name;
+  li.querySelector(".when").textContent = "— " + e.meta + " · met just now";
+  document.getElementById("metList").prepend(li);
+  earn("hello"); renderEncounter();
+});
+var thanks = 0;
+document.getElementById("thanksBtn").addEventListener("click", function(){
+  thanks++;
+  document.getElementById("thanksCount").textContent = String(thanks);
+});
+renderEncounter();
 </script>
 </body>
 </html>

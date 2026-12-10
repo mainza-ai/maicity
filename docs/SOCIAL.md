@@ -5,6 +5,11 @@
 > [EXPERIENCE.md](EXPERIENCE.md) and is bound by plan.md: cite-or-silence,
 > brief-don't-decide, humans own the record, no member-to-member channels
 > (open-meeting law), WCAG 2.2 AA or it doesn't ship.
+>
+> **Vibe shift:** [RELATIONSHIPS.md](RELATIONSHIPS.md) now leads — people,
+> flow, and serendipity first; the ledger/governance language in this doc
+> and EXPERIENCE.md is plumbing that serves relationships, not the point
+> of the product.
 
 ## 1. The thesis, stated plainly
 

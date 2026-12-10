@@ -36,6 +36,11 @@ motions, places, and questions (not followers), every role gets a unique
 home, norms are designed rather than hoped for, and a Civic Passport
 rewards doing the loop — see [docs/SOCIAL.md](docs/SOCIAL.md).
 
+And the north star above all of it — people first: relationships, flow,
+and serendipity over schemas and hierarchies, data as traces of who was
+affected and who helped, governance as neighbors taking turns hosting
+— see [docs/RELATIONSHIPS.md](docs/RELATIONSHIPS.md).
+
 ## Principles
 
 - One city, one deployment. Each council owns its own instance and its own data.
