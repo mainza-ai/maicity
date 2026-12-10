@@ -37,7 +37,7 @@
 
   /* Five doors */
   .doors{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
-    padding:22px;margin-top:-52px;border:1px solid var(--line);position:relative}
+    padding:22px;margin-top:-52px;border:1px solid var(--line);position:relative;z-index:5}
   .doors h2,.panel h2{margin:.1em 0 .4em;font-size:1.3rem}
   .door-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
   .door{flex:1 1 140px;border:2px solid var(--line);background:#fff;border-radius:999px;
@@ -179,6 +179,40 @@
   .switch input:checked + .track{background:var(--amber-dark)}
   .switch input:checked + .track::after{transform:translateX(26px)}
   .switch input:focus-visible + .track{outline:3px solid var(--amber);outline-offset:2px}
+
+  /* VISUAL: dawn scene, Meeting Mode, reveal, shine */
+  .hero{position:relative;overflow:hidden}
+  .hero h1,.hero p{position:relative;z-index:2}
+  .scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:200px;z-index:1;pointer-events:none}
+  .scene .drift{animation:dawn-drift 24s ease-in-out infinite alternate}
+  @keyframes dawn-drift{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+  .theme-btn{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;
+    padding:8px 16px;font-weight:800;cursor:pointer;font-size:.9rem}
+  .theme-btn:hover{background:rgba(255,255,255,.12)}
+  .theme-btn[aria-pressed="true"]{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .35s ease,transform .35s ease}
+  .reveal.in{opacity:1;transform:none}
+  .pstamp.earned{animation:stamp-shine .6s ease}
+  @keyframes stamp-shine{0%{box-shadow:0 0 0 0 rgba(232,163,61,0)}40%{box-shadow:0 0 0 7px rgba(232,163,61,.55)}100%{box-shadow:0 0 0 0 rgba(232,163,61,0)}}
+
+  body.night{--paper:#0d1826;--card:#16283d;--ink:#eef2f7;--line:#2b4258;--muted:#9fb0c3;
+    --shadow:0 10px 30px rgba(0,0,0,.45);background:#081120}
+  body.night header.top{background:#081120}
+  body.night .hero{background:linear-gradient(180deg,#081120,#122740)}
+  body.night p{color:#c7d3e2}
+  body.night .door,body.night .step,body.night .follow-btn{background:var(--card);color:var(--ink);border-color:var(--line)}
+  body.night .door[aria-pressed="true"]{background:var(--amber);color:#10233f;border-color:var(--amber)}
+  body.night .step[aria-current="step"]{background:#3a2f16}
+  body.night .btn{background:var(--amber-dark);color:#fff}
+  body.night input[type=search]{background:#fff;color:#10233f}
+  body.night .gap-box{background:#2e2a18}
+  body.night .done-btn,body.night .help-btn{background:transparent;color:#8fd8e0;border-color:#8fd8e0}
+  body.night .done-btn[aria-pressed="true"]{background:var(--teal);color:#fff}
+  body.night .status{background:#22384f}
+  body.night .pstamp{background:var(--card)}
+  body.night .pstamp.earned{background:#fdf3df;color:#10233f}
+  body.night .loop-bar{background:#22384f}
+  body.night .stamp{background:rgba(10,20,31,.88);color:#4ade80;border-color:#4ade80}
   footer{color:var(--muted);text-align:center;padding:26px 10px 0;font-size:.9rem}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:560px){ .stamp{position:static;display:inline-block;margin-bottom:8px} }
@@ -190,6 +224,7 @@
   <header class="top">
     <div class="logo">Mai<span>City</span> ⚖️</div>
     <div class="badge">Concept prototype · Demo City (fictional) · mock data</div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Meeting mode</button>
   </header>
 
   <section class="hero">
@@ -198,6 +233,23 @@
        neighbors — prepare together, decide together, keep promises to each
        other, and bump into each other along the way. Try every door below.</p>
     <p class="fine">This is a clickable concept, not the product. Every button writes to the same mock Ledger — that spine is the thesis of plan.md.</p>
+    <svg class="scene" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <circle cx="1064" cy="38" r="24" fill="#e8a33d" opacity="0.9"/>
+      <g class="drift">
+        <path d="M0,122 C200,72 400,142 600,106 C800,70 1000,132 1200,96 L1200,200 L0,200 Z" fill="#2a4d7a" opacity="0.55"/>
+        <path d="M0,162 C250,132 450,182 700,152 C900,130 1050,166 1200,146 L1200,200 L0,200 Z" fill="#12808a" opacity="0.75"/>
+      </g>
+      <g fill="#10233f">
+        <rect x="120" y="138" width="44" height="34"/><rect x="176" y="148" width="34" height="24"/>
+        <rect x="470" y="144" width="52" height="28"/><rect x="760" y="140" width="40" height="32"/>
+        <rect x="1010" y="146" width="48" height="26"/>
+      </g>
+      <g fill="#e8a33d">
+        <rect x="134" y="150" width="7" height="9"/><rect x="148" y="150" width="7" height="9"/>
+        <rect x="188" y="158" width="6" height="8"/><rect x="490" y="155" width="7" height="9"/>
+        <rect x="774" y="152" width="7" height="9"/><rect x="1030" y="157" width="7" height="8"/>
+      </g>
+    </svg>
   </section>
 
   <!-- FIVE DOORS -->
@@ -858,6 +910,34 @@ helpBtns.forEach(function(b){
 });
 kidToggle.addEventListener("change", renderHelp);
 renderHelp();
+
+/* ---------- Visual: Meeting Mode theme + scroll reveal ---------- */
+var themeBtn = document.getElementById("themeBtn");
+function setNight(on){
+  document.body.classList.toggle("night", on);
+  themeBtn.setAttribute("aria-pressed", on ? "true" : "false");
+  themeBtn.textContent = on ? "☀️ Daylight" : "🌙 Meeting mode";
+}
+themeBtn.addEventListener("click", function(){
+  setNight(!document.body.classList.contains("night"));
+});
+if(/[?&]night\b/.test(window.location.search)) setNight(true);
+
+if("IntersectionObserver" in window &&
+   !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  var revealEls = document.querySelectorAll(".doors,.loop,.panel");
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.08});
+  revealEls.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight && r.bottom > 0) return; /* already visible: no fade needed */
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+}
 </script>
 </body>
 </html>

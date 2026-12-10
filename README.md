@@ -48,6 +48,10 @@ Help must be close by, too: emergency, mental-health, police
 protected kid layer for children who need a trusted grown-up — see
 [docs/HELP.md](docs/HELP.md).
 
+And it should be beautiful enough to brag about: a drawn town at civic
+dawn, Daylight and dark Meeting Mode from one token system, motion that
+means something — the standard is in [docs/VISUAL.md](docs/VISUAL.md).
+
 ## Principles
 
 - One city, one deployment. Each council owns its own instance and its own data.

@@ -20,7 +20,7 @@ jobs:
           set -euo pipefail
           for f in README.md LICENSE FOUNDATION.md CONTRIBUTING.md \
                    CODE_OF_CONDUCT.md SECURITY.md .gitignore plan.md \
-                   docs/EXPERIENCE.md docs/SOCIAL.md docs/RELATIONSHIPS.md docs/HELP.md prototype/index.html; do
+                   docs/EXPERIENCE.md docs/SOCIAL.md docs/RELATIONSHIPS.md docs/HELP.md docs/VISUAL.md prototype/index.html; do
             test -s "$f" || { echo "MISSING: $f"; exit 1; }
           done
           grep -q "Apache License" LICENSE
@@ -36,6 +36,6 @@ jobs:
       - name: Docs referenced by README exist
         run: |
           set -euo pipefail
-          for f in FOUNDATION.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md LICENSE docs/EXPERIENCE.md docs/SOCIAL.md docs/RELATIONSHIPS.md docs/HELP.md; do
+          for f in FOUNDATION.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md LICENSE docs/EXPERIENCE.md docs/SOCIAL.md docs/RELATIONSHIPS.md docs/HELP.md docs/VISUAL.md; do
             grep -q "$f" README.md || { echo "README does not link $f"; exit 1; }
           done
