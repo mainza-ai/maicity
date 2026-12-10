@@ -301,8 +301,8 @@
       <div class="tag">🎟️ Signature · Civic Passport</div>
       <h2 id="passH">Collect stamps by doing the week</h2>
       <p>Stamps celebrate <em>exploration, kindness, and contribution</em> — never positions taken, never popularity.
-         Yours is private by default. Earn all <b>8</b> by walking the whole loop — meeting a person counts:</p>
-      <p class="tally" id="passportCount" aria-live="polite">0 of 8 stamps</p>
+         Yours is private by default. Earn all <b>9</b> by walking the whole loop — meeting and welcoming people counts:</p>
+      <p class="tally" id="passportCount" aria-live="polite">0 of 9 stamps</p>
       <div class="passport" id="passport">
         <div class="pstamp" data-stamp="door"><span class="em">🚪</span>Walk a door</div>
         <div class="pstamp" data-stamp="cite"><span class="em">🔍</span>Pop a citation</div>
@@ -312,6 +312,7 @@
         <div class="pstamp" data-stamp="mission"><span class="em">✅</span>Close a mission</div>
         <div class="pstamp" data-stamp="ask"><span class="em">🙋</span>Ask your city</div>
         <div class="pstamp" data-stamp="hello"><span class="em">👋</span>Say hello</div>
+        <div class="pstamp" data-stamp="welcome"><span class="em">🏡</span>Welcome a neighbor</div>
       </div>
     </section>
 
@@ -364,6 +365,37 @@
         <li id="metEmpty" style="color:var(--muted)">No one yet — say hello to a likely neighbor above. That&rsquo;s how towns happen.</li>
       </ul>
       <p style="color:var(--muted);margin-bottom:0">Relationships, not metrics: this list is yours, private by default, and it only grows by hellos you actually said.</p>
+    </section>
+
+    <!-- WELCOME TABLE -->
+    <section class="panel" aria-labelledby="welH">
+      <div class="tag">🏡 Hospitality · The Welcome Table</div>
+      <h2 id="welH">A village grows by taking people in</h2>
+      <p>Civility is the village code: help strangers, help neighbors, treat the
+         difference as temporary. Newcomers aren&rsquo;t cases to manage — they&rsquo;re
+         family arriving with gifts of their own. Hosted by <b>June at the door</b>.</p>
+      <div class="encounter">
+        <div class="avatar" style="background:var(--amber-dark)" aria-hidden="true">T</div>
+        <div>
+          <div class="who">Theo</div>
+          <div class="meta">New neighbor · Elm St · since spring</div>
+          <p style="margin:.3em 0">Moved to town last spring. Fishes the riverfront most Sundays,
+             offered to translate the winter notices. Hasn&rsquo;t been to a meeting yet — nobody&rsquo;s walked him in.</p>
+          <span class="thread">💛 You both follow the riverfront repairs</span>
+        </div>
+      </div>
+      <div class="enc-btns">
+        <button class="btn" id="welcomeBtn" type="button">🏡 Welcome Theo</button>
+        <button class="btn ghost" id="handBtn" type="button">🤝 Offer a hand</button>
+        <button class="btn ghost" id="storyBtn" type="button">📖 Tell your street&rsquo;s story</button>
+      </div>
+      <p class="tally" id="welcomeCount" aria-live="polite" style="font-size:1rem">Welcome acts this week: <span id="welcomeActs">0</span></p>
+      <h3 style="margin:10px 0 4px">Acts of welcome in the village</h3>
+      <ul class="ledger-list" id="welcomeList">
+        <li><b>Rosa welcomed the Patels on Maple St</b> <span class="when">— walked them to meeting night, introduced June at the door. They brought pakoras; the table learned a new greeting.</span></li>
+        <li><b>Dev offered Saturday help</b> <span class="when">— Theo&rsquo;s bookshelf up the Elm St stairs, two neighbors, one borrowed dolly.</span></li>
+      </ul>
+      <p style="color:var(--muted);margin-bottom:0">Strangers are helped to the table; neighbors are helped to flourish at it. Everyone hosts someday.</p>
     </section>
 
   </div>
@@ -548,7 +580,7 @@ function earn(key){
   if(el) el.classList.add("earned");
   var n = Object.keys(earnedStamps).length;
   document.getElementById("passportCount").textContent =
-    n + " of 8 stamps" + (n === 8 ? " — full loop! 🏛️ You prepared, met people, decided, followed through, and reported." : "");
+    n + " of 9 stamps" + (n === 9 ? " — full loop! 🏛️ You prepared, met people, welcomed them in, decided, followed through, and reported." : "");
 }
 
 /* ---------- Perspective-unique city homes ---------- */
@@ -669,6 +701,44 @@ document.getElementById("thanksBtn").addEventListener("click", function(){
   document.getElementById("thanksCount").textContent = String(thanks);
 });
 renderEncounter();
+
+/* ---------- The Welcome Table: hospitality acts ---------- */
+var welcomeActs = 0;
+function bumpWelcome(){
+  welcomeActs++;
+  document.getElementById("welcomeActs").textContent = String(welcomeActs);
+  earn("welcome");
+}
+function addWelcomeLine(html){
+  var li = document.createElement("li");
+  li.innerHTML = html;
+  document.getElementById("welcomeList").prepend(li);
+}
+document.getElementById("welcomeBtn").addEventListener("click", function(){
+  this.textContent = "✓ Theo welcomed — see People you've met";
+  this.disabled = true; bumpWelcome();
+  addWelcomeLine("<b>You welcomed Theo 🏡</b> <span class='when'>— June introduced you at the door; first meeting invitation extended for Thursday.</span>");
+  if(!metNames["Theo"]){
+    metNames["Theo"] = true;
+    var empty = document.getElementById("metEmpty");
+    if(empty) empty.remove();
+    var li = document.createElement("li");
+    li.innerHTML = "<b></b> <span class='when'></span>";
+    li.querySelector("b").textContent = "🏡 Theo";
+    li.querySelector(".when").textContent = "— New neighbor · Elm St · welcomed at the table";
+    document.getElementById("metList").prepend(li);
+  }
+});
+document.getElementById("handBtn").addEventListener("click", function(){
+  this.textContent = "✓ Hand offered — Saturday, dolly included";
+  this.disabled = true; bumpWelcome();
+  addWelcomeLine("<b>You offered Theo a hand 🤝</b> <span class='when'>— Saturday help, plus Rosa&rsquo;s borrowed dolly. Village logistics, working as intended.</span>");
+});
+document.getElementById("storyBtn").addEventListener("click", function(){
+  this.textContent = "✓ Story told";
+  this.disabled = true; bumpWelcome();
+  addWelcomeLine("<b>You told Theo your street&rsquo;s story 📖</b> <span class='when'>— the Elm St flood of &rsquo;19, the canoe at the co-op, and why the riverfront vote matters to your door.</span>");
+});
 </script>
 </body>
 </html>

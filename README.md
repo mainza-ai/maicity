@@ -38,8 +38,10 @@ rewards doing the loop — see [docs/SOCIAL.md](docs/SOCIAL.md).
 
 And the north star above all of it — people first: relationships, flow,
 and serendipity over schemas and hierarchies, data as traces of who was
-affected and who helped, governance as neighbors taking turns hosting
-— see [docs/RELATIONSHIPS.md](docs/RELATIONSHIPS.md).
+affected and who helped, governance as neighbors taking turns hosting,
+and a village philosophy of hospitality — helping strangers and
+neighbors alike, welcoming newcomers as family arriving — see
+[docs/RELATIONSHIPS.md](docs/RELATIONSHIPS.md).
 
 ## Principles
 

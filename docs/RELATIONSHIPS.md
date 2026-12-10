@@ -128,8 +128,9 @@ person?" answer isn't kind and obvious, don't show it.
 - A **serendipity panel** in the prototype: encounter cards ("you both
   care about Elm St"), *say a small hello*, gratitude, and a growing
   "people you've met" thread — the relationship graph, made visible.
-- Passport stamps now include **Say hello** — meeting a person counts
-  the same as calling a vote, because in this town it does.
+- Passport stamps now include **Say hello** and **Welcome a neighbor** —
+  meeting and hosting people count the same as calling a vote, because
+  in this town they do (§8, the Welcome Table).
 - Governance copy everywhere shifts from ladder/admin to hosts,
   circles, and agreements — without touching legal compliance, which
   stays plainly stated wherever it genuinely binds.
@@ -145,3 +146,50 @@ person?" answer isn't kind and obvious, don't show it.
 
 The plumbing stays excellent and mostly invisible. The town — people
 meeting people, unexpectedly, kindly — is the product.
+
+## 8. The village philosophy: hospitality first
+
+Underneath everything above sits an older idea than any software: **a
+village**. Not a platform with users — a village with a commons, porches,
+a meeting table, and households that grow by taking people in. Civility
+is the village code: we help strangers, we help neighbors, and we treat
+the difference as temporary. Today's stranger is tomorrow's neighbor;
+today's neighbor is, in time, family.
+
+Hospitality is therefore not a feature. It is the front door, and the
+measure of everything else:
+
+- **The welcome comes before the information.** A newcomer — new street,
+  new language, first meeting, first time daring to speak — is greeted
+  by a named human host before being handed a form, a FAQ, or a feed.
+  *I'm expected here* (§4, step 1) is hospitality, operationalized:
+  greeters at the door, literal and digital; "start here, it's okay to
+  just look"; a first hello within minutes, not business days.
+- **Newcomers are gift-bearers, not cases to manage.** Villages grow
+  when the new family brings something — a skill, a language, a recipe,
+  a stronger festival. The welcome asks *"what do you love, what can
+  you teach us?"* alongside *"what do you need?"* Reciprocity keeps
+  hospitality dignified: everyone hosts someday.
+- **Helping is a household practice.** Strangers are helped to the
+  table; neighbors are helped to flourish at it. Practically: paired
+  neighbors for the first month, a named host for the first meeting,
+  one real invitation (coffee, a walk, the riverfront cleanup) instead
+  of ten notifications. Growing as a family means the town notices
+  when someone hasn't been seen in a while — care that checks in.
+- **The table is the interface.** Porch, hearth, meeting table, welcome
+  table: our recurring places in the product are always *places people
+  gather*, never dashboards people monitor. Even the council week is
+  framed as the village gathering it actually is — prepare like a
+  household before guests arrive, meet like neighbors, keep the
+  promises made at the table, tell the town how it went.
+- **Civility is hospitality with memory.** We disagree at the table the
+  way family does — cited, specific, over food if possible — and we
+  repair ruptures restoratively (§3). Strangers helped, neighbors
+  challenged kindly, family forgiven and fed.
+
+In the prototype this is the **Welcome Table** panel: a host (June),
+a newcomer (Theo, new since spring), and the three village acts —
+**welcome him, offer a hand, tell him your street's story** — each one
+a small, real thing a neighbor can do in under a minute. The passport
+counts *Welcome a neighbor* beside *Call a vote*: in a village, they
+are the same civic weight.
