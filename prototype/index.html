@@ -362,6 +362,23 @@
       <p style="color:var(--muted);margin-bottom:0">Amber people · teal places · violet promises · white decisions — same legend as the constellation, ten thousand times the sky.</p>
     </section>
 
+    <!-- TOWN MEMORY OVER TIME -->
+    <section class="panel wide-panel" aria-labelledby="memH2">
+      <div class="tag">🧠 Memory · Temporal town memory (Graphiti-style)</div>
+      <h2 id="memH2">What was true when?</h2>
+      <p>Town facts have <b>validity windows</b>: they become true, then are superseded — never silently
+         overwritten. Scrub the year: this is the civic memory every answer must respect
+         (a superseded fact cited as current is a critical failure — see docs/MEMORY.md).</p>
+      <label for="memYear"><b>Year:</b> <span id="memYearOut">2026</span></label>
+      <input type="range" id="memYear" min="2020" max="2026" step="1" value="2026" style="width:100%;accent-color:var(--teal-dark);height:34px;cursor:pointer">
+      <ul class="ledger-list" id="temporalList"></ul>
+      <div class="gap-box" style="margin-top:14px">
+        <label style="display:block;font-weight:800"><input type="checkbox" id="memPref"> Remember my preferences — <i>on this device only</i> (demo)</label>
+        <p id="memPrefStatus" style="margin:.4em 0 0">Off — nothing personal is stored. The town record above is public business, kept separate from any personal memory.</p>
+        <button class="btn ghost" id="memForget" type="button" style="margin-top:8px;background:#fff;color:var(--ink);border:2px solid var(--line)">🗑 Forget everything stored here</button>
+      </div>
+    </section>
+
     <!-- PACKET COPILOT -->
     <section class="panel" aria-labelledby="copH">
       <div class="tag">✨ Signature · Citation pop</div>
@@ -1359,6 +1376,63 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
   }).catch(function(){
     show("WebGPU adapter request failed here → WebGL2 tier above, calm tier elsewhere.");
   });
+})();
+
+/* ---------- Town memory over time: temporal facts + personal consent ---------- */
+(function(){
+  var FACTS = [
+    {f:"Library closes at 5pm", from:2020, to:2025, kind:"Place rule", why:"2020 budget baseline."},
+    {f:"Library closes at 8pm — evening pilot", from:2025, to:9999, kind:"Place rule", why:"Harbor-surplus pilot, Jan 2025. Supersedes the 5pm rule."},
+    {f:"Riverfront plan: concept stage", from:2020, to:2022, kind:"Decision", why:"Pre-plan study years."},
+    {f:"Riverfront master plan adopted (6–1)", from:2022, to:9999, kind:"Decision", why:"After the flood study; dissent preserved in the record."},
+    {f:"Levy contains no road fund", from:2020, to:2025, kind:"Budget", why:"State aid expected instead (did not arrive)."},
+    {f:"Levy funds road resurfacing, sunset review 2028", from:2025, to:9999, kind:"Budget", why:"Passed 5–2, Oct 2025."},
+    {f:"Riverfront dock repairs: unfunded wish", from:2020, to:2026, kind:"Promise", why:"Awaiting a funding source."},
+    {f:"Riverfront dock repairs approved — $48,000 (harbor reserve)", from:2026, to:9999, kind:"Promise", why:"Today's demo vote. The wish becomes a promise with an owner."},
+    {f:"Elm St sweeping paused in winter", from:2020, to:9999, kind:"Place rule", why:"Seasonal rule, unchanged across the window."}
+  ];
+  var list = document.getElementById("temporalList");
+  var yearIn = document.getElementById("memYear");
+  var yearOut = document.getElementById("memYearOut");
+  function renderTemporal(y){
+    yearOut.textContent = String(y);
+    var hits = FACTS.filter(function(x){ return x.from <= y && y < x.to; });
+    list.innerHTML = hits.map(function(x){
+      var fresh = x.from === y ? " · <b>new this year</b>" : "";
+      return "<li><span class='status'>" + x.kind + "</span> <b>" + x.f + "</b>" + fresh +
+             "<br><span class='when'>true " + x.from + (x.to > 9000 ? " →" : " → " + x.to) + " · " + x.why + "</span></li>";
+    }).join("");
+  }
+  yearIn.addEventListener("input", function(){ renderTemporal(Number(this.value)); });
+  renderTemporal(2026);
+
+  var KEY = "maicityMemDemo";
+  var pref = document.getElementById("memPref");
+  var statusEl = document.getElementById("memPrefStatus");
+  function loadMem(){
+    try { return JSON.parse(window.localStorage.getItem(KEY)) || {enabled:false, facts:[]}; }
+    catch(e){ return {enabled:false, facts:[]}; }
+  }
+  function saveMem(m){ try { window.localStorage.setItem(KEY, JSON.stringify(m)); } catch(e){} }
+  function renderPref(){
+    var m = loadMem();
+    pref.checked = !!m.enabled;
+    statusEl.textContent = m.enabled
+      ? "On — stored on this device only: " + (m.facts.join("; ") || "nothing yet") + ". Exportable, deletable, never shared with the town record."
+      : "Off — nothing personal is stored. The town record above is public business, kept separate from any personal memory.";
+  }
+  pref.addEventListener("change", function(){
+    var m = loadMem();
+    if(pref.checked){ m.enabled = true; if(!m.facts.length) m.facts = ["Demo preference: evening meetings, large text"]; }
+    else { m.enabled = false; m.facts = []; }
+    saveMem(m); renderPref();
+  });
+  document.getElementById("memForget").addEventListener("click", function(){
+    saveMem({enabled:false, facts:[]});
+    statusEl.textContent = "Forgotten. ✓ (demo: local storage cleared — in the real app this is a verified row-level purge)";
+    pref.checked = false;
+  });
+  renderPref();
 })();
 </script>
 </body>

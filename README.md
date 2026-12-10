@@ -62,7 +62,12 @@ tiers beneath, semantics always in the DOM. Research and stack plan in
 24,000 shader particles live, with your GPU's own FPS readout.
 The full stack decision — shell, GPU engines, local-first sync,
 backend, ingestion, infra, with scored tradeoffs and spike criteria —
-is in [docs/STACK.md](docs/STACK.md).
+is in [docs/STACK.md](docs/STACK.md). Memory gets the same treatment:
+three strictly separated memories (civic-temporal, personal-opt-in,
+procedural), PgBouncer/`pg_stat_statements` database operations,
+pgvector-now/vector-DB-later on measured evidence, and our own town
+eval set as arbiter over disputed vendor benchmarks — see
+[docs/MEMORY.md](docs/MEMORY.md).
 
 And spirituality — church, prayer, and the sacred are core to genuine
 connection for many neighbors, so the app makes careful room for them:
