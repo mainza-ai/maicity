@@ -43,6 +43,11 @@ and a village philosophy of hospitality — helping strangers and
 neighbors alike, welcoming newcomers as family arriving — see
 [docs/RELATIONSHIPS.md](docs/RELATIONSHIPS.md).
 
+Help must be close by, too: emergency, mental-health, police
+(non-emergency), legal-aid, and everyday-care routing — with a
+protected kid layer for children who need a trusted grown-up — see
+[docs/HELP.md](docs/HELP.md).
+
 ## Principles
 
 - One city, one deployment. Each council owns its own instance and its own data.

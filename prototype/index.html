@@ -153,6 +153,32 @@
   .enc-btns .btn:hover{background:var(--teal-dark)}
   .enc-btns .ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
   .enc-btns .ghost:hover{background:var(--paper)}
+  /* Help, close by */
+  #helpFab{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--amber-dark);
+    color:#fff;border:0;border-radius:999px;padding:14px 22px;font-size:1.05rem;font-weight:900;
+    cursor:pointer;box-shadow:0 8px 22px rgba(16,35,63,.35);text-decoration:none}
+  .help-cats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .hcat{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;
+    font-weight:800;cursor:pointer;color:var(--ink)}
+  .hcat[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:#fff}
+  .hcat.calm[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
+  .help-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .help-card.urgent{background:#fdf0ee;border-color:var(--danger)}
+  .help-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .call-btn{background:var(--danger);color:#fff;border-radius:999px;padding:11px 18px;
+    font-weight:900;text-decoration:none}
+  .call-btn.calm{background:var(--teal-dark)}
+  .call-btn.neutral{background:var(--ink)}
+  .kid-row{display:flex;align-items:center;gap:12px;background:#fdf3df;border:1px dashed var(--amber-dark);
+    border-radius:12px;padding:10px 14px;margin:12px 0}
+  .switch{position:relative;width:58px;height:32px;flex:0 0 58px}
+  .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+  .switch .track{position:absolute;inset:0;background:#cfc4a8;border-radius:999px;transition:background .15s}
+  .switch .track::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;
+    background:#fff;top:4px;left:4px;transition:transform .15s}
+  .switch input:checked + .track{background:var(--amber-dark)}
+  .switch input:checked + .track::after{transform:translateX(26px)}
+  .switch input:focus-visible + .track{outline:3px solid var(--amber);outline-offset:2px}
   footer{color:var(--muted);text-align:center;padding:26px 10px 0;font-size:.9rem}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:560px){ .stamp{position:static;display:inline-block;margin-bottom:8px} }
@@ -398,6 +424,28 @@
       <p style="color:var(--muted);margin-bottom:0">Strangers are helped to the table; neighbors are helped to flourish at it. Everyone hosts someday.</p>
     </section>
 
+    <!-- HELP, CLOSE BY -->
+    <section class="panel" id="helpPanel" aria-labelledby="helpH" tabindex="-1">
+      <div class="tag">💛 Help, close by · care &amp; institutions</div>
+      <h2 id="helpH">In a village, you know who to knock on</h2>
+      <p>Three taps or fewer from anywhere. Free, confidential where services are,
+         in your language. Pick what&rsquo;s happening — including &ldquo;I&rsquo;m worried about a child.&rdquo;</p>
+      <div class="kid-row">
+        <label class="switch"><input type="checkbox" id="kidToggle" aria-label="Kid mode: simpler words for children"><span class="track"></span></label>
+        <span><b>For kids 💛</b> — big words become small words; grown-ups you can picture; read-aloud friendly.</span>
+      </div>
+      <div class="help-cats" role="group" aria-label="What is happening?">
+        <button class="hcat" data-cat="emergency" aria-pressed="true">🚨 Danger right now</button>
+        <button class="hcat calm" data-cat="child" aria-pressed="false">🧒 Worried about a child</button>
+        <button class="hcat calm" data-cat="mental" aria-pressed="false">💙 Mind &amp; feelings</button>
+        <button class="hcat calm" data-cat="police" aria-pressed="false">🛡️ Police — not emergency</button>
+        <button class="hcat calm" data-cat="legal" aria-pressed="false">⚖️ Legal help</button>
+        <button class="hcat calm" data-cat="everyday" aria-pressed="false">🏠 Food, home, everyday</button>
+      </div>
+      <div class="help-card urgent" id="helpCard" aria-live="polite"></div>
+      <p style="color:var(--muted);margin-bottom:0">Local numbers (non-emergency line, shelter, legal aid office hours) live in a directory maintained by named hosts and re-checked monthly — placeholders here until a real town adopts it. See docs/HELP.md.</p>
+    </section>
+
   </div>
 
   <footer>
@@ -406,6 +454,7 @@
     Start here: <a href="../docs/RELATIONSHIPS.md">docs/RELATIONSHIPS.md</a> · <a href="../docs/SOCIAL.md">docs/SOCIAL.md</a> · <a href="../docs/EXPERIENCE.md">docs/EXPERIENCE.md</a> · Plan: <a href="../plan.md">plan.md</a>
   </footer>
 </div>
+<a id="helpFab" href="#helpPanel" aria-label="Get help — jump to Help, close by">💛 Help</a>
 
 <script>
 "use strict";
@@ -739,6 +788,76 @@ document.getElementById("storyBtn").addEventListener("click", function(){
   this.disabled = true; bumpWelcome();
   addWelcomeLine("<b>You told Theo your street&rsquo;s story 📖</b> <span class='when'>— the Elm St flood of &rsquo;19, the canoe at the co-op, and why the riverfront vote matters to your door.</span>");
 });
+
+/* ---------- Help, close by: category router + kid mode ---------- */
+var helpData = {
+  emergency: {
+    urgent: true,
+    adult: {t:"🚨 Danger right now?", b:"Call <b>911</b> — someone hurt, fire, crime in progress, medical emergency. One tap, no login, no menu maze. You can hang up anytime; you don't need to be sure it's serious.",
+      a:[["📞 Call 911","tel:911",""]]},
+    kid: {t:"🚨 Someone is hurt, or you are scared right now?", b:"Call <b>911</b>. Tell them where you are. Stay on the phone. Helpers will come.",
+      a:[["📞 Call 911","tel:911",""]]}
+  },
+  child: {
+    urgent: false,
+    adult: {t:"🧒 Worried about a child?", b:"Talk to a trusted grown-up, or call/text <b>Childhelp 1-800-422-4453</b> (24/7). Online harm — asked-for photos, secrets, threats: don't delete the messages, report to the <b>CyberTipline</b>. Hosts are trained to tell you honestly: if a child is being hurt, safety professionals may need to be told — and a host will stay with you through it.",
+      a:[["📞 Childhelp 1-800-422-4453","tel:18004224453","calm"],["🛡️ CyberTipline (online harm)","https://report.cybertip.org","neutral"]]},
+    kid: {t:"💛 Did someone hurt you, scare you, or tell you to keep a secret?", b:"<b>It is never your fault.</b> Tell a grown-up you trust: a teacher, counselor, nurse, librarian, or June at the Welcome Table. If someone online asked for pictures or a secret: don't delete it, tell a grown-up. You can also call/text <b>Childhelp 1-800-422-4453</b> — people whose job is helping kids, day or night.",
+      a:[["📞 Call/text Childhelp","tel:18004224453","calm"]]}
+  },
+  mental: {
+    urgent: false,
+    adult: {t:"💙 Mind & feelings are too much right now", b:"Call or text <b>988</b> (US Suicide & Crisis Lifeline, 24/7, confidential) or text <b>HOME to 741741</b> for the Crisis Text Line. You don't have to be sure it's an emergency — calling to talk it through is exactly what they're for. Local mobile-crisis team: see directory.",
+      a:[["📞 Call/text 988","tel:988","calm"],["💬 Text HOME to 741741","sms:741741","neutral"]]},
+    kid: {t:"💙 Big feelings getting too big?", b:"Tell a grown-up you trust <b>right away</b> — and you can call/text <b>988</b> too. People there talk with kids and teens as well. You don't have to carry big feelings alone.",
+      a:[["📞 Call/text 988","tel:988","calm"],["💬 Text HOME to 741741","sms:741741","neutral"]]}
+  },
+  police: {
+    urgent: false,
+    adult: {t:"🛡️ Police — not an emergency", b:"For reports, records, and concerns: call the local <b>non-emergency line</b> (in the town directory, tap-to-call there). Not comfortable going to police first? The same directory lists the <b>victim advocate</b> and <b>mediators</b> — real alternatives, your choice. Community officers host table hours at the library; meet them as neighbors.",
+      a:[["🏛️ Find the non-emergency line (directory)","#helpPanel","neutral"]]},
+    kid: {t:"🛡️ Police officers are helpers in our town", b:"If something wrong or scary happens, tell a grown-up you trust. They can call together with you, so you aren't alone.",
+      a:[["💛 Find a trusted grown-up","#helpPanel","calm"]]}
+  },
+  legal: {
+    urgent: false,
+    adult: {t:"⚖️ Legal help — information & routing, never advice", b:"Eviction, benefits, wages, papers you don't understand: <b>legal aid lawyers help for free</b> (find yours via LawHelp.org). The library hosts attorney office hours (directory). This app gives general information only — <b>not legal advice</b> — and hosts never interpret your documents.",
+      a:[["🔎 LawHelp.org — find legal aid","https://www.lawhelp.org","neutral"]]},
+    kid: {t:"⚖️ Grown-ups sometimes need a lawyer's help", b:"Lawyers are helpers for grown-up problems like homes and papers. Some help for free. Tell a grown-up you trust — the library can help find one. (This app can't be a lawyer; lawyers do that.)",
+      a:[["💛 Tell a trusted grown-up","#helpPanel","calm"]]}
+  },
+  everyday: {
+    urgent: false,
+    adult: {t:"🏠 Food, housing, health, everyday hard", b:"Dial <b>2-1-1</b> (free, 24/7, multilingual) — local food shelf, shelter, utilities help, clinic rides. Substance-use help: <b>SAMHSA 1-800-662-4357</b>. Local entries (food shelf hours, clinic, library social worker) live in the host-checked directory.",
+      a:[["📞 Call 2-1-1","tel:211","calm"],["SAMHSA 1-800-662-4357","tel:18006624357","neutral"]]},
+    kid: {t:"🏠 Need food, a safe place, or medicine?", b:"Tell a grown-up you trust. Grown-ups can call <b>2-1-1</b> for free, day or night, and helpers there know where to find food and safe places in our town.",
+      a:[["💛 Tell a trusted grown-up","#helpPanel","calm"]]}
+  }
+};
+var helpCat = "emergency";
+var helpBtns = document.querySelectorAll(".hcat");
+var kidToggle = document.getElementById("kidToggle");
+function renderHelp(){
+  var d = helpData[helpCat]; if(!d) return;
+  var v = kidToggle.checked ? d.kid : d.adult;
+  var card = document.getElementById("helpCard");
+  card.className = "help-card" + (d.urgent ? " urgent" : "");
+  card.innerHTML = "<h3 style='margin:.1em 0 .3em'></h3><p style='margin:0'></p><div class='help-actions'></div>";
+  card.querySelector("h3").textContent = v.t;
+  card.querySelector("p").innerHTML = v.b;
+  var wrap = card.querySelector(".help-actions");
+  v.a.forEach(function(x){
+    var a = document.createElement("a");
+    a.className = "call-btn " + x[2]; a.href = x[1]; a.textContent = x[0];
+    wrap.appendChild(a);
+  });
+  helpBtns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.cat === helpCat ? "true" : "false"); });
+}
+helpBtns.forEach(function(b){
+  b.addEventListener("click", function(){ helpCat = b.dataset.cat; renderHelp(); });
+});
+kidToggle.addEventListener("change", renderHelp);
+renderHelp();
 </script>
 </body>
 </html>

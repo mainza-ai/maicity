@@ -187,6 +187,11 @@ measure of everything else:
   repair ruptures restoratively (§3). Strangers helped, neighbors
   challenged kindly, family forgiven and fed.
 
+Hospitality extends to the hardest moments, too: the village knows where
+help lives — emergency, mental-health, legal-aid, and care institutions
+reachable in three taps, with a protected layer for children. That
+design lives in [HELP.md](HELP.md).
+
 In the prototype this is the **Welcome Table** panel: a host (June),
 a newcomer (Theo, new since spring), and the three village acts —
 **welcome him, offer a hand, tell him your street's story** — each one
