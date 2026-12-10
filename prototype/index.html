@@ -137,6 +137,7 @@
   .wide-panel{grid-column:1/-1}
   #constCanvas{width:100%;height:330px;display:block;border-radius:14px;cursor:pointer;touch-action:manipulation;
     background:radial-gradient(ellipse at 30% 20%,#1b3a66 0%,#122740 45%,#081120 100%)}
+  #gpuCanvas{width:100%;height:240px;display:block;border-radius:14px;background:#081120}
   .legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
   .legend span{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 12px;background:#fff;border:1px solid var(--line)}
   .legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
@@ -333,6 +334,19 @@
         <button class="btn ghost" id="calmBtn" type="button">🌙 Calm the sky</button>
       </div>
       <div id="constChips" role="group" aria-label="Town stars as a list"></div>
+    </section>
+
+    <!-- GPU PARTICLE SKY -->
+    <section class="panel wide-panel" aria-labelledby="gpuH">
+      <div class="tag">⚡ GPU · Particle sky (WebGL2, live)</div>
+      <h2 id="gpuH">24,000 stars, zero CPU particles</h2>
+      <p>Every particle below is animated <b>inside a vertex shader</b> — the CPU sends one draw call
+         per frame and the GPU does the rest. This is the flagship-tier path from
+         <a href="../docs/GPU.md">docs/GPU.md</a> at WebGL2 scale; WebGPU compute takes it to
+         hundreds of thousands. The readout is your machine&rsquo;s own truth:</p>
+      <p class="tally" id="gpuStatus" aria-live="polite" style="font-size:1rem">Starting GPU…</p>
+      <canvas id="gpuCanvas" role="img" aria-label="24,000 GPU-animated particles in amber, teal, violet and white, drifting and twinkling. Decorative; the town's information is in the surrounding panels."></canvas>
+      <p style="color:var(--muted);margin-bottom:0">Amber people · teal places · violet promises · white decisions — same legend as the constellation, ten thousand times the sky.</p>
     </section>
 
     <!-- PACKET COPILOT -->
@@ -1114,6 +1128,102 @@ if("IntersectionObserver" in window &&
   resize();
   if(reduced){ draw(1200); }
   else { requestAnimationFrame(loop); }
+})();
+
+/* ---------- GPU PARTICLE SKY: 24k WebGL2 shader particles ---------- */
+(function(){
+  var canvas = document.getElementById("gpuCanvas");
+  var status = document.getElementById("gpuStatus");
+  if(!canvas || !status) return;
+  var gl = canvas.getContext("webgl2");
+  if(!gl){ status.textContent = "WebGL2 unavailable here — the calm Canvas2D constellation above carries the same town."; return; }
+  var N = 24000;
+  var VS = "precision highp float;\n" +
+    "attribute vec4 aPos;\nuniform float uTime;\nvarying float vType; varying float vTw;\n" +
+    "void main(){\n" +
+    " float seed = aPos.z;\n vec2 p = aPos.xy;\n" +
+    " p.x += sin(uTime*0.0006*(0.6+seed) + seed*23.0) * 0.035;\n" +
+    " p.y += cos(uTime*0.0005*(0.5+seed*1.3) + seed*41.0) * 0.028;\n" +
+    " float sz = aPos.w < 0.5 ? 5.0 : aPos.w < 1.5 ? 7.0 : aPos.w < 2.5 ? 8.0 : 6.0;\n" +
+    " gl_PointSize = sz * (0.78 + 0.22*sin(uTime*0.002 + seed*31.0));\n" +
+    " vTw = 0.55 + 0.45*sin(uTime*0.0016*(0.7+seed) + seed*51.0);\n" +
+    " vType = aPos.w;\n gl_Position = vec4(p, 0.0, 1.0);\n}\n";
+  var FS = "precision highp float;\nvarying float vType; varying float vTw;\n" +
+    "void main(){\n" +
+    " vec2 uv = gl_PointCoord - 0.5;\n float d = length(uv);\n" +
+    " float a = smoothstep(0.5, 0.08, d) * vTw;\n" +
+    " vec3 c = vType < 0.5 ? vec3(0.91,0.64,0.24) : vType < 1.5 ? vec3(0.21,0.77,0.81) : vType < 2.5 ? vec3(0.72,0.55,1.0) : vec3(0.96,0.97,0.98);\n" +
+    " gl_FragColor = vec4(c, a);\n}\n";
+  function shader(type, src){
+    var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return sh;
+  }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)){
+    var shs = gl.getAttachedShaders(prog) || [];
+    status.textContent = "GPU program failed to link — calm tier carries the town (see the constellation above). " +
+      shs.map(function(s){ return gl.getShaderInfoLog(s); }).join(" | ").slice(0, 240);
+    return;
+  }
+  gl.useProgram(prog);
+  var seed = 7;
+  function rnd(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  var data = new Float32Array(N * 4);
+  for(var i = 0; i < N; i++){
+    var r = rnd();
+    data[i*4]   = ((rnd() + rnd()) - 1) * 0.98;
+    data[i*4+1] = ((rnd() + rnd()) - 1) * 0.92;
+    data[i*4+2] = rnd();
+    data[i*4+3] = r < .45 ? 0 : r < .70 ? 1 : r < .90 ? 2 : 3;
+  }
+  var buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  var loc = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 0, 0);
+  var uTime = gl.getUniformLocation(prog, "uTime");
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  function sizeIt(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  function frame(t){
+    gl.clearColor(0.03, 0.07, 0.13, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(uTime, t);
+    gl.drawArrays(gl.POINTS, 0, N);
+  }
+  var reducedGpu = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  sizeIt();
+  if(reducedGpu){
+    frame(1200);
+    status.textContent = "⚡ WebGL2 · " + N.toLocaleString() + " shader particles · static frame (reduced motion)";
+    return;
+  }
+  var runningGpu = true, frames = 0, lastFpsT = performance.now();
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){ runningGpu = en.isIntersecting; });
+    }, {threshold: .05}).observe(canvas);
+  }
+  function tick(t){
+    if(runningGpu){
+      frame(t); frames++;
+      if(t - lastFpsT >= 500){
+        var fps = Math.round(frames * 1000 / (t - lastFpsT));
+        status.textContent = "⚡ WebGL2 · " + N.toLocaleString() + " shader particles · " + fps + " fps on this GPU · 1 draw call/frame";
+        frames = 0; lastFpsT = t;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener("resize", function(){ sizeIt(); frame(performance.now()); });
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>

@@ -55,6 +55,11 @@ And beyond "visually stunning" altogether: frontier, generative,
 out-of-this-world visualization that still resolves to a neighbor, a
 place, and a story — aurora colorfields and a Living Constellation of
 the town in the prototype, thinking in [docs/FRONTIER.md](docs/FRONTIER.md).
+And underneath it all, GPU-first rendering — not a regular web app:
+WebGPU compute and render bundles at the flagship tier, WebGL2 and calm
+tiers beneath, semantics always in the DOM. Research and stack plan in
+[docs/GPU.md](docs/GPU.md); the prototype's particle sky runs
+24,000 shader particles live, with your GPU's own FPS readout.
 
 ## Principles
 
