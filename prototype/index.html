@@ -127,6 +127,25 @@
   .try-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .chip{border:1px solid var(--teal);color:var(--teal-dark);background:#eef7f7;border-radius:999px;
     padding:4px 12px;cursor:pointer;font-weight:700;font-size:.88rem}
+  /* FRONTIER: aurora + constellation */
+  .aurora{position:absolute;border-radius:50%;filter:blur(55px);z-index:0;pointer-events:none;opacity:.55}
+  .aurora.a1{width:52%;height:65%;left:-8%;top:-18%;background:radial-gradient(circle,#e8a33d,transparent 65%);animation:aurora-drift 26s ease-in-out infinite alternate}
+  .aurora.a2{width:48%;height:60%;right:-10%;top:6%;background:radial-gradient(circle,#12808a,transparent 65%);animation:aurora-drift 32s ease-in-out infinite alternate-reverse}
+  .aurora.a3{width:44%;height:55%;left:34%;top:30%;background:radial-gradient(circle,#7a5fd0,transparent 65%);opacity:.38;animation:aurora-drift 38s ease-in-out infinite alternate}
+  @keyframes aurora-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,20px) scale(1.14)}}
+  body.night .aurora{opacity:.32}
+  .wide-panel{grid-column:1/-1}
+  #constCanvas{width:100%;height:330px;display:block;border-radius:14px;cursor:pointer;touch-action:manipulation;
+    background:radial-gradient(ellipse at 30% 20%,#1b3a66 0%,#122740 45%,#081120 100%)}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+  .legend span{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 12px;background:#fff;border:1px solid var(--line)}
+  .legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+  body.night .legend span{background:var(--card)}
+  #constStory{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin-top:12px}
+  #constChips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .nchip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:700;font-size:.86rem}
+  .nchip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
   /* Civic Passport + social graph */
   .passport{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
   .pstamp{border:2px dashed var(--line);border-radius:14px;padding:12px 8px;text-align:center;color:var(--muted);background:#fff}
@@ -233,6 +252,9 @@
        neighbors — prepare together, decide together, keep promises to each
        other, and bump into each other along the way. Try every door below.</p>
     <p class="fine">This is a clickable concept, not the product. Every button writes to the same mock Ledger — that spine is the thesis of plan.md.</p>
+    <div class="aurora a1" aria-hidden="true"></div>
+    <div class="aurora a2" aria-hidden="true"></div>
+    <div class="aurora a3" aria-hidden="true"></div>
     <svg class="scene" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <circle cx="1064" cy="38" r="24" fill="#e8a33d" opacity="0.9"/>
       <g class="drift">
@@ -290,6 +312,28 @@
   </section>
 
   <div class="grid">
+
+    <!-- LIVING CONSTELLATION -->
+    <section class="panel wide-panel" aria-labelledby="constH">
+      <div class="tag">🌌 Frontier · The Living Constellation</div>
+      <h2 id="constH">Your town, alive in light</h2>
+      <p>Not a dashboard — a star-map of us. Every light is a <b>person, place, promise, or decision</b>
+         in Demo City; every thread is a real connection. Touch a star and it tells its story.
+         The sky is generated from the town&rsquo;s own threads — no two towns would shine alike.</p>
+      <div class="legend" aria-hidden="true">
+        <span><i class="dot" style="background:#e8a33d"></i>People</span>
+        <span><i class="dot" style="background:#35c4cf"></i>Places</span>
+        <span><i class="dot" style="background:#b78cff"></i>Promises</span>
+        <span><i class="dot" style="background:#f5f7fa;border:1px solid #999"></i>Decisions</span>
+      </div>
+      <canvas id="constCanvas" role="img" aria-label="Animated constellation of Demo City people, places, promises and decisions. Use the list of town stars below the map for the same information."></canvas>
+      <div id="constStory" aria-live="polite"><b>✨ Touch a star</b> — or pick a name below — and its thread in the town lights up.</div>
+      <div class="enc-btns" style="margin-top:10px">
+        <button class="btn ghost" id="stirBtn" type="button">🌪 Stir the town</button>
+        <button class="btn ghost" id="calmBtn" type="button">🌙 Calm the sky</button>
+      </div>
+      <div id="constChips" role="group" aria-label="Town stars as a list"></div>
+    </section>
 
     <!-- PACKET COPILOT -->
     <section class="panel" aria-labelledby="copH">
@@ -938,6 +982,139 @@ if("IntersectionObserver" in window &&
     io.observe(el);
   });
 }
+
+/* ---------- FRONTIER: The Living Constellation ---------- */
+(function(){
+  var canvas = document.getElementById("constCanvas");
+  if(!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var COLORS = {person:"#e8a33d", place:"#35c4cf", promise:"#b78cff", decision:"#f5f7fa"};
+  var RADII  = {person:5, place:6, promise:7, decision:6};
+  var LABELS = {person:"Person", place:"Place", promise:"Promise", decision:"Decision"};
+  var NODES = [
+    {n:"Rosa",        t:"person",  x:.15, y:.40, s:"Asked the Elm St paving question — lives two doors down from the worst pothole. Said a small hello at the Welcome Table."},
+    {n:"June",        t:"person",  x:.31, y:.20, s:"Clerk's-office host. Greets first-timers at the door and walks them to a seat. Says the five minutes before a meeting are the town."},
+    {n:"Theo",        t:"person",  x:.63, y:.30, s:"New neighbor since spring. Fishes the riverfront Sundays, offered to translate winter notices. Was welcomed at the table on Thursday."},
+    {n:"Dev",         t:"person",  x:.44, y:.56, s:"Public Works. Answered four duplicate sweeping questions kindly, once, in public — so nobody had to ask twice."},
+    {n:"Alvarez",     t:"person",  x:.79, y:.38, s:"Council member. Asked for the unreadable appendix before voting yes on the riverfront repairs — the honesty box worked."},
+    {n:"Osei",        t:"person",  x:.88, y:.64, s:"Council member, seconded the riverfront motion and walks Elm St with Rosa every resurfacing Friday."},
+    {n:"Elm St",      t:"place",   x:.24, y:.68, s:"Resurfacing due September, funded by the levy. Four neighbors follow its promise; one pothole has its own fan club."},
+    {n:"The Riverfront", t:"place", x:.71, y:.74, s:"Dock repairs approved 6–1 ($48,000, harbor reserve). Theo fishes here; the 2022 plan started here."},
+    {n:"The Library", t:"place",   x:.52, y:.24, s:"Evening hours pilot to 8pm. Attorney office hours on Thursdays — the village's front porch for hard paperwork."},
+    {n:"Maple St",    t:"place",   x:.90, y:.22, s:"Where Rosa welcomed the Patels and walked them to their first meeting night. Pakoras were involved."},
+    {n:"Riverfront repairs", t:"promise", x:.58, y:.52, s:"$48,000 from the harbor reserve. Owner: Harbor Master. Due in 60 days. Alvarez's appendix question is attached to it, in daylight."},
+    {n:"Elm St resurfacing", t:"promise", x:.36, y:.78, s:"2025 levy money, Public Works owns it, due September. Rosa follows it like a season ticket."},
+    {n:"Library evenings", t:"promise", x:.60, y:.14, s:"8pm pilot funded from the harbor surplus. June hopes it becomes permanent; the passport stamp for asking is named after it, unofficially."},
+    {n:"Minutes in 5 days", t:"promise", x:.42, y:.38, s:"The clerk's own promise, currently two days overdue and glowing violet about it. It surfaces at the top of the next agenda, as designed."},
+    {n:"2022 riverfront plan", t:"decision", x:.82, y:.52, s:"Adopted 6–1 after the flood study. The 'why' lives here: fishing access, flood wall, and one dissent about cost, preserved with respect."},
+    {n:"2026 levy 5–2", t:"decision", x:.67, y:.86, s:"Road money without state aid, sunset review 2028. Every 'how did my member vote?' answer in town starts at this star."}
+  ];
+  var byName = {}; NODES.forEach(function(nd,i){ byName[nd.n] = i; nd.i = i; nd.ph = i * 1.37; nd.sp = .5 + (i % 5) * .13; });
+  var LINKS = [["Rosa","Elm St"],["Rosa","Elm St resurfacing"],["Dev","Elm St resurfacing"],["Dev","Minutes in 5 days"],
+    ["Elm St","Elm St resurfacing"],["Theo","The Riverfront"],["Theo","Riverfront repairs"],["Riverfront repairs","The Riverfront"],
+    ["Alvarez","Riverfront repairs"],["Osei","Riverfront repairs"],["June","Minutes in 5 days"],["June","Theo"],
+    ["The Library","Library evenings"],["Rosa","Maple St"],["2022 riverfront plan","The Riverfront"],
+    ["2022 riverfront plan","Alvarez"],["2026 levy 5–2","Elm St resurfacing"],["2026 levy 5–2","Osei"],["Riverfront repairs","2022 riverfront plan"]];
+  var W = 0, H = 0, energy = .45, selected = -1, running = true;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize(){
+    var dpr = window.devicePixelRatio || 1;
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function pos(nd, time){
+    var amp = 16 * energy;
+    return { x: (nd.x + Math.sin(time * .00022 * nd.sp + nd.ph) * amp / Math.max(W,1)) * W,
+             y: (nd.y + Math.cos(time * .00019 * nd.sp + nd.ph) * amp / Math.max(H,1)) * H };
+  }
+  function draw(time){
+    if(!W) return;
+    ctx.clearRect(0, 0, W, H);
+    var P = NODES.map(function(nd){ return pos(nd, time); });
+    LINKS.forEach(function(L){
+      var a = P[byName[L[0]]], b = P[byName[L[1]]];
+      var hot = (selected === byName[L[0]] || selected === byName[L[1]]);
+      ctx.strokeStyle = hot ? "rgba(232,163,61,.85)" : "rgba(255,255,255,.16)";
+      ctx.lineWidth = hot ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      if(!reduced){
+        var p = (time * .00012 + (byName[L[0]] + byName[L[1]]) * .19) % 1;
+        ctx.fillStyle = hot ? "#ffd98a" : "rgba(255,255,255,.75)";
+        ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p, hot ? 2.6 : 1.7, 0, 7); ctx.fill();
+      }
+    });
+    NODES.forEach(function(nd, i){
+      var pt = P[i], c = COLORS[nd.t];
+      ctx.shadowBlur = (selected === i) ? 26 : 15; ctx.shadowColor = c;
+      ctx.fillStyle = c;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, RADII[nd.t], 0, 7); ctx.fill();
+      ctx.shadowBlur = 0;
+      if(selected === i){
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, RADII[nd.t] + 5, 0, 7); ctx.stroke();
+      }
+      ctx.fillStyle = "rgba(255,255,255,.88)";
+      ctx.font = "600 11px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(nd.n, pt.x, pt.y - RADII[nd.t] - 7);
+    });
+  }
+  function loop(time){
+    if(running){
+      energy = Math.max(.45, energy * .996);
+      draw(time || 0);
+    }
+    requestAnimationFrame(loop);
+  }
+  function select(i){
+    selected = i;
+    var nd = NODES[i];
+    var linked = [];
+    LINKS.forEach(function(L){
+      if(L[0] === nd.n) linked.push(L[1]);
+      if(L[1] === nd.n) linked.push(L[0]);
+    });
+    var story = document.getElementById("constStory");
+    story.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = nd.n + " · " + LABELS[nd.t] + " ";
+    var s = document.createElement("span"); s.textContent = nd.s + " ";
+    var conn = document.createElement("span"); conn.style.color = "var(--teal-dark)";
+    conn.textContent = linked.length ? "Threads to: " + linked.join(", ") + "." : "A quiet star, for now.";
+    story.appendChild(b); story.appendChild(s); story.appendChild(conn);
+    chips.forEach(function(ch, ci){ ch.setAttribute("aria-pressed", ci === i ? "true" : "false"); });
+    if(reduced) draw(1200);
+  }
+  var chips = [];
+  var chipWrap = document.getElementById("constChips");
+  NODES.forEach(function(nd, i){
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "nchip"; btn.setAttribute("aria-pressed", "false");
+    btn.textContent = nd.n;
+    btn.addEventListener("click", function(){ select(i); });
+    chipWrap.appendChild(btn); chips.push(btn);
+  });
+  canvas.addEventListener("click", function(e){
+    var r = canvas.getBoundingClientRect();
+    var mx = e.clientX - r.left, my = e.clientY - r.top, best = -1, bd = 34;
+    NODES.forEach(function(nd, i){
+      var pt = pos(nd, performance.now());
+      var d = Math.hypot(pt.x - mx, pt.y - my);
+      if(d < bd){ bd = d; best = i; }
+    });
+    if(best >= 0) select(best);
+  });
+  document.getElementById("stirBtn").addEventListener("click", function(){ energy = 1.9; });
+  document.getElementById("calmBtn").addEventListener("click", function(){ energy = .45; });
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){ running = en.isIntersecting; });
+    }, {threshold: .05}).observe(canvas);
+  }
+  window.addEventListener("resize", function(){ resize(); draw(performance.now()); });
+  resize();
+  if(reduced){ draw(1200); }
+  else { requestAnimationFrame(loop); }
+})();
 </script>
 </body>
 </html>

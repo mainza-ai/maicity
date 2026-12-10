@@ -51,6 +51,10 @@ protected kid layer for children who need a trusted grown-up — see
 And it should be beautiful enough to brag about: a drawn town at civic
 dawn, Daylight and dark Meeting Mode from one token system, motion that
 means something — the standard is in [docs/VISUAL.md](docs/VISUAL.md).
+And beyond "visually stunning" altogether: frontier, generative,
+out-of-this-world visualization that still resolves to a neighbor, a
+place, and a story — aurora colorfields and a Living Constellation of
+the town in the prototype, thinking in [docs/FRONTIER.md](docs/FRONTIER.md).
 
 ## Principles
 
