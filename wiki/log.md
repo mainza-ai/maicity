@@ -57,3 +57,6 @@ Generative Agents (Park et al.) memory/reflection/planning architecture adapted 
 
 ## [2026-12-12] decision | SimCity corrected: builder, not simulation
 User pivot: not a gaming app — residents connect/add/help for real and expand the town's capacity. docs/BUILD.md amends LIVING.md (ABCD asset-mapping research); prototype gains Build panel (place assets, resolve requests, capacity meters from verified placements); wiki/concepts/city-building.md created, alive-simulation amended.
+
+## [2026-12-12] create | Mermaid diagram of everything
+wiki/diagram.md: 4 Mermaid diagrams (system overview, council-week loop, data/memory flow, roadmap gates) covering people, app tiers, sync/API/Postgres, three memories, safety gates, and phases. All 4 validated by rendering with @mermaid-js/mermaid-cli to SVG.

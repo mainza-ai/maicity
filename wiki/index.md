@@ -7,6 +7,7 @@
 ## Start here
 
 - [overview.md](overview.md) — MaiCity in one page: north star, status, stack-in-one-line
+- [diagram.md](diagram.md) — everything, drawn: system overview, council-week loop, data/memory flow, roadmap gates (4 Mermaid diagrams)
 - [roadmap.md](roadmap.md) — phases, gates, spikes, open decisions
 - [sources.md](sources.md) — every raw source (repo docs + external research)
 

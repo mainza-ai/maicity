@@ -88,7 +88,8 @@ research and the gated design are in [docs/SPIRIT.md](docs/SPIRIT.md).
 All of the above (and more) is compiled into an LLM-maintained wiki in
 [`wiki/`](wiki/index.md) following Karpathy's LLM-wiki pattern: start at
 [`wiki/overview.md`](wiki/overview.md), browse the catalog in
-[`wiki/index.md`](wiki/index.md), and read [`wiki/SCHEMA.md`](wiki/SCHEMA.md)
+[`wiki/index.md`](wiki/index.md), see everything drawn in
+[`wiki/diagram.md`](wiki/diagram.md) (Mermaid: system, week loop, data/memory, roadmap), and read [`wiki/SCHEMA.md`](wiki/SCHEMA.md)
 to see how agents keep it current (ingest / query / lint, with
 `scripts/wiki_lint.py` running in CI). New contributors and agents:
 start there.
