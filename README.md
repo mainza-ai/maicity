@@ -2,7 +2,7 @@
 
 Open source software that helps city councils prepare, decide, remember, and follow through.
 
-Every council on earth should be able to run better meetings for free. MaiCity is built for Red Wing, Minnesota first, and designed for any council on the planet: download it, run it on your own server, shape it with your community. No vendor lock-in, no per-seat fees, no data held hostage.
+Every council on earth should be able to run better meetings for free. MaiCity is built for a small pilot city first — about 16,000 people, a part-time council, a clerk’s office that does everything — and designed for any council on the planet: download it, run it on your own server, shape it with your community. No vendor lock-in, no per-seat fees, no data held hostage.
 
 **One line:** MaiCity is the memory and follow-through layer for city councils, free to run and owned by the town.
 

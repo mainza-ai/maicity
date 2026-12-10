@@ -25,7 +25,7 @@ MaiCity closes the loop. One open source system, one shared record, one council 
 
 City council members are part-time people doing full-time public work with tools from the fax era. They have day jobs. The packet lands days before the meeting and runs hundreds of pages. They vote, then the vote vanishes. Residents write in and hear nothing. The public cannot follow what happened. And the software that could fix any of it is priced for big cities, not small ones.
 
-MaiCity fixes the work, not the website. It is open source, so any council on the planet can run it, shape it, and improve it. Red Wing is where it starts. Red Wing is not where it ends.
+MaiCity fixes the work, not the website. It is open source, so any council on the planet can run it, shape it, and improve it. A small pilot city — about 16,000 people — is where it starts. It is not where it ends.
 
 ## Who we build for
 
@@ -284,12 +284,12 @@ Do not start with the platform. Start with the moment of value.
 
 No accounts, no integration, no data migration. A member, a clerk, or a journalist can try it in ten minutes. If it is good, everyone wants the next thing. If it is not good, nothing else matters, and we learn that in week 4 instead of month 9.
 
-You do not need anyone's permission to start. Council packets are public records. Build and test the wedge on real public packets from Red Wing and from other cities, then take the results back to the pilot.
+You do not need anyone's permission to start. Council packets are public records. Build and test the wedge on real public packets from the pilot city and several similar small cities, then take the results back to the pilot.
 
 ## Build order, with stage gates
 
 - **Phase 0, foundation (weeks 1 to 2).** Repo, license, docs, CI, Docker Compose skeleton, Code of Conduct, Security policy. A command line spike of the wedge on ten to twenty public packets. A first evaluation set. Name and license decided.
-- **Phase 1, wedge and core (weeks 3 to 8).** Upload UI, cited Packet Copilot, Demo City, core model (meetings, agendas, members, documents), data export. Clerk and member interviews. Backtest with Red Wing members on past packets.
+- **Phase 1, wedge and core (weeks 3 to 8).** Upload UI, cited Packet Copilot, Demo City, core model (meetings, agendas, members, documents), data export. Clerk and member interviews. Backtest with pilot-city members on past packets.
   - **Gate 1 (end of week 6):** in a blind backtest, at least four of five members rate the briefing more useful than the raw packet, and the clerk's spot check finds no material factual errors. If not, fix before building anything else.
 - **Phase 2, capture and memory (weeks 7 to 12).** Live Meeting Mode, Motion Tracker, Decision Memory seeded by backfilled minutes, basic public portal and Vote Tracker, first live pilot meeting.
   - **Gate 2 (end of week 12):** the clerk says the system saves time, not adds it. At least one real motion tracked from vote to done. At least one decision recalled that would have been re-litigated.
@@ -298,16 +298,16 @@ You do not need anyone's permission to start. Council packets are public records
 
 **Kill and cut criteria.** If a module is not used by the pilot council within one quarter of shipping, remove it from the default install and move it to a community maintained folder. A small, loved core beats a large, half used suite.
 
-## Pilot playbook: Red Wing
+## Pilot playbook: a small city
 
-Red Wing is a real council with real packets and real meetings, not a demo. The clerk's office is the front door: elections, records, licenses, minutes. Pilot with care. A council has one reputation to lose.
+The pilot city is a real council with real packets and real meetings, not a demo — roughly 16,000 people, part-time council members with day jobs, and a clerk’s office that owns the agenda, packet, minutes, records, and notices (elections, licenses included). Pilot with care. A council has one reputation to lose.
 
 1. **Start with the clerk, then the manager, then members.** Do not go around the clerk. Ask for an hour, show the wedge on a past packet, ask what hurts most.
-2. **Backtest before the pilot.** Run Packet Copilot on three to five past Red Wing packets. Ask members to rate the briefing blind against the packet. This is low risk, high signal, and requires no change to anyone's process.
+2. **Backtest before the pilot.** Run Packet Copilot on three to five past pilot-city packets. Ask members to rate the briefing blind against the packet. This is low risk, high signal, and requires no change to anyone's process.
 3. **Shadow mode first.** For the first real meeting, produce briefings in parallel and distribute them as an optional extra. Nothing about the official process changes.
 4. **Write a one page pilot agreement.** What the council provides (packets, a point of contact), what MaiCity provides (free software, support, a fast response), what data stays where, how either side can stop at any time, and an agreement to review results together after 90 days.
 5. **Involve the city attorney early.** Share the open meeting and records design choices. Their buy in is worth more than any feature.
-6. **Plan B if the introduction stalls.** If Melissa Hill has not replied within two weeks, do not wait. Build on public packets and approach a second city in the region the same way: nearby cities of similar size face identical pain. The clerk's professional network (state and regional clerk associations, the League of Minnesota Cities) is the fastest route to the next pilot.
+6. **Plan B if the introduction stalls.** If the pilot city has not replied within two weeks, do not wait. Build on public packets and approach a second small city the same way: towns of similar size face identical pain. The clerk's professional network (state and regional clerk associations) is the fastest route to a pilot.
 7. **Publish the story with permission.** A short, honest case study (what worked, what did not, the numbers) is the best marketing an open source civic project can have.
 
 ## What we measure
@@ -363,9 +363,9 @@ Open source does not mean unfunded. A project that cities depend on must outlive
 
 ## 90 days, week by week
 
-- **Weeks 1 to 2:** decide name, license, and repo home. Set up the repo with CI, Code of Conduct, and Security policy. Collect 15 to 20 public packets (Red Wing and others). Build the command line spike: PDF in, cited briefing out. First evaluation set. Reach out to Red Wing (clerk first).
+- **Weeks 1 to 2:** decide name, license, and repo home. Set up the repo with CI, Code of Conduct, and Security policy. Collect 15 to 20 public packets from small cities like the pilot archetype (part-time councils). Build the command line spike: PDF in, cited briefing out. First evaluation set. Reach out to the pilot city (clerk first).
 - **Weeks 3 to 4:** upload UI, Docker Compose, Demo City seed data. Interview the clerk and three to five members about their real week. Publish the repo with a README a stranger can follow.
-- **Weeks 5 to 6:** backtest with Red Wing members on past packets, blind rated. Legal review of the open meeting and data design. **Gate 1.**
+- **Weeks 5 to 6:** backtest with pilot-city members on past packets, blind rated. Legal review of the open meeting and data design. **Gate 1.**
 - **Weeks 7 to 8:** shadow mode for the first real meeting. Start Live Meeting Mode. Begin backfilling minutes into Decision Memory.
 - **Weeks 9 to 10:** Motion Tracker fed by Live Meeting Mode. Decision Memory search live on the backfilled history. Basic public portal with agendas, minutes, and votes.
 - **Weeks 11 to 12:** first live pilot meeting with briefings distributed to members. Collect measures. **Gate 2.**
@@ -373,7 +373,7 @@ Open source does not mean unfunded. A project that cities depend on must outlive
 
 ## What success looks like in 90 days
 
-- One Red Wing meeting where every member arrived having read the briefing, not the raw packet.
+- One pilot-city meeting where every member arrived having read the briefing, not the raw packet.
 - One decision found in Decision Memory that would otherwise have been re-litigated.
 - One motion tracked from vote to done.
 - One resident who got an answer the same week they wrote in.
@@ -385,25 +385,25 @@ Open source does not mean unfunded. A project that cities depend on must outlive
 
 Councils are public bodies. Their tools should be public too. The same pains repeat in every council chamber on the planet, so the fix should be built once and shared everywhere. Any council can download it, run it on its own server, and improve it. Contributors are welcome: civic tech volunteers, students, other cities. The foundation (license, stack, governance, roadmap) is in FOUNDATION.md in this folder.
 
-## Why Red Wing first
+## Why a small city first
 
-Red Wing is a real council with real packets and real meetings, not a demo. Building with Red Wing means building against real pain from week one. If it works for a council of this size, it works for thousands of towns just like it.
+The pilot city is a real council with real packets and real meetings, not a demo. Building with a town of about 16,000 means building against real pain from week one: part-time members with day jobs, a clerk’s office that does everything, no IT department, and no budget for enterprise software. If it works there, it works for thousands of towns just like it.
 
 ## Decisions, with recommendations
 
 1. **Name (decide in week 1, renaming gets costlier every week).** The three docs disagree: MaiCity here, OpenGavel in FOUNDATION.md and README.md. Considerations: OpenGavel reads civic but "gavel" is an American image, and a GitHub project (Sinforge/OpenGavel) already uses it in another space. MaiCity ties to your Mai naming, which is good for your portfolio but reads as a personal brand to a stranger, and a project meant for any council on earth benefits from a name that stays neutral if the project later moves to a fiscal host. Whichever you pick, run a quick trademark and domain check, and test it with three clerks. Then update all three docs to match.
 2. **License: Apache 2.0.** Maximum adoption, patent grant, friendly to cities and vendors, and it matches Kubona. The risk is a vendor taking the code closed. Answer that risk with a trademark policy and a hosted offering, not a stricter license. If you ever prefer AGPL-3.0, choose before the first outside contribution. Use a DCO from the first outside PR either way.
 3. **Repo home.** Start at mainza-ai for speed. Move to a neutral org or fiscal host once there are outside maintainers and a pilot city. Say so in the governance doc now.
-4. **First pilot: Red Wing, via Melissa Hill.** Plan B in place: build on public packets now and approach a second city if no reply in two weeks.
+4. **First pilot: a small city (about 16,000 people), clerk first.** Plan B in place: build on public packets now and approach a second similar city if no reply in two weeks.
 5. **New: AI default.** Ship Mode A (hosted API with the council's own key) as the easiest start, document Mode B (local) and Mode C (no AI) from day one.
 6. **New: legal reviewer.** Identify the city attorney contact and a League of Minnesota Cities contact before Phase 2.
-7. **New: first importer.** Learn which agenda platform Red Wing uses and build that importer only if the pilot needs it.
+7. **New: first importer.** Learn which agenda platform the pilot city uses and build that importer only if the pilot needs it.
 
 ## Next seven days
 
 1. Pick the name and license. Update plan, FOUNDATION, and README so they agree.
 2. Create the repo with CI, Code of Conduct, Security policy, and the README quick start.
-3. Download 15 to 20 public council packets, including several from Red Wing, and a few that are scans.
+3. Download 15 to 20 public council packets from small cities like the pilot archetype, including a few that are scans.
 4. Build the command line spike: PDF in, cited briefing out. Write the first ten evaluation questions with answers checked by hand.
 5. Email the clerk first. One paragraph and one sample briefing from a past public packet.
 6. Write the one page pilot agreement.

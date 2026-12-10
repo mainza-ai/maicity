@@ -11,7 +11,7 @@ Every city council on earth should be able to run better meetings for free. MaiC
 - Councils are public bodies. Their tools should be public too.
 - Small cities cannot afford enterprise civic software. The tool must run on a five dollar VPS.
 - The same problems repeat in every council chamber on the planet: giant packets, lost memory, motions that vanish after the vote. Solve once, share everywhere.
-- Red Wing is the first deployment, not the only one. Build for Red Wing, design for everywhere.
+- The first deployment is a small pilot city (about 16,000 people, part-time council, one clerk’s office), not the only one. Build for that town, design for everywhere.
 
 ## License: Apache 2.0 (recommended)
 
@@ -69,7 +69,7 @@ maicity/
 - Maintainer ladder: contributor, reviewer, maintainer. Earned by doing the work.
 - Public roadmap in the repo. Good first issues labeled. No drive-by PRs without tests.
 - Code of Conduct and Security policy before the first public commit.
-- Red Wing is the pilot partner. The first deployment is a real council, not a demo.
+- The pilot partner is a small city like the one above. The first deployment is a real council, not a demo.
 
 ## Demo data
 
@@ -92,4 +92,4 @@ maicity/
 1. Name: **decided — MaiCity** (this repo). Still open: trademark/domain check and testing with three clerks, per plan.md decision 1. The abandoned working name OpenGavel collided with Sinforge/OpenGavel (a blockchain auction platform, different space).
 2. License: **decided — Apache 2.0** (see LICENSE).
 3. Repo home: **decided for now — mainza-ai/maicity**; revisit a neutral org/fiscal host once there are outside maintainers (plan.md decision 3).
-4. First pilot: Red Wing, via Melissa Hill, once she replies.
+4. First pilot: a small city of about 16,000 (part-time council, clerk-led office) — approach the clerk first, via the clerk’s professional network if no direct introduction lands.
