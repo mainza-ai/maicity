@@ -75,3 +75,6 @@ User directive: for branding reasons the old town name doesn't stay; "MaiCity" w
 
 ## [2026-12-12] ingest | Brand assets placed — logo integrated
 User placed `assets/` (milimo_logo.png master + favicon_io set: ico/16/32/apple-touch/android 192+512 — the white/cyan “m” mark on black, same as the repo avatar). Wired in: full favicon set + apple-touch-icon in app head, 192px mark as header brand tile beside the wordmark (⚖️ emoji removed), master logo centered in README masthead. .DS_Store files remain gitignored.
+
+## [2026-12-12] ingest | AI engine settings — plug in any LLM
+docs/LLM.md: one OpenAI-compatible contract (base_url+key+model), capability probing, Modes none/local/hosted with egress honesty, maximization levers (town-soul prompt, budgeted observations, Ledger tool-calling, structured briefings, streaming, eval-gated switching, fallbacks, governors). App gains AI Engine panel: mode cards, Ollama/hosted presets, capability toggles, real test-connection probe (local /models, hosted chat ping, CORS-honest errors), device-only persistence, header engine pill + powered-by on Packet Copilot — wiki/concepts/llm-engine.md.

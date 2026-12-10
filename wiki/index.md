@@ -27,6 +27,7 @@
 - [concepts/city-building.md](concepts/city-building.md) — SimCity corrected: real assets/requests/skills expand town capacity block by block
 - [concepts/maps.md](concepts/maps.md) — own-data-first cartography: MapLibre+PMTiles+PostGIS parcels; Google 3D as governed enhancement
 - [concepts/free-forever.md](concepts/free-forever.md) — no pricing wall: core runs complete on a $5 VPS with zero paid APIs required; every meter audited to an optional enhancement
+- [concepts/llm-engine.md](concepts/llm-engine.md) — plug in any OpenAI-compatible LLM (local/hosted/none); capability probing, eval-gated switching, budgeted memory injection
 
 ## Entities
 

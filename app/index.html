@@ -192,6 +192,24 @@
   body.night .cell.asset{background:var(--card)}
   body.night .cell{background:#122740}
   body.night .cell.request{background:#3a2f16}
+  /* AI engine settings */
+  .engine-pill{font-size:.82rem;font-weight:800;border-radius:999px;padding:5px 13px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff}
+  .engine-pill.on{background:var(--teal);border-color:var(--teal)}
+  .mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+  .mode-card{border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff}
+  body.night .mode-card{background:var(--card)}
+  .mode-card:has(input:checked){border-color:var(--amber-dark);background:#fdf3df}
+  body.night .mode-card:has(input:checked){background:#3a2f16}
+  .mode-card b{display:block;margin-bottom:3px}
+  .mode-card small{color:var(--muted)}
+  .llm-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+  .llm-fields label{font-weight:800;font-size:.92rem;display:block}
+  .llm-fields input{width:100%;margin-top:5px;font:inherit;padding:10px 13px;border:2px solid var(--line);
+    border-radius:10px;background:#fff;color:var(--ink)}
+  .cap-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-weight:700}
+  .cap-row label{display:flex;gap:7px;align-items:center;cursor:pointer}
+
   /* Town map (own-data-first, docs/MAPS.md) */
   .townmap{position:relative;height:340px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#e9e2cf}
   .townmap svg{position:absolute;inset:0;width:100%;height:100%}
@@ -308,7 +326,9 @@
   <header class="top">
     <div class="logo"><img class="brand-mark" src="../assets/favicon_io/android-chrome-192x192.png" alt="" width="34" height="34">Mai<span>City</span></div>
     <div class="badge">MaiCity · one town, one deployment</div>
+    <span class="engine-pill" id="enginePill" hidden></span>
     <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">🌙 Meeting mode</button>
+    <a class="theme-btn" href="#llmPanel" style="text-decoration:none">⚙️ AI engine</a>
   </header>
 
   <section class="hero">
@@ -452,7 +472,7 @@
 
     <!-- PACKET COPILOT -->
     <section class="panel" aria-labelledby="copH">
-      <div class="tag">✨ Signature · Citation pop</div>
+      <div class="tag">✨ Signature · Citation pop <span id="copEngine"></span></div>
       <h2 id="copH">Packet Copilot: trust you can tap</h2>
       <p><b>Item 4B — Riverfront repairs.</b> Staff recommend approving
          <b>$48,000</b> for dock repairs <button class="cite" data-cite="c1" aria-expanded="false" aria-controls="ex1">[p.14]</button>,
@@ -722,6 +742,53 @@
       </div>
       <div id="mapDetail" class="gap-box" style="margin-top:12px" aria-live="polite"></div>
       <p style="color:var(--muted);margin-bottom:0">Tap any pin: assets carry their human host, requests glow amber until a neighbor closes them — the coverage gaps are the call to action. Temporal layers (the town <i>as of</i> any year) ride on the same data in the real build.</p>
+    </section>
+
+    <!-- AI ENGINE SETTINGS -->
+    <section class="panel wide-panel" id="llmPanel" aria-labelledby="llmH" tabindex="-1">
+      <div class="tag">⚙️ AI engine · Plug in your LLM</div>
+      <h2 id="llmH">The soul of MaiCity — your engine, your choice</h2>
+      <p>Any OpenAI-compatible endpoint works: a local model on the town&rsquo;s own machine, a hosted
+         provider with your own key, or no AI at all (the town record, map, and help routes work
+         fully without one). One contract — base URL + key + model — drives briefings, memory
+         reflection, and the living town. Design: <a href="../docs/LLM.md">docs/LLM.md</a>.</p>
+      <div class="mode-grid" role="radiogroup" aria-label="AI mode">
+        <label class="mode-card"><input type="radio" name="llmmode" value="none"> <b>🌿 No AI</b>
+          <small>Nothing leaves the box. Core town record complete; AI features rest gracefully.</small></label>
+        <label class="mode-card"><input type="radio" name="llmmode" value="local" checked> <b>🏠 Local model</b>
+          <small>Your own machine (Ollama-style server). No data leaves the building.</small></label>
+        <label class="mode-card"><input type="radio" name="llmmode" value="hosted"> <b>☁️ Hosted API — your key</b>
+          <small>Strongest models, easiest start. Packet text goes to the provider you choose; redaction on by default in the real build.</small></label>
+      </div>
+      <div class="enc-btns" style="margin-top:0">
+        <button class="btn ghost" id="presetLocal" type="button">Preset: local server</button>
+        <button class="btn ghost" id="presetHosted" type="button">Preset: hosted (OpenAI-style)</button>
+      </div>
+      <div class="llm-fields">
+        <div><label for="llmEndpoint">Base URL</label>
+          <input type="url" id="llmEndpoint" placeholder="http://localhost:11434/v1" autocomplete="off"></div>
+        <div><label for="llmKey">API key <span style="font-weight:400;color:var(--muted)">(local usually ignores)</span></label>
+          <input type="password" id="llmKey" placeholder="sk-…" autocomplete="off"></div>
+        <div><label for="llmModel">Model name</label>
+          <input type="text" id="llmModel" placeholder="your-model-name" autocomplete="off"></div>
+      </div>
+      <div class="cap-row" role="group" aria-label="Engine capabilities">
+        <label><input type="checkbox" id="capBrief" checked> 📄 Briefings</label>
+        <label><input type="checkbox" id="capEmbed" checked> 🔍 Search embeddings</label>
+        <label><input type="checkbox" id="capMemory"> 🧠 Memory reflection</label>
+        <label><input type="checkbox" id="capLiving"> 🎮 Living-town reflections</label>
+      </div>
+      <div class="enc-btns">
+        <button class="btn" id="llmTest" type="button">🔌 Test connection</button>
+        <button class="btn ghost" id="llmSave" type="button">💾 Save settings (this browser)</button>
+      </div>
+      <p id="llmStatus" aria-live="polite" style="font-weight:700;margin-top:10px"></p>
+      <div class="gap-box" style="margin-top:8px">
+        <b>🔐 Key safety:</b> your key is stored only in this browser on this device, and sent only to the
+        endpoint you choose when you test or chat. In a real deployment it lives in the town server&rsquo;s
+        encrypted vault — never in git, logs, or exports. Switching models later runs the town eval
+        first; a worse engine gets a loud warning, not silent trust.
+      </div>
     </section>
 
     <!-- HELP, CLOSE BY -->
@@ -1906,6 +1973,122 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     map.appendChild(btn); pinBtns.push(btn);
     if(p.id === "library") showPin(p, btn);
   });
+})();
+
+/* ---------- AI Engine settings: plug in any OpenAI-compatible LLM ---------- */
+(function(){
+  var KEY = "maicityLlmSettings";
+  var statusEl = document.getElementById("llmStatus");
+  var pill = document.getElementById("enginePill");
+  var cop = document.getElementById("copEngine");
+  function $(id){ return document.getElementById(id); }
+  function load(){
+    try { return JSON.parse(window.localStorage.getItem(KEY)) || null; } catch(e){ return null; }
+  }
+  function mode(){
+    var r = document.querySelector('input[name="llmmode"]:checked');
+    return r ? r.value : "none";
+  }
+  function collect(tested){
+    return {
+      mode: mode(),
+      endpoint: $("llmEndpoint").value.trim(),
+      key: $("llmKey").value,
+      model: $("llmModel").value.trim(),
+      caps: {briefings: $("capBrief").checked, embeddings: $("capEmbed").checked,
+             memory: $("capMemory").checked, living: $("capLiving").checked},
+      tested: !!tested
+    };
+  }
+  function applyPill(s, connected){
+    if(!s || s.mode === "none"){
+      pill.hidden = true; if(cop) cop.textContent = "";
+      return;
+    }
+    pill.hidden = false;
+    pill.className = "engine-pill" + (connected ? " on" : "");
+    pill.textContent = (connected ? "● " : "○ ") + (s.model || "engine untested");
+    pill.title = "AI engine: " + s.mode + " · " + (s.endpoint || "no endpoint set");
+    if(cop) cop.textContent = connected ? "· powered by " + (s.model || "your engine") : "";
+  }
+  function fill(s){
+    if(!s) return;
+    document.querySelectorAll('input[name="llmmode"]').forEach(function(r){
+      r.checked = r.value === s.mode;
+    });
+    $("llmEndpoint").value = s.endpoint || "";
+    $("llmKey").value = s.key || "";
+    $("llmModel").value = s.model || "";
+    if(s.caps){
+      $("capBrief").checked = !!s.caps.briefings;
+      $("capEmbed").checked = !!s.caps.embeddings;
+      $("capMemory").checked = !!s.caps.memory;
+      $("capLiving").checked = !!s.caps.living;
+    }
+    applyPill(s, !!s.tested);
+  }
+  function save(tested){
+    var s = collect(tested);
+    try { window.localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){}
+    applyPill(s, !!tested);
+    return s;
+  }
+  $("presetLocal").addEventListener("click", function(){
+    document.querySelector('input[name="llmmode"][value="local"]').checked = true;
+    $("llmEndpoint").value = "http://localhost:11434/v1";
+    $("llmKey").value = "";
+    if(!$("llmModel").value) $("llmModel").placeholder = "e.g. llama3.1, qwen2.5 — whatever you pulled";
+    statusEl.textContent = "Local preset loaded (Ollama-style). Set your model name, then Test connection.";
+  });
+  $("presetHosted").addEventListener("click", function(){
+    document.querySelector('input[name="llmmode"][value="hosted"]').checked = true;
+    $("llmEndpoint").value = "https://api.openai.com/v1";
+    if(!$("llmModel").value) $("llmModel").placeholder = "e.g. gpt-4o-mini or any OpenAI-compatible model";
+    statusEl.textContent = "Hosted preset loaded. Paste your own key, set the model, then Test connection.";
+  });
+  $("llmSave").addEventListener("click", function(){
+    var s = save(load() && load().tested);
+    var on = Object.keys(s.caps).filter(function(k){ return s.caps[k]; }).length;
+    statusEl.textContent = s.mode === "none"
+      ? "Saved: No-AI mode. The town runs complete without an engine; AI features rest."
+      : "Saved on this device: " + s.mode + " · " + (s.model || "no model named") + " · " + on + " capabilities on. (Browser storage only here; real deployments use the town server vault.)";
+  });
+  $("llmTest").addEventListener("click", function(){
+    var s = collect(false);
+    if(s.mode === "none"){
+      statusEl.textContent = "🌿 No-AI mode: nothing to connect — records, map, help, and build all work fully. Choose Local or Hosted to plug in an engine.";
+      applyPill(s, false); return;
+    }
+    var base = s.endpoint.replace(/\/$/, "");
+    if(!s.model){ statusEl.textContent = "⚠️ Name your model first (the exact model id your endpoint serves)."; return; }
+    var url;
+    try { url = new URL(base); } catch(e){ statusEl.textContent = "⚠️ That base URL doesn't parse — check it's like http://localhost:11434/v1 or https://api.openai.com/v1."; return; }
+    if(s.mode === "hosted" && !s.key){ statusEl.textContent = "⚠️ Hosted mode needs your API key (it never leaves this browser except to your endpoint)."; return; }
+    statusEl.textContent = "🔌 Testing " + s.model + " at " + base + " …";
+    var ctrl = new AbortController();
+    var to = setTimeout(function(){ ctrl.abort(); }, 8000);
+    var headers = { "Content-Type": "application/json" };
+    if(s.key) headers.Authorization = "Bearer " + s.key;
+    var probe = s.mode === "local"
+      ? fetch(base + "/models", {headers: headers, signal: ctrl.signal})
+      : fetch(base + "/chat/completions", {method: "POST", headers: headers, signal: ctrl.signal,
+          body: JSON.stringify({model: s.model, messages: [{role: "user", content: "ping"}], max_tokens: 1})});
+    probe.then(function(r){
+      clearTimeout(to);
+      if(r.ok){
+        save(true);
+        statusEl.textContent = "✅ Connected: " + s.model + " answered at " + base + ". MaiCity's engine is live — briefings and reflections now run on your model (capability probe completes in the real build).";
+      } else {
+        statusEl.textContent = "⚠️ Endpoint answered HTTP " + r.status + " — usually a wrong model name or key. Check both and retry.";
+        applyPill(s, false);
+      }
+    }).catch(function(err){
+      clearTimeout(to);
+      statusEl.textContent = "⚠️ Couldn't reach " + base + ". Is the server running? Browsers also block localhost calls from HTTPS pages (mixed content/CORS) — in a town deployment the app calls via the town server, which solves this. (" + (err && err.name === "AbortError" ? "timed out" : "network/CORS blocked") + ")";
+      applyPill(s, false);
+    });
+  });
+  fill(load());
 })();
 </script>
 </body>

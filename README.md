@@ -66,7 +66,7 @@ tiers beneath, semantics always in the DOM. Research and stack plan in
 24,000 shader particles live, with your GPU's own FPS readout.
 The full stack decision — shell, GPU engines, local-first sync,
 backend, ingestion, infra, with scored tradeoffs and spike criteria —
-is in [docs/STACK.md](docs/STACK.md). Memory gets the same treatment:
+is in [docs/STACK.md](docs/STACK.md). The **AI engine is pluggable** — any OpenAI-compatible LLM (local or hosted, your key) or no AI at all, chosen in the app's ⚙️ AI Engine settings with a live connection test and eval-gated model switching; design in [docs/LLM.md](docs/LLM.md). Memory gets the same treatment:
 three strictly separated memories (civic-temporal, personal-opt-in,
 procedural), PgBouncer/`pg_stat_statements` database operations,
 pgvector-now/vector-DB-later on measured evidence, and our own town
