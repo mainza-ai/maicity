@@ -12,7 +12,7 @@
 
 | Layer | Choice (default) | Why, in one line |
 |---|---|---|
-| App shell | **Next.js (React) PWA**, GPU canvas as an imperative island | Team experience + ecosystem; DOM semantics/a11y/print are the product's durability |
+| App shell | **Next.js (React) PWA**, GPU canvas as an imperative island — **mobile-first** (phone portrait canonical, bottom thumb-nav; docs/MOBILE.md) | Team experience + ecosystem; DOM semantics/a11y/print are the product's durability; most residents' primary computer is a phone |
 | GPU rendering | **PixiJS v8** (WebGPU→WebGL2→Canvas auto-detect) + raw WebGPU/WGSL compute escape hatch | One codebase, three tiers; bundles + ParticleContainer + compute (§2) |
 | Micro-motion vectors | **Rive** where crafted UI motion earns it | GPU triangle-patch renderer, every platform |
 | 3D (later bet only) | Three.js WebGPU renderer | Only when decision nebulae are approved — not before |

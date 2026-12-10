@@ -108,6 +108,7 @@ start there.
 - No lock-in. Full export at any time.
 - **Free forever, no pricing wall.** The whole software is Apache-2.0 and runs core-complete with no account, no credit card, and no paid APIs required — every metered service (maps, hosting, models) is an optional enhancement with a documented free self-hosted path. See [docs/FREE.md](docs/FREE.md).
 - Cheap to run. One command, five dollar VPS.
+- **Mobile-first.** Most residents' primary computer is a phone — phone portrait is the canonical layout (bottom thumb-nav, 44px targets, offline town pack), larger screens expand it. See [docs/MOBILE.md](docs/MOBILE.md).
 - AI is optional and local-first capable. No council data leaves the instance unless that council chooses a hosted model.
 - Accessible (WCAG 2.2 AA) and built for translation from day one.
 

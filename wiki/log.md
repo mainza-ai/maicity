@@ -78,3 +78,6 @@ User placed `assets/` (milimo_logo.png master + favicon_io set: ico/16/32/apple-
 
 ## [2026-12-12] ingest | AI engine settings — plug in any LLM
 docs/LLM.md: one OpenAI-compatible contract (base_url+key+model), capability probing, Modes none/local/hosted with egress honesty, maximization levers (town-soul prompt, budgeted observations, Ledger tool-calling, structured briefings, streaming, eval-gated switching, fallbacks, governors). App gains AI Engine panel: mode cards, Ollama/hosted presets, capability toggles, real test-connection probe (local /models, hosted chat ping, CORS-honest errors), device-only persistence, header engine pill + powered-by on Packet Copilot — wiki/concepts/llm-engine.md.
+
+## [2026-12-12] decision | Mobile-first framing — phone portrait is canonical
+User directive: most people are mobile-first; frame/target the entire application for a mobile audience. docs/MOBILE.md doctrine (reference low-end Android, bottom thumb-nav, 44px targets, offline/data budgets, test matrix). App gains ≤640px layer: compact header, 2-up doors/steps, shorter canvases/map, 44px targets + 16px inputs, safe-area padding, fixed bottom nav (Home/Doors/Map/Build/Help) replacing the floating Help button on phones, theme-color meta — wiki/concepts/mobile-first.md.

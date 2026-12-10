@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10233f">
 <link rel="icon" href="../assets/favicon_io/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon_io/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon_io/favicon-16x16.png">
@@ -318,10 +319,35 @@
   footer{color:var(--muted);text-align:center;padding:26px 10px 0;font-size:.9rem}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:560px){ .stamp{position:static;display:inline-block;margin-bottom:8px} }
+
+  /* MOBILE-FIRST (docs/MOBILE.md): phone portrait is the canonical layout */
+  #mobileNav{display:none}
+  @media (max-width:640px){
+    body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+    .badge{display:none}
+    header.top{padding:12px 16px}
+    .hero{padding:20px 20px 64px}
+    .doors,.panel{padding:16px}
+    .door{flex:1 1 42%;min-height:48px}
+    .step{flex:1 1 42%}
+    .btn,.hcat,.chip,.follow-btn,.help-btn,.done-btn,.trad-chip,.nchip{min-height:44px}
+    input[type=search],input[type=text],input[type=url],input[type=password]{min-height:44px;font-size:16px}
+    #constCanvas{height:250px}
+    #gpuCanvas{height:170px}
+    .townmap{height:270px}
+    .build-grid{grid-template-columns:repeat(4,1fr)}
+    #helpFab{display:none}
+    #mobileNav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;
+      background:rgba(13,24,38,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.18);
+      padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    #mobileNav a{color:#dbe6f5;text-decoration:none;text-align:center;font-size:1.15rem;padding:6px 2px 2px;line-height:1.25}
+    #mobileNav a span{display:block;font-size:.72rem;font-weight:700}
+    #mobileNav a:active{color:var(--amber)}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
 
   <header class="top">
     <div class="logo"><img class="brand-mark" src="../assets/favicon_io/android-chrome-192x192.png" alt="" width="34" height="34">Mai<span>City</span></div>
@@ -360,7 +386,7 @@
   </section>
 
   <!-- FIVE DOORS -->
-  <section class="doors" aria-labelledby="doorsH">
+  <section class="doors" id="doorsPanel" aria-labelledby="doorsH">
     <h2 id="doorsH">🚪 Pick your door — same town, same record</h2>
     <p style="color:var(--muted);margin:.2em 0">Each person in the room has a different job and a different fear. MaiCity meets them at their door.</p>
     <div class="door-row" role="group" aria-label="Choose a persona">
@@ -684,7 +710,7 @@
     </section>
 
     <!-- BUILD THE TOWN TOGETHER -->
-    <section class="panel wide-panel" aria-labelledby="buildH">
+    <section class="panel wide-panel" id="buildPanel" aria-labelledby="buildH">
       <div class="tag">🏗️ Build together · Real capacity, block by block</div>
       <h2 id="buildH">Expand MaiCity — with things that stay built</h2>
       <p>Think SimCity, corrected: this isn&rsquo;t a game. Every block you place is a <b>real verb</b> —
@@ -874,6 +900,13 @@
   </footer>
 </div>
 <a id="helpFab" href="#helpPanel" aria-label="Get help — jump to Help, close by">💛 Help</a>
+<nav id="mobileNav" aria-label="Main">
+  <a href="#top">🏠<span>Home</span></a>
+  <a href="#doorsPanel">🚪<span>Doors</span></a>
+  <a href="#townMap">🗺️<span>Map</span></a>
+  <a href="#buildPanel">🏗️<span>Build</span></a>
+  <a href="#helpPanel">💛<span>Help</span></a>
+</nav>
 
 <script>
 "use strict";
