@@ -31,6 +31,11 @@ working concept prototype at [`prototype/index.html`](prototype/index.html)
 (open it in a browser; no server needed): five doors in, one council week,
 a gavel stamp that writes to the same mock Ledger everywhere.
 
+For the social layer — a civic social network where the graph is made of
+motions, places, and questions (not followers), every role gets a unique
+home, norms are designed rather than hoped for, and a Civic Passport
+rewards doing the loop — see [docs/SOCIAL.md](docs/SOCIAL.md).
+
 ## Principles
 
 - One city, one deployment. Each council owns its own instance and its own data.

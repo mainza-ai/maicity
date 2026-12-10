@@ -127,6 +127,18 @@
   .try-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .chip{border:1px solid var(--teal);color:var(--teal-dark);background:#eef7f7;border-radius:999px;
     padding:4px 12px;cursor:pointer;font-weight:700;font-size:.88rem}
+  /* Civic Passport + social graph */
+  .passport{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+  .pstamp{border:2px dashed var(--line);border-radius:14px;padding:12px 8px;text-align:center;color:var(--muted);background:#fff}
+  .pstamp .em{font-size:1.5rem;display:block}
+  .pstamp.earned{border:2px solid var(--amber-dark);background:#fdf3df;color:var(--ink);font-weight:800}
+  .follow-btn{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;
+    padding:8px 16px;font-weight:800;cursor:pointer;margin:4px 4px 4px 0}
+  .follow-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .help-btn{border:2px solid var(--teal);background:#fff;color:var(--teal-dark);border-radius:999px;
+    font-weight:800;padding:4px 12px;cursor:pointer;white-space:nowrap}
+  .ask-row{display:flex;gap:10px;margin-top:10px}
+  .ask-row input{flex:1}
   footer{color:var(--muted);text-align:center;padding:26px 10px 0;font-size:.9rem}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:560px){ .stamp{position:static;display:inline-block;margin-bottom:8px} }
@@ -267,6 +279,48 @@
          parcel on <b>Parcel Lens</b> to see zoning, permits, and council history for one property.</p>
       <div class="gap-box">🌍 Every page: keyboard navigable, screen-reader friendly,
          translatable — WCAG 2.2 AA from the first screen, not as a retrofit.</div>
+    </section>
+
+    <!-- CIVIC PASSPORT -->
+    <section class="panel" aria-labelledby="passH">
+      <div class="tag">🎟️ Signature · Civic Passport</div>
+      <h2 id="passH">Collect stamps by doing the week</h2>
+      <p>Stamps celebrate <em>exploration and contribution</em> — never positions taken, never popularity.
+         Yours is private by default. Earn all <b>7</b> by walking the whole loop:</p>
+      <p class="tally" id="passportCount" aria-live="polite">0 of 7 stamps</p>
+      <div class="passport" id="passport">
+        <div class="pstamp" data-stamp="door"><span class="em">🚪</span>Walk a door</div>
+        <div class="pstamp" data-stamp="cite"><span class="em">🔍</span>Pop a citation</div>
+        <div class="pstamp" data-stamp="vote"><span class="em">🔨</span>Call a vote</div>
+        <div class="pstamp" data-stamp="search"><span class="em">⏳</span>Ask the past</div>
+        <div class="pstamp" data-stamp="budget"><span class="em">⚖️</span>Tip the seesaw</div>
+        <div class="pstamp" data-stamp="mission"><span class="em">✅</span>Close a mission</div>
+        <div class="pstamp" data-stamp="ask"><span class="em">🙋</span>Ask your city</div>
+      </div>
+    </section>
+
+    <!-- CITY SOCIAL GRAPH -->
+    <section class="panel" aria-labelledby="socH">
+      <div class="tag">🌐 Signature · City social graph</div>
+      <h2 id="socH">Follow promises, not influencers</h2>
+      <p id="cityHome" aria-live="polite"><b>Your city home (member):</b> your docket, what you voted for that's overdue, and the packet runway.</p>
+      <p style="color:var(--muted)">Edges in this graph point at <b>motions, places, and questions</b> — not people. No follower counts of worth, no feed ranking outrage.</p>
+      <div role="group" aria-label="Follow civic objects">
+        <button class="follow-btn" data-base="128" aria-pressed="false">＋ Riverfront repairs · <span>128 following</span></button>
+        <button class="follow-btn" data-base="64" aria-pressed="false">＋ Elm St resurfacing · <span>64 following</span></button>
+        <button class="follow-btn" data-base="212" aria-pressed="false">＋ Library hours pilot · <span>212 following</span></button>
+      </div>
+      <h3 style="margin:16px 0 4px">Community board — ask once, answered for everyone</h3>
+      <form class="ask-row" id="askForm">
+        <label class="sr-only" for="askInput">Ask your city a question</label>
+        <input type="search" id="askInput" placeholder="e.g. When does Elm St paving start?" autocomplete="off">
+        <button class="btn" type="submit">Ask 🙋</button>
+      </form>
+      <ul class="ledger-list" id="boardList">
+        <li><div class="mission"><div><b>Q: When does overnight street sweeping resume?</b><br><span class="when">Resident · Elm St</span> — <b>Answered by Public Works:</b> April 1, weather permitting. <span class="when">(Same answer merged for 4 duplicate asks.)</span></div><button class="help-btn" type="button">Helpful · <span>23</span></button></div></li>
+        <li><div class="mission"><div><b>Q: Why is the riverfront timeline missing from the briefing?</b><br><span class="when">Member Alvarez · Item 4B</span> — the appendix scan was unreadable; staff re-uploading. Honest gap, tracked.</div><button class="help-btn" type="button">Helpful · <span>11</span></button></div></li>
+      </ul>
+      <p style="color:var(--muted);margin-bottom:0">Questions route to a desk with a due date; answers publish to everyone. “Me too” merges duplicates instead of piling on — that&rsquo;s the norm, built in.</p>
     </section>
 
   </div>
@@ -442,6 +496,84 @@ function renderBudget(){
 }
 range.addEventListener("input", renderBudget);
 renderBudget();
+
+/* ---------- Civic Passport: stamps earned by doing ---------- */
+var earnedStamps = {};
+function earn(key){
+  if(earnedStamps[key]) return; earnedStamps[key] = true;
+  var el = document.querySelector('[data-stamp="'+key+'"]');
+  if(el) el.classList.add("earned");
+  var n = Object.keys(earnedStamps).length;
+  document.getElementById("passportCount").textContent =
+    n + " of 7 stamps" + (n === 7 ? " — full loop! 🏛️ You prepared, met, decided, followed through, and reported." : "");
+}
+
+/* ---------- Perspective-unique city homes ---------- */
+var homes = {
+  member: "Your city home (member): your docket, what you voted for that's overdue, and the packet runway.",
+  clerk: "Your city home (clerk): packet assembling, notice deadlines lit amber→red, and these questions awaiting a desk.",
+  staff: "Your city home (staff): questions routed to your desk, due dates attached, answers credited to you.",
+  resident: "Your city home (resident): your street, your parcel, your member's record — and your unanswered questions, front and center.",
+  press: "Your city home (press): what changed since last meeting, exportable record, every claim linked."
+};
+function updateHome(key){
+  var el = document.getElementById("cityHome");
+  if(el && homes[key]) el.textContent = homes[key];
+}
+updateHome("member");
+doorBtns.forEach(function(b){
+  b.addEventListener("click", function(){ updateHome(b.dataset.door); earn("door"); });
+});
+
+/* Stamp hooks into the other signature interactions */
+document.querySelectorAll(".cite").forEach(function(btn){
+  btn.addEventListener("click", function(){ earn("cite"); });
+});
+document.getElementById("voteBtn").addEventListener("click", function(){ earn("vote"); });
+memSearch.addEventListener("input", function(){ if(this.value.trim().length >= 3) earn("search"); });
+range.addEventListener("input", function(){ if(Number(this.value) > 0) earn("budget"); });
+misList.addEventListener("click", function(e){
+  var btn = e.target.closest(".done-btn");
+  if(btn && btn.getAttribute("aria-pressed") === "true") earn("mission");
+});
+
+/* ---------- Follow civic objects ---------- */
+document.querySelectorAll(".follow-btn").forEach(function(btn){
+  var base = Number(btn.dataset.base);
+  var label = btn.querySelector("span");
+  btn.addEventListener("click", function(){
+    var on = btn.getAttribute("aria-pressed") !== "true";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    label.textContent = (base + (on ? 1 : 0)) + " following";
+  });
+});
+
+/* ---------- Community board: ask + helpful ---------- */
+var boardList = document.getElementById("boardList");
+document.getElementById("askForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var input = document.getElementById("askInput");
+  var q = input.value.trim(); if(!q) return;
+  var li = document.createElement("li");
+  var wrap = document.createElement("div"); wrap.className = "mission";
+  var left = document.createElement("div");
+  var b = document.createElement("b"); b.textContent = "Q: " + q;
+  var meta = document.createElement("br");
+  var span = document.createElement("span"); span.className = "when";
+  span.textContent = "You · just now — routed to the clerk's desk, due in 5 working days.";
+  left.appendChild(b); left.appendChild(meta); left.appendChild(span);
+  var help = document.createElement("button");
+  help.type = "button"; help.className = "help-btn";
+  help.innerHTML = "Helpful · <span>0</span>";
+  wrap.appendChild(left); wrap.appendChild(help); li.appendChild(wrap);
+  boardList.insertBefore(li, boardList.firstChild);
+  input.value = ""; earn("ask");
+});
+boardList.addEventListener("click", function(e){
+  var btn = e.target.closest(".help-btn"); if(!btn) return;
+  var span = btn.querySelector("span");
+  span.textContent = String(Number(span.textContent) + 1);
+});
 </script>
 </body>
 </html>
