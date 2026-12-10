@@ -72,7 +72,10 @@ simulation layer (Demo City agents with routines, moods, and finite
 host energy; seasons; emergent town events) makes the community feel
 alive — as a labeled sandbox mirror that never touches the official
 record. See [docs/LIVING.md](docs/LIVING.md) and wake the town in the
-prototype.
+prototype. And the point of the mirror is real building: residents add
+assets, post needs, offer skills, and show up — expanding the town's
+actual Welcome/Care/Knowledge/Commons capacity block by block. See
+[docs/BUILD.md](docs/BUILD.md) and the Build panel in the prototype.
 
 And spirituality — church, prayer, and the sacred are core to genuine
 connection for many neighbors, so the app makes careful room for them:

@@ -176,6 +176,17 @@
   .meter .e{background:var(--teal)}
   .sim-stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-weight:800}
   .sim-stats span{font-weight:400;color:var(--muted)}
+  /* Build the town together */
+  .build-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+  @media (max-width:560px){ .build-grid{grid-template-columns:repeat(4,1fr)} }
+  .cell{aspect-ratio:1.12;border:1px solid var(--line);background:var(--paper);border-radius:12px;
+    cursor:pointer;font-size:1.3rem;color:var(--ink);transition:transform .12s ease,border-color .12s ease}
+  .cell:hover{transform:translateY(-2px);border-color:var(--amber-dark)}
+  .cell.asset{background:#fff}
+  .cell.request{background:#fdeeda;border-color:var(--amber-dark)}
+  body.night .cell.asset{background:var(--card)}
+  body.night .cell{background:#122740}
+  body.night .cell.request{background:#3a2f16}
   .legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
   .legend span{font-size:.82rem;font-weight:800;border-radius:999px;padding:3px 12px;background:#fff;border:1px solid var(--line)}
   .legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
@@ -635,6 +646,37 @@
         <li style="color:var(--muted)">Demo City is asleep. Wake it — then watch who asks, who helps, who rests, and who spreads the news.</li>
       </ul>
       <p style="color:var(--muted);margin-bottom:0">The town waits when you leave — no streaks lost, no decay punishment. It only moves while you&rsquo;re here, tending it.</p>
+    </section>
+
+    <!-- BUILD THE TOWN TOGETHER -->
+    <section class="panel wide-panel" aria-labelledby="buildH">
+      <div class="tag">🏗️ Build together · Real capacity, block by block</div>
+      <h2 id="buildH">Expand Demo City — with things that stay built</h2>
+      <p>Think SimCity, corrected: this isn&rsquo;t a game. Every block you place is a <b>real verb</b> —
+         host something, stock something, show up for a neighbor. In the real town, each pin has a named
+         human behind it and each request gets closed by a person. The map below is a rehearsal of that
+         ledger: dark corners are where the town needs you most.</p>
+      <div id="capBars" aria-label="Town capacities">
+        <div class="trait"><b>Welcome capacity</b> <span id="capVal-welcome">–</span><div class="bar"><div class="fill" id="capFill-welcome" style="width:0%"></div></div></div>
+        <div class="trait"><b>Care coverage</b> <span id="capVal-care">–</span><div class="bar"><div class="fill" id="capFill-care" style="width:0%"></div></div></div>
+        <div class="trait"><b>Knowledge commons</b> <span id="capVal-knowledge">–</span><div class="bar"><div class="fill" id="capFill-knowledge" style="width:0%"></div></div></div>
+        <div class="trait"><b>Shared commons</b> <span id="capVal-commons">–</span><div class="bar"><div class="fill" id="capFill-commons" style="width:0%"></div></div></div>
+      </div>
+      <p style="margin:12px 0 4px"><b>1 · Choose what to build:</b></p>
+      <div class="trad-row" role="group" aria-label="Choose an asset to place">
+        <button class="trad-chip build-pick" data-asset="welcome" aria-pressed="true" type="button">🏡 Welcome host</button>
+        <button class="trad-chip build-pick" data-asset="fridge" aria-pressed="false" type="button">🥫 Community fridge</button>
+        <button class="trad-chip build-pick" data-asset="tools" aria-pressed="false" type="button">🧰 Tool library</button>
+        <button class="trad-chip build-pick" data-asset="bench" aria-pressed="false" type="button">🪑 Quiet bench</button>
+        <button class="trad-chip build-pick" data-asset="library" aria-pressed="false" type="button">📚 Little library</button>
+        <button class="trad-chip build-pick" data-asset="light" aria-pressed="false" type="button">💡 Streetlight crew</button>
+      </div>
+      <p style="margin:8px 0 0"><b>2 · Place it on a block</b> — or tap a glowing <b>request</b> to show up and close it.</p>
+      <div class="build-grid" id="buildGrid" role="group" aria-label="Demo City blocks"></div>
+      <ul class="ledger-list" id="buildFeed" aria-label="Contributions">
+        <li style="color:var(--muted)">Demo City currently: 1 welcome host, 1 quiet bench, 1 little library — and 3 open requests glowing amber. East Elm St is the darkest corner.</li>
+      </ul>
+      <p style="color:var(--muted);margin-bottom:0">In the real app every pin needs a named human behind it (hosts verify assets before they count toward capacity). Here, you&rsquo;re rehearsing being that human.</p>
     </section>
 
     <!-- HELP, CLOSE BY -->
@@ -1691,6 +1733,93 @@ document.querySelectorAll(".trad-chip").forEach(function(chip){
     earn("tend"); renderSim();
   });
   renderSim();
+})();
+
+/* ---------- Build the town together: real verbs, visible capacity ---------- */
+(function(){
+  var ASSETS = {
+    welcome:{icon:"🏡", label:"Welcome host", cap:"welcome"},
+    fridge:{icon:"🥫", label:"Community fridge", cap:"care"},
+    tools:{icon:"🧰", label:"Tool library", cap:"commons"},
+    bench:{icon:"🪑", label:"Quiet bench", cap:"care"},
+    library:{icon:"📚", label:"Little library", cap:"knowledge"},
+    light:{icon:"💡", label:"Streetlight crew", cap:"commons"},
+    help:{icon:"🤝", label:"Neighbor helped", cap:"care"}
+  };
+  var STREETS = ["Maple St","Elm St","River Rd","Library Ln"];
+  var cells = [];
+  for(var i = 0; i < 24; i++) cells.push({type:"empty", key:null});
+  function put(i, type, key, label){ cells[i] = {type:type, key:key, label:label}; }
+  put(2,  "asset",   "welcome", "Welcome host — Rosa holds the door");
+  put(9,  "asset",   "bench",   "Quiet bench — built by Dev's crew");
+  put(14, "asset",   "library", "Little library — June stocks it Sundays");
+  put(7,  "request", "help",    "Elm St sweeping help needed");
+  put(16, "request", "help",    "Ride to the clinic, Tuesday morning");
+  put(20, "request", "help",    "A letter needs translating (Spanish)");
+  var grid = document.getElementById("buildGrid");
+  var feed = document.getElementById("buildFeed");
+  var selectedAsset = "welcome";
+  function streetName(i){ return STREETS[Math.floor(i / 6)] + " " + ((i % 6) + 1) * 100; }
+  function feedSay(html){
+    var li = document.createElement("li"); li.innerHTML = html;
+    feed.prepend(li);
+    while(feed.children.length > 6) feed.removeChild(feed.lastChild);
+  }
+  function renderCaps(){
+    var base = {welcome:10, care:12, knowledge:14, commons:8};
+    var counts = {welcome:0, care:0, knowledge:0, commons:0};
+    cells.forEach(function(c){
+      if(c.type === "asset" && ASSETS[c.key]) counts[ASSETS[c.key].cap]++;
+    });
+    Object.keys(base).forEach(function(k){
+      var v = Math.min(100, base[k] + counts[k] * 16);
+      document.getElementById("capFill-" + k).style.width = v + "%";
+      document.getElementById("capVal-" + k).textContent = v + " / 100 (" + counts[k] + " placed)";
+    });
+  }
+  function renderGrid(){
+    grid.innerHTML = "";
+    cells.forEach(function(c, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cell" + (c.type !== "empty" ? " " + c.type : "");
+      btn.textContent = c.type === "empty" ? "" : ASSETS[c.key].icon;
+      btn.setAttribute("aria-label",
+        c.type === "empty" ? streetName(i) + ", empty block — place " + ASSETS[selectedAsset].label :
+        c.type === "request" ? streetName(i) + ", request: " + c.label + " — tap to show up" :
+        streetName(i) + ", " + c.label);
+      btn.addEventListener("click", function(){ cellClick(i); });
+      grid.appendChild(btn);
+    });
+  }
+  function cellClick(i){
+    var c = cells[i];
+    if(c.type === "empty"){
+      var a = ASSETS[selectedAsset];
+      cells[i] = {type:"asset", key:selectedAsset, label:a.label + " — placed by you"};
+      feedSay("<b>" + a.icon + " You built a " + a.label + "</b> on " + streetName(i) + ". A named human (you) keeps it alive. " +
+              a.cap.charAt(0).toUpperCase() + a.cap.slice(1) + " capacity grew.");
+      earn("tend");
+    } else if(c.type === "request"){
+      cells[i] = {type:"asset", key:"help", label:"Resolved by you: " + c.label};
+      feedSay("<b>🤝 You showed up</b> for " + streetName(i) + " — \u201C" + c.label + "\u201D closed by a person, confirmed in the record. That thread now exists between you and a neighbor.");
+      earn("tend");
+    } else {
+      feedSay("<b>" + ASSETS[c.key].icon + " " + c.label + "</b> (" + streetName(i) + ") — thank its keeper in person. That's the whole mechanic that matters.");
+      return;
+    }
+    renderGrid(); renderCaps();
+  }
+  document.querySelectorAll(".build-pick").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      selectedAsset = btn.dataset.asset;
+      document.querySelectorAll(".build-pick").forEach(function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderGrid();
+    });
+  });
+  renderGrid(); renderCaps();
 })();
 </script>
 </body>

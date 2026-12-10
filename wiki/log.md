@@ -54,3 +54,6 @@ Via lacuna-research MCP: GenUI personalization (κ=0.25 designer disagreement; p
 
 ## [2026-12-12] ingest | Living simulation gamification (Lacuna + web research)
 Generative Agents (Park et al.) memory/reflection/planning architecture adapted rules-first; SDT anti-overjustification; OmaStadi/Óvar/@Stake civic-game cases. Two-worlds rule: game never touches Official Record. Prototype gains Living Town tick sim (6 agents, energy economics, emergent feed, interventions) + passport stamp #10 Tend the town — docs/LIVING.md, wiki/concepts/alive-simulation.md.
+
+## [2026-12-12] decision | SimCity corrected: builder, not simulation
+User pivot: not a gaming app — residents connect/add/help for real and expand the town's capacity. docs/BUILD.md amends LIVING.md (ABCD asset-mapping research); prototype gains Build panel (place assets, resolve requests, capacity meters from verified placements); wiki/concepts/city-building.md created, alive-simulation amended.

@@ -1,5 +1,10 @@
 # Alive simulation — gamified, never static, never on the record
 
+> **Amended by [city-building.md](city-building.md):** the sim is a
+> mirror/rehearsal. The product's expansion comes from *real* resident
+> contributions (assets, requests, skills, follow-through), played on
+> the Build panel — not from the simulation itself.
+
 **The app is a living mirror of the community.** Demo City sim agents
 (GenAI-agent architecture adapted: memory stream, reflection,
 planning — Park et al. 2023, via Lacuna) drift through routines,
